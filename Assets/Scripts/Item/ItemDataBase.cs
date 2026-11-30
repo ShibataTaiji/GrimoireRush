@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "ItemDataBase", menuName = "Scriptable Objects/ItemDataBase")]
+public class ItemDataBase : ScriptableObject
+{
+    public List<ItemData> ItemDatas;
+    public PartType Type => _clickPart;
+    private PartType _clickPart;
+
+    public void ChangePart(Item item)
+    {
+        _clickPart = item.Type;
+    }
+
+    public Sprite SetIcon()
+    {
+        foreach(var itemData in ItemDatas)
+        {
+            if (itemData.ItemType == _clickPart)
+            {
+                return itemData.ItemIcon;
+            }
+        }
+
+        return null;
+    }
+}
+
+[Serializable]
+public class ItemData
+{
+    public Sprite ItemIcon;
+    public PartType ItemType;
+}
