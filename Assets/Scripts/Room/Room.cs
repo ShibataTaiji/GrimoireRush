@@ -4,24 +4,51 @@ using UnityEngine;
 
 public class Room : MonoBehaviourPunCallbacks
 {
-    private bool isLoadServer = false;
+    [SerializeField]
+    private GameObject obj;
+    private bool _isLoadServer = false;
+    private bool _started = false;
+    private bool _isClick = false;
 
     public void OnClick()
     {
-        if (isLoadServer)
+        if (_isLoadServer && !_isClick)
         {
+            _isClick = true;
+            obj.SetActive(true);
             PhotonNetwork.JoinRandomRoom();
-            Debug.Log("Aaa");
         }
         else
         {
-            Debug.Log("BB");
+            _isLoadServer = PhotonNetwork.IsConnectedAndReady && !PhotonNetwork.InRoom;
         }
     }
 
     private void Awake()
     {
-        PhotonNetwork.ConnectUsingSettings();
+        if (!PhotonNetwork.IsConnected)
+        {
+            PhotonNetwork.ConnectUsingSettings();
+        }
+        else
+        {
+            _isLoadServer = PhotonNetwork.IsConnectedAndReady && !PhotonNetwork.InRoom;
+        }
+    }
+
+    private void CheckStart()
+    {
+        if (_started) return;
+        if (PhotonNetwork.CurrentRoom.PlayerCount < PhotonNetwork.CurrentRoom.MaxPlayers) return;
+
+        _started = true;
+
+        if (PhotonNetwork.IsMasterClient)
+        {
+            PhotonNetwork.CurrentRoom.IsOpen = false; 
+        }
+
+        FadeManager.Instance.FadeOutLoadScene("InGame");
     }
 
     /// <summary>
@@ -29,7 +56,13 @@ public class Room : MonoBehaviourPunCallbacks
     /// </summary>
     public override void OnConnectedToMaster()
     {
-        isLoadServer = true;
+        _isLoadServer = true;
+    }
+
+    public override void OnDisconnected(DisconnectCause cause)
+    {
+        _isClick = false;
+        _isLoadServer = false;
     }
 
     // ランダムで参加できるルームが存在しないなら、新規でルームを作成する
@@ -40,16 +73,21 @@ public class Room : MonoBehaviourPunCallbacks
         roomOptions.MaxPlayers = 2;
 
         PhotonNetwork.CreateRoom(null, roomOptions);
-        Debug.Log(PhotonNetwork.CurrentRoom.Name);
+    }
 
+    public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        CheckStart(); // 1人目の部屋に誰かが入ってきたとき
     }
 
     public override void OnJoinedRoom()
     {
-        if (PhotonNetwork.CurrentRoom.PlayerCount == PhotonNetwork.CurrentRoom.MaxPlayers)
-        {
-            Debug.Log(PhotonNetwork.CurrentRoom.Name);
-            PhotonNetwork.CurrentRoom.IsOpen = false;
-        }
+        CheckStart();
+    }
+
+    public override void OnCreateRoomFailed(short returnCode, string message)
+    {
+        Debug.Log($"作成失敗: {message}");
+        PhotonNetwork.JoinRandomRoom(); // もう一度ランダム参加からやり直す
     }
 }

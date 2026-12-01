@@ -279,6 +279,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7083650596200397567, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8794598428868948881, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -585,7 +589,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.633
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -805,7 +809,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: da4f6abc76bf63942a6835950829b56d, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.669
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -1404,22 +1408,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: _camera
-      value: 
-      objectReference: {fileID: 519420031}
-    - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: _reset.b
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: _reset.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: _reset.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1430,6 +1418,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7083650596200397567, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8794598428868948881, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}

@@ -4,8 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class FadeManager : MonoBehaviour
 {
-    private FadeManager _instance;
-    public FadeManager Instance
+    private static FadeManager _instance;
+    public static FadeManager Instance
     {
         get
         {

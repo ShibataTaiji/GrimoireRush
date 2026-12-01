@@ -1,4 +1,3 @@
-using Photon.Pun;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -9,7 +8,6 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField]
     private float _waitTime;
     private float time = 0;
-    private PhotonView _photonView;
 
     private Vector3 ItemPos()
     {
@@ -30,8 +28,8 @@ public class ItemSpawner : MonoBehaviour
     public void SpawnItem()
     {
         int itemIndex = Random.Range(0, _itemPrefabs.Length);
-        
-        Instantiate(_itemPrefabs[itemIndex],ItemPos(),Quaternion.identity);
+
+        Instantiate(_itemPrefabs[itemIndex], ItemPos(), Quaternion.identity);
         time = 0;
     }
 }
