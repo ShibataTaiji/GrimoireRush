@@ -5,6 +5,8 @@ using Image = UnityEngine.UI.Image;
 public class DisplayItem : MonoBehaviour
 {
     [SerializeField]
+    private PlayerType _type;
+    [SerializeField]
     private Image[] _icons;
     [SerializeField]
     private ItemDataBase _dataBase;

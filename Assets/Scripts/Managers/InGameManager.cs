@@ -23,25 +23,21 @@ public class InGameManager : MonoBehaviour
         }
     }
 
-    private int _hp = 100;
+    public int _hp = 100;
     private int _attackValue;
 
-    public PlayerType MyType { get; private set; }
-
-    void Start() // InGameシーンで実行
-    {
-        MyType = PhotonNetwork.LocalPlayer.ActorNumber == 1
-            ? PlayerType.Player1
-            : PlayerType.Player2;
-
-        Debug.Log($"自分は {MyType}");
-    }
-
-    public static PlayerType GetMyType()
+    public PlayerType MyType()
     {
         return PhotonNetwork.LocalPlayer.ActorNumber == 1
             ? PlayerType.Player1
             : PlayerType.Player2;
+    }
+
+    public bool isCheckMyType(PlayerType type) =>  MyType() == type;
+
+    void Start() // InGameシーンで実行
+    {
+        Debug.Log($"自分は {MyType()}");
     }
 
     private void Awake()

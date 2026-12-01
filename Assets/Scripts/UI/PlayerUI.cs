@@ -9,7 +9,7 @@ public class PlayerUI : MonoBehaviour
 
     private void Awake()
     {
-        if (Type == InGameManager.Instance.MyType)
+        if (Type == InGameManager.Instance.MyType())
         {
             _text.text = "You";
         }
