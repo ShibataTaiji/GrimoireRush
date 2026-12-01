@@ -23,10 +23,10 @@ public class Item : MonoBehaviour
         switch (_type)
         {
             case PartType.Attack:
-                GameManager.Instance.AddAttackValue(10);
+                InGameManager.Instance.AddAttackValue(10);
                 break;
             case PartType.Buff:
-                GameManager.Instance.AddBuff();
+                InGameManager.Instance.AddBuff();
                 break;
         }
 

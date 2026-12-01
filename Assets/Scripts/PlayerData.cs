@@ -14,6 +14,6 @@ public class PlayerData
 
 public enum PlayerType
 {
-    player1,
-    player2
+    Player1,
+    Player2
 }
