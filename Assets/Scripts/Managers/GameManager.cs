@@ -24,7 +24,21 @@ public class GameManager : MonoBehaviour
 
     private int HP;
     private int _attackValue;
-   
+
+    private void Awake()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+            DontDestroyOnLoad(gameObject); // シーン遷移時に破棄されないように設定
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
     public void AddAttackValue(int value)
     {
         _attackValue += value;
@@ -34,11 +48,4 @@ public class GameManager : MonoBehaviour
     {
         _attackValue += _attackValue / 2;
     }
-}
-
-public class PlayerState
-{
-    public int Hp = 100;
-    public int Attack;
-    public string PlayerNumber; 
 }

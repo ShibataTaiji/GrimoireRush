@@ -25,6 +25,20 @@ public class AudioManager : MonoBehaviour
     [SerializeField]
     private AudioSource _seSource;
 
+    private void Awake()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
+
     public void PlaySE(AudioClip clip)
     {
         if (_seSource.isPlaying)
