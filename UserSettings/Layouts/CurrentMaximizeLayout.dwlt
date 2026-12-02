@@ -23,7 +23,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 1
-  controlID: 81476
+  controlID: 85379
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -152,7 +152,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 81477
+  controlID: 85380
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 81478
+  controlID: 85381
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -204,7 +204,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 81479
+  controlID: 85382
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -277,6 +277,13 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
+      - m_Data: -506740
+      - m_Data: -506682
+      - m_Data: -505398
+      - m_Data: -505362
+      - m_Data: -484644
+      - m_Data: -484474
+      - m_Data: -479420
       - m_Data: -425304
       - m_Data: -422330
       - m_Data: -422306
@@ -454,6 +461,7 @@ MonoBehaviour:
       - m_Data: 99084
       - m_Data: 100822
       - m_Data: 100976
+      - m_Data: 102654
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1570,7 +1578,7 @@ MonoBehaviour:
     m_SkipHidden: 1
     m_SearchArea: 0
     m_Folders:
-    - Assets/Level/Scenes
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1580,7 +1588,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 58
   m_LastFolders:
-  - Assets/Level/Scenes
+  - Assets/Scripts
   m_LastFoldersGridSize: 58
   m_LastProjectPath: C:\Users\tai20\Unity\Project\GrimoireRush
   m_LockTracker:
@@ -1589,9 +1597,9 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 127}
     m_SelectedIDs:
-    - m_Data: 48576
+    - m_Data: 48582
     m_LastClickedID:
-      m_Data: 48576
+      m_Data: 48582
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 48170
@@ -1684,7 +1692,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 57530
     - m_Data: 51536
@@ -1724,6 +1732,7 @@ MonoBehaviour:
     - m_Data: 49864
     - m_Data: 62122
     - m_Data: 91940
+    - m_Data: 105056
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 

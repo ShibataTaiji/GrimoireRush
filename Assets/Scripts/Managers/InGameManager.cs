@@ -92,10 +92,21 @@ public class InGameManager : MonoBehaviourPun
         }
     }
 
+    public void ChangeIsClick(bool value)
+    {
+        photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
+    }
+
+    [PunRPC]
+    void RPChangeIsClick(bool value)
+    {
+        IsClick = value;
+    }
+
     [PunRPC]
     public void RPCTakeDamage(int value)
     {
-        //value -= _playerData.DefenseValue;
+        value -= _playerData.DefenseValue;
 
         foreach (var playerUI in _playersUI)
         {
@@ -107,17 +118,17 @@ public class InGameManager : MonoBehaviourPun
 
         if (value > 0)
         {
-            //_playerData.HP -= value;
-            //PhotonNetwork.LocalPlayer.SetCustomProperties(
-            //new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
+            _playerData.HP -= value;
+            PhotonNetwork.LocalPlayer.SetCustomProperties(
+            new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
 
-            //foreach(var playerUI in _playersUI)
-            //{
-            //    if (playerUI.Type == MyType())
-            //    {
-            //        playerUI.OnDamage();
-            //    }
-            //}
+            foreach (var playerUI in _playersUI)
+            {
+                if (playerUI.Type == MyType())
+                {
+                    playerUI.OnDamage();
+                }
+            }
         }
     }
 
