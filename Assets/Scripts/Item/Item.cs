@@ -1,7 +1,7 @@
 using Photon.Pun;
 using UnityEngine;
 
-public class Item : MonoBehaviour, IPunInstantiateMagicCallback
+public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
 {
     public PartType Type => _type;
 
@@ -11,14 +11,7 @@ public class Item : MonoBehaviour, IPunInstantiateMagicCallback
     private PartType _type;
     [SerializeField] private float _speed = 12f;
     [SerializeField] private AudioClip _clip;
-    private PhotonView photonView;
     bool _isDestory = false;
-
-    private void Awake()
-    {
-        photonView = GetComponent<PhotonView>();
-
-    }
 
     void Update()
     {
@@ -26,22 +19,15 @@ public class Item : MonoBehaviour, IPunInstantiateMagicCallback
 
         if (transform.position.x < -10f && !_isDestory)
         {
-            photonView.RPC(nameof(DestroyItem), RpcTarget.AllBuffered);
+            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+            else gameObject.SetActive(false);
         }
     }
 
     [PunRPC]
     void DestroyItem()
     {
-        _isDestory = true;
-        if (photonView.IsMine)
-        {
-            PhotonNetwork.Destroy(gameObject);
-        }
-        else
-        {
-            gameObject.SetActive(false);
-        }
+        if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
     }
 
     public void OnPhotonInstantiate(PhotonMessageInfo info)
@@ -52,6 +38,9 @@ public class Item : MonoBehaviour, IPunInstantiateMagicCallback
 
     public void Pick()
     {
+        if (_isDestory) return;   // 二重に取れないように
+        _isDestory = true;
+
         switch (_type)
         {
             case PartType.Attack:
@@ -69,10 +58,24 @@ public class Item : MonoBehaviour, IPunInstantiateMagicCallback
         }
 
         AudioManager.Instance.PlaySE(_clip);
-        _dataBase.ChangePart(this);
+        photonView.RPC(nameof(RPChangePart), RpcTarget.AllBuffered);
         InGameManager.Instance.AddItem();
 
-        if (!_isDestory) photonView.RPC(nameof(DestroyItem), RpcTarget.AllBuffered);
+        if (photonView.IsMine)
+        {
+            PhotonNetwork.Destroy(gameObject);
+        }
+        else
+        {
+            gameObject.SetActive(false);                              // 自分の画面ではすぐ隠す
+            photonView.RPC(nameof(DestroyItem), photonView.Owner);    // オーナーに「消して」と頼む
+        }
+    }
+
+    [PunRPC]
+    void RPChangePart()
+    {
+        _dataBase.ChangePart(this);
     }
 }
 

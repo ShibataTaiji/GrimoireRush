@@ -8,7 +8,7 @@ public class ItemClicker : MonoBehaviour
 
     void Update()
     {
-        if (!Mouse.current.leftButton.wasPressedThisFrame && !InGameManager.Instance.IsClick) return;
+        if (!Mouse.current.leftButton.wasPressedThisFrame || !InGameManager.Instance.IsClick) return;
 
         Vector2 screenPos = Mouse.current.position.ReadValue();
         Vector2 worldPos = _camera.ScreenToWorldPoint(screenPos);

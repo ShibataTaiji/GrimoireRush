@@ -41,6 +41,12 @@ MonoBehaviour:
   - Fire
   - RespawnSpaceship
   - DestroyItem
+  - AddItem
+  - ResetIcons
+  - RPCAddItem
+  - RPCResetIcons
+  - ChangePart
+  - RPChangePart
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

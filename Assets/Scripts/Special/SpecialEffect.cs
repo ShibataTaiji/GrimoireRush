@@ -13,6 +13,8 @@ public class SpecialEffect : MonoBehaviour
 
     public IEnumerator Expand()
     {
+        InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
+        InGameManager.Instance.IsClick = false;
         target.pivot = new Vector2(0f, 0.5f); // コードで指定してもOK
         float t = 0f;
 
@@ -24,6 +26,8 @@ public class SpecialEffect : MonoBehaviour
             yield return null;
         }
 
+        InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
+        InGameManager.Instance.IsClick = false;
         target.localScale = Vector3.one;
     }
 }

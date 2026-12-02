@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Players1
       objectReference: {fileID: 0}
+    - target: {fileID: 709209783647494590, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 808929001131684770, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -157,7 +161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1361451123087030273, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: sceneViewId
-      value: 1
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1691933221306372184, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -257,19 +261,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2267793951857007034, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: sceneViewId
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778085905006288011, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
       value: 3
       objectReference: {fileID: 0}
-    - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
+    - target: {fileID: 4600902652717736258, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8794598428868948881, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1426,6 +1426,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1638700388}
   - component: {fileID: 1638700387}
+  - component: {fileID: 1638700389}
   m_Layer: 0
   m_Name: InGameManager
   m_TagString: Untagged
@@ -1465,6 +1466,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1638700389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1638700386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 11
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &1728220956
 GameObject:
   m_ObjectHideFlags: 0
@@ -1679,6 +1702,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Players2
       objectReference: {fileID: 0}
+    - target: {fileID: 709209783647494590, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 808929001131684770, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1790,6 +1817,14 @@ PrefabInstance:
     - target: {fileID: 2267793951857007034, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: sceneViewId
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778085905006288011, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4600902652717736258, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: sceneViewId
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.x

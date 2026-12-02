@@ -1,8 +1,9 @@
+using Photon.Pun;
 using System.Collections;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-public class DisplayItem : MonoBehaviour
+public class DisplayItem : MonoBehaviourPun
 {
     public Image[] Icons => _icons;
 
@@ -20,6 +21,17 @@ public class DisplayItem : MonoBehaviour
 
     public void ResetIcons()
     {
+        photonView.RPC(nameof(RPCResetIcons), RpcTarget.AllBuffered);
+    }
+
+    public void AddItem()
+    {
+        photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered);
+    }
+
+    [PunRPC]
+    public void RPCResetIcons()
+    {
         foreach (var icon in _icons)
         {
             icon.sprite = null;
@@ -27,7 +39,8 @@ public class DisplayItem : MonoBehaviour
         }
     }
 
-    public void AddItem(InGameManager manager)
+    [PunRPC]
+    public void RPCAddItem()
     {
         int counter = 0;
 
@@ -58,7 +71,7 @@ public class DisplayItem : MonoBehaviour
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
-        ResetIcons();
+        photonView.RPC(nameof(RPCResetIcons), RpcTarget.AllBuffered);
         Debug.Log("技の処理");
     }
 }

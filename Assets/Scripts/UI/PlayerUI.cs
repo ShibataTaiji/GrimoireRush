@@ -32,6 +32,8 @@ public class PlayerUI : MonoBehaviour
 
     public void StartAction(InGameManager inGameManager)
     {
+        InGameManager.Instance.IsClick = false;
+        InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
         _allyLabels.SetActive(true);
         if (_isUp)
         {
@@ -45,8 +47,8 @@ public class PlayerUI : MonoBehaviour
         void Complete()
         {
             inGameManager.ItemSpawner.ChangeSpawn(true);
+            InGameManager.Instance.IsClick = true;
             _allyLabels.SetActive(false);
         }
-
     }
 }

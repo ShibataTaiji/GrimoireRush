@@ -2,7 +2,7 @@ using Photon.Pun;
 using Unity.Collections;
 using UnityEngine;
 
-public class InGameManager : MonoBehaviour
+public class InGameManager : MonoBehaviourPun
 {
     private static InGameManager _instance;
 
@@ -112,7 +112,7 @@ public class InGameManager : MonoBehaviour
         {
             if (player.Type == MyType())
             {
-                player.Display.AddItem(this);
+                player.Display.AddItem();
             }
         }
     }
