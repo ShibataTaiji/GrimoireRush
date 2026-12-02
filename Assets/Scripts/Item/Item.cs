@@ -38,7 +38,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
 
     public void Pick()
     {
-        if (_isDestory) return;   // 二重に取れないように
+        if (_isDestory) return;  
         _isDestory = true;
 
         switch (_type)
@@ -67,8 +67,8 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
         }
         else
         {
-            gameObject.SetActive(false);                              // 自分の画面ではすぐ隠す
-            photonView.RPC(nameof(DestroyItem), photonView.Owner);    // オーナーに「消して」と頼む
+            gameObject.SetActive(false);                              
+            photonView.RPC(nameof(DestroyItem), photonView.Owner);    
         }
     }
 

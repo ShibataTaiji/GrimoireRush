@@ -748,6 +748,7 @@ GameObject:
   - component: {fileID: 691990713}
   - component: {fileID: 691990712}
   - component: {fileID: 691990711}
+  - component: {fileID: 691990714}
   m_Layer: 5
   m_Name: OptionButton
   m_TagString: Untagged
@@ -764,8 +765,8 @@ RectTransform:
   m_GameObject: {fileID: 691990708}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 97411681}
   m_Father: {fileID: 1923312205}
@@ -857,6 +858,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691990708}
   m_CullTransparentMesh: 1
+--- !u!114 &691990714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691990708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b0a8c54fb0fcc74980ba0f242f8457e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleAnimation
+  MaxScale: {x: 1, y: 1, z: 1}
+  ease: 18
 --- !u!1 &1237531175
 GameObject:
   m_ObjectHideFlags: 0
@@ -1400,6 +1415,7 @@ GameObject:
   - component: {fileID: 1823156582}
   - component: {fileID: 1823156581}
   - component: {fileID: 1823156584}
+  - component: {fileID: 1823156585}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -1416,8 +1432,8 @@ RectTransform:
   m_GameObject: {fileID: 1823156579}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 76057085}
   m_Father: {fileID: 1923312205}
@@ -1534,6 +1550,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
   obj: {fileID: 1477845428}
+--- !u!114 &1823156585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823156579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b0a8c54fb0fcc74980ba0f242f8457e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleAnimation
+  MaxScale: {x: 1, y: 1, z: 1}
+  ease: 18
 --- !u!1 &1829895912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1623,6 +1653,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1838955518}
   - component: {fileID: 1838955517}
+  - component: {fileID: 1838955519}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -1699,11 +1730,25 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.036382068, w: 0.99933803}
   m_LocalPosition: {x: 0, y: 2.5, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -4.17}
+--- !u!114 &1838955519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1838955516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b0a8c54fb0fcc74980ba0f242f8457e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleAnimation
+  MaxScale: {x: 0.4, y: 0.4, z: 0.4}
+  ease: 18
 --- !u!1 &1868056538
 GameObject:
   m_ObjectHideFlags: 0
