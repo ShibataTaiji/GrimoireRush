@@ -1,13 +1,22 @@
+using Photon.Pun;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class ItemSpawner : MonoBehaviour
 {
+    public bool IsSpawn => isSpanw;
+
     [SerializeField]
     GameObject[] _itemPrefabs;
     [SerializeField]
     private float _waitTime;
     private float time = 0;
+    private bool isSpanw = false;
+
+    public void ChangeSpawn(bool spawn)
+    {
+        isSpanw = spawn;
+    }
 
     private Vector3 ItemPos()
     {
@@ -18,7 +27,7 @@ public class ItemSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (time > _waitTime)
+        if (time > _waitTime && isSpanw)
         {
             SpawnItem();
         }
@@ -29,7 +38,7 @@ public class ItemSpawner : MonoBehaviour
     {
         int itemIndex = Random.Range(0, _itemPrefabs.Length);
 
-        Instantiate(_itemPrefabs[itemIndex], ItemPos(), Quaternion.identity);
+        PhotonNetwork.Instantiate(_itemPrefabs[itemIndex].name, ItemPos(), Quaternion.identity);
         time = 0;
     }
 }

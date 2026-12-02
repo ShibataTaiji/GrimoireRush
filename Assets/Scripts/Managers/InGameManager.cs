@@ -1,4 +1,5 @@
 using Photon.Pun;
+using Unity.Collections;
 using UnityEngine;
 
 public class InGameManager : MonoBehaviour
@@ -22,9 +23,8 @@ public class InGameManager : MonoBehaviour
             return _instance;
         }
     }
-
-    public int _hp = 100;
-    private int _attackValue;
+    public bool IsClick = false;
+    public PlayerData PlayerData => _playerData;
 
     public PlayerType MyType()
     {
@@ -33,11 +33,27 @@ public class InGameManager : MonoBehaviour
             : PlayerType.Player2;
     }
 
-    public bool isCheckMyType(PlayerType type) =>  MyType() == type;
-
-    void Start() // InGameシーンで実行
+    public PlayerType GetPlayerType(Photon.Realtime.Player player)
     {
-        Debug.Log($"自分は {MyType()}");
+        int index = System.Array.IndexOf(PhotonNetwork.PlayerList, player);
+        return index == 0 ? PlayerType.Player1 : PlayerType.Player2;
+    }
+
+    public bool isCheckMyType(PlayerType type) =>  MyType() == type;
+    public ItemSpawner ItemSpawner => _itemSpawner;
+
+    [SerializeField]
+    private ItemSpawner _itemSpawner;
+    [SerializeField]
+    private PlayerUI[] _playersUI;
+    private PlayerData _playerData = new PlayerData();
+
+    private void Start()
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            playerUI.StartAction(this);
+        }
     }
 
     private void Awake()
@@ -52,14 +68,52 @@ public class InGameManager : MonoBehaviour
             return;
         }
     }
+    
+    public void Reset()
+    {
+        _playerData.AttackValue = 0;
+        _playerData.DefenseValue = 0;
+        _playerData.AddHP = 0;
+    }
+
+    public void AddDamage(int value)
+    {
+        value -= _playerData.DefenseValue;
+
+        if (value > 0)
+        {
+            _playerData.HP -= value;
+        }
+    }
+
+    public void AddDefense(int value)
+    {
+        _playerData.DefenseValue += value;
+    }
+
+    public void AddHeal(int value)
+    {
+        _playerData.AddHP += value;
+    }
 
     public void AddAttackValue(int value)
     {
-        _attackValue += value;
+        _playerData.AttackValue += value;
     }
     
     public void AddBuff()
     {
-        _attackValue += _attackValue / 2;
+        _playerData.AttackValue += _playerData.AttackValue / 2;
+    }
+
+    public void AddItem()
+    {
+        foreach(var player in _playersUI)
+        {
+            if (player.Type == MyType())
+            {
+                player.Display.AddItem(this);
+            }
+        }
     }
 }

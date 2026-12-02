@@ -6,6 +6,7 @@ using UnityEngine;
 public class ItemDataBase : ScriptableObject
 {
     public List<ItemData> ItemDatas;
+    public List<ItemData> HaveItem;
     public PartType Type => _clickPart;
     private PartType _clickPart;
 
@@ -14,9 +15,14 @@ public class ItemDataBase : ScriptableObject
         _clickPart = item.Type;
     }
 
-    public Sprite SetIcon()
+    public void ResetHaveItem()
     {
-        foreach(var itemData in ItemDatas)
+        HaveItem.Clear();
+    }
+
+    public Sprite GetIcon()
+    {
+        foreach (var itemData in ItemDatas)
         {
             if (itemData.ItemType == _clickPart)
             {

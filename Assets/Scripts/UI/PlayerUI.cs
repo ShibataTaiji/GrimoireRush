@@ -1,11 +1,22 @@
+using DG.Tweening;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
 public class PlayerUI : MonoBehaviour
 {
+    public DisplayItem Display => _displayItem;
+    public DisplayItem items => _displayItem;
+
     public PlayerType Type;
     [SerializeField]
+    private DisplayItem _displayItem;
+    [SerializeField]
+    private GameObject _allyLabels;
+    [SerializeField]
     private TextMeshProUGUI _text;
+    [SerializeField]
+    private bool _isUp;
 
     private void Awake()
     {
@@ -17,5 +28,25 @@ public class PlayerUI : MonoBehaviour
         {
             _text.text = "Enemy";
         }
+    }
+
+    public void StartAction(InGameManager inGameManager)
+    {
+        _allyLabels.SetActive(true);
+        if (_isUp)
+        {
+            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete); 
+        }
+        else
+        {
+            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y - 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete);
+        }
+
+        void Complete()
+        {
+            inGameManager.ItemSpawner.ChangeSpawn(true);
+            _allyLabels.SetActive(false);
+        }
+
     }
 }
