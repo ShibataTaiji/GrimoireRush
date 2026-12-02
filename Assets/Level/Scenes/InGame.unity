@@ -271,6 +271,26 @@ PrefabInstance:
       propertyPath: sceneViewId
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _text
+      value: 
+      objectReference: {fileID: 235712089}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _allyLabels
+      value: 
+      objectReference: {fileID: 235712090}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _effectAnimator
+      value: 
+      objectReference: {fileID: 235712091}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _playerAnimator
+      value: 
+      objectReference: {fileID: 235712092}
     - target: {fileID: 8794598428868948881, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -308,6 +328,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8400a2855cde5942b8ddd6ad81ce179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
+--- !u!114 &235712089 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 340152178664888836, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &235712090 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1245375823675160454, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &235712091 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 506502687996200208, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &235712092 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4287274628742729082, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,6 +1283,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1294077250 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 506502687996200208, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 4874180537304538824}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1320163554
 GameObject:
   m_ObjectHideFlags: 0
@@ -1839,10 +1890,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      propertyPath: Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: _text
       value: 
       objectReference: {fileID: 877655096}
@@ -1850,6 +1897,14 @@ PrefabInstance:
       propertyPath: _allyLabels
       value: 
       objectReference: {fileID: 1586474628}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _effectAnimator
+      value: 
+      objectReference: {fileID: 1294077250}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _playerAnimator
+      value: 
+      objectReference: {fileID: 4874180537304538826}
     - target: {fileID: 8794598428868948881, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1885,6 +1940,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8400a2855cde5942b8ddd6ad81ce179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
+--- !u!95 &4874180537304538826 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4287274628742729082, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 4874180537304538824}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

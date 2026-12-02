@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -17,6 +16,10 @@ public class PlayerUI : MonoBehaviour
     private TextMeshProUGUI _text;
     [SerializeField]
     private bool _isUp;
+    [SerializeField]
+    private Animator _playerAnimator;
+    [SerializeField]
+    private Animator _effectAnimator;
 
     private void Awake()
     {
@@ -30,6 +33,12 @@ public class PlayerUI : MonoBehaviour
         }
     }
 
+    public void OnDamage()
+    {
+        _playerAnimator.SetTrigger("Damage");
+        _effectAnimator.SetTrigger("Attack");
+    }
+
     public void StartAction(InGameManager inGameManager)
     {
         InGameManager.Instance.IsClick = false;
@@ -37,7 +46,7 @@ public class PlayerUI : MonoBehaviour
         _allyLabels.SetActive(true);
         if (_isUp)
         {
-            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete); 
+            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete);
         }
         else
         {

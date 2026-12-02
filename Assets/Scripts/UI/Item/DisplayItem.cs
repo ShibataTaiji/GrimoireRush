@@ -1,5 +1,6 @@
 using Photon.Pun;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -13,6 +14,7 @@ public class DisplayItem : MonoBehaviourPun
     private ItemDataBase _dataBase;
     [SerializeField]
     private Color _reset;
+    private int counter = 0;
 
     private void Awake()
     {
@@ -27,11 +29,18 @@ public class DisplayItem : MonoBehaviourPun
     public void AddItem()
     {
         photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered);
+
+        if (counter >= 2)
+        {
+            StartCoroutine(WaitReset());
+        }
     }
 
     [PunRPC]
     public void RPCResetIcons()
     {
+        counter = 0;
+
         foreach (var icon in _icons)
         {
             icon.sprite = null;
@@ -42,7 +51,6 @@ public class DisplayItem : MonoBehaviourPun
     [PunRPC]
     public void RPCAddItem()
     {
-        int counter = 0;
 
         foreach (var icon in _icons)
         {
@@ -52,11 +60,6 @@ public class DisplayItem : MonoBehaviourPun
                 c.a = 1;
                 icon.color = c;
                 icon.sprite = _dataBase.GetIcon();
-
-                if (counter >= 2)
-                {
-                    StartCoroutine(WaitReset());   
-                }
                 return;
             }
             else
@@ -68,10 +71,12 @@ public class DisplayItem : MonoBehaviourPun
 
     IEnumerator WaitReset()
     {
+        ResetIcons();
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
-        photonView.RPC(nameof(RPCResetIcons), RpcTarget.AllBuffered);
-        Debug.Log("技の処理");
+        InGameManager.Instance.ResetValues();
+        InGameManager.Instance.AttackEnemy();
+        InGameManager.Instance.PlayEnemyAnimation();
     }
 }

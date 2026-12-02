@@ -1,5 +1,4 @@
 using Photon.Pun;
-using Unity.Collections;
 using UnityEngine;
 
 public class InGameManager : MonoBehaviourPun
@@ -39,7 +38,8 @@ public class InGameManager : MonoBehaviourPun
         return index == 0 ? PlayerType.Player1 : PlayerType.Player2;
     }
 
-    public bool isCheckMyType(PlayerType type) =>  MyType() == type;
+    public bool isCheckMyType(PlayerType type) => MyType() == type;
+    public int AttackValue => _playerData.AttackValue;
     public ItemSpawner ItemSpawner => _itemSpawner;
 
     [SerializeField]
@@ -68,21 +68,56 @@ public class InGameManager : MonoBehaviourPun
             return;
         }
     }
-    
-    public void Reset()
+
+    public void ResetValues ()
     {
         _playerData.AttackValue = 0;
         _playerData.DefenseValue = 0;
         _playerData.AddHP = 0;
     }
 
-    public void AddDamage(int value)
+    public void AttackEnemy()
     {
-        value -= _playerData.DefenseValue;
+        photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+    }
+
+    public void PlayEnemyAnimation()
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type != MyType())
+            {
+                playerUI.OnDamage();
+            }
+        }
+    }
+
+    [PunRPC]
+    public void RPCTakeDamage(int value)
+    {
+        //value -= _playerData.DefenseValue;
+
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type == MyType())
+            {
+                playerUI.OnDamage();
+            }
+        }
 
         if (value > 0)
         {
-            _playerData.HP -= value;
+            //_playerData.HP -= value;
+            //PhotonNetwork.LocalPlayer.SetCustomProperties(
+            //new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
+
+            //foreach(var playerUI in _playersUI)
+            //{
+            //    if (playerUI.Type == MyType())
+            //    {
+            //        playerUI.OnDamage();
+            //    }
+            //}
         }
     }
 
@@ -100,7 +135,7 @@ public class InGameManager : MonoBehaviourPun
     {
         _playerData.AttackValue += value;
     }
-    
+
     public void AddBuff()
     {
         _playerData.AttackValue += _playerData.AttackValue / 2;
@@ -108,7 +143,7 @@ public class InGameManager : MonoBehaviourPun
 
     public void AddItem()
     {
-        foreach(var player in _playersUI)
+        foreach (var player in _playersUI)
         {
             if (player.Type == MyType())
             {

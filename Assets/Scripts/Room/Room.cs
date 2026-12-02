@@ -12,16 +12,26 @@ public class Room : MonoBehaviourPunCallbacks
 
     public void OnClick()
     {
-        if (_isLoadServer && !_isClick)
+        if (!_isLoadServer || _isClick)
+            return;
+
+        _isClick = true;
+        obj.SetActive(true);
+
+        var roomOptions = new RoomOptions
         {
-            _isClick = true;
-            obj.SetActive(true);
-            PhotonNetwork.JoinRandomRoom();
-        }
-        else
-        {
-            _isLoadServer = PhotonNetwork.IsConnectedAndReady && !PhotonNetwork.InRoom;
-        }
+            MaxPlayers = 2
+        };
+
+        PhotonNetwork.JoinRandomOrCreateRoom(
+            expectedCustomRoomProperties: null,
+            expectedMaxPlayers: 2,
+            matchingType: MatchmakingMode.FillRoom,
+            typedLobby: null,
+            sqlLobbyFilter: null,
+            expectedUsers: null,
+            roomOptions: roomOptions
+        );
     }
 
     private void Awake()
