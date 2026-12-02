@@ -1,6 +1,7 @@
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
+using static UnityEngine.Audio.GeneratorInstance;
 
 public class Room : MonoBehaviourPunCallbacks
 {
@@ -34,6 +35,8 @@ public class Room : MonoBehaviourPunCallbacks
         );
     }
 
+
+
     private void Awake()
     {
         if (!PhotonNetwork.IsConnected)
@@ -44,6 +47,14 @@ public class Room : MonoBehaviourPunCallbacks
         {
             _isLoadServer = PhotonNetwork.IsConnectedAndReady && !PhotonNetwork.InRoom;
         }
+
+        int id = PlayerPrefs.GetInt("SelectCharactor", 0);
+        ExitGames.Client.Photon.Hashtable properties = new ExitGames.Client.Photon.Hashtable
+        {
+            { "CharacterID", id }
+        };
+
+        PhotonNetwork.LocalPlayer.SetCustomProperties(properties);
     }
 
     private void CheckStart()
@@ -51,11 +62,25 @@ public class Room : MonoBehaviourPunCallbacks
         if (_started) return;
         if (PhotonNetwork.CurrentRoom.PlayerCount < PhotonNetwork.CurrentRoom.MaxPlayers) return;
 
+        if (PhotonNetwork.CurrentRoom == null) return;
+
+        // 2人揃っているか
+        if (PhotonNetwork.PlayerList.Length < 2) return;
+
+        // 全員のCharacterIDが登録されているか
+        foreach (Player player in PhotonNetwork.PlayerList)
+        {
+            if (!player.CustomProperties.ContainsKey("CharacterID"))
+            {
+                return;
+            }
+        }
+
         _started = true;
 
         if (PhotonNetwork.IsMasterClient)
         {
-            PhotonNetwork.CurrentRoom.IsOpen = false; 
+            PhotonNetwork.CurrentRoom.IsOpen = false;
         }
 
         FadeManager.Instance.FadeOutLoadScene("InGame");

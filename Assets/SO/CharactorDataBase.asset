@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2e3f49c5137ad46b381ce7793b5c05, type: 3}
+  m_Name: CharactorDataBase
+  m_EditorClassIdentifier: Assembly-CSharp::CharactorDataBase
+  CharactorDatas:
+  - CharactorIcon: {fileID: -6588796887137209440, guid: 40c4fc71a9c5a584486c5001bd1af1d9, type: 3}
+    SpecialIcon: {fileID: -4299279236321124935, guid: b92d784cc66acad47bc8ad703289bb7e, type: 3}
+    ID: 0
+    SpecialVoice: {fileID: 8300000, guid: 8b421889e188a8245840f79154866f4e, type: 3}
+  - CharactorIcon: {fileID: 6785154941570252749, guid: a649f693026dd784c8efe3f6b7aeae9e, type: 3}
+    SpecialIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
+    ID: 1
+    SpecialVoice: {fileID: 8300000, guid: bc6e0326a7c3550439e6236b4e8e5f26, type: 3}
+  - CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
+    SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}
+    ID: 2
+    SpecialVoice: {fileID: 8300000, guid: d95d33958e7c08d44bb3735eb3e44ded, type: 3}
+  SelectData:
+    CharactorIcon: {fileID: 0}
+    SpecialIcon: {fileID: 0}
+    ID: 0
+    SpecialVoice: {fileID: 0}

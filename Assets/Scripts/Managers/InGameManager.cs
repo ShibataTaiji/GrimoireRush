@@ -46,13 +46,32 @@ public class InGameManager : MonoBehaviourPun
     private ItemSpawner _itemSpawner;
     [SerializeField]
     private PlayerUI[] _playersUI;
+    [SerializeField]
+    private CharactorDataBase charactorDataBase;
     private PlayerData _playerData = new PlayerData();
 
     private void Start()
     {
+        int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
+        int myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
+
+        Debug.Log($"登録した自分のID: {myID}");
+        Debug.Log($"登録した相手のID: {enemyID}");
+
         foreach (var playerUI in _playersUI)
         {
             playerUI.StartAction(this);
+
+            if (playerUI.Type == MyType())
+            {
+                var Icon = charactorDataBase.CharactorDatas[myID].CharactorIcon;
+                playerUI.Icon.sprite = Icon;
+            }
+            else
+            {
+                var Icon = charactorDataBase.CharactorDatas[enemyID].CharactorIcon;
+                playerUI.Icon.sprite = Icon;
+            }
         }
     }
 
@@ -69,7 +88,7 @@ public class InGameManager : MonoBehaviourPun
         }
     }
 
-    public void ResetValues ()
+    public void ResetValues()
     {
         _playerData.AttackValue = 0;
         _playerData.DefenseValue = 0;
