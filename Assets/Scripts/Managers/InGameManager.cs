@@ -116,6 +116,18 @@ public class InGameManager : MonoBehaviourPun
         photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
     }
 
+    public void FinishGame()
+    {
+        photonView.RPC(nameof(RPCFinishGame), RpcTarget.AllBuffered);
+    }
+
+    [PunRPC]
+    void RPCFinishGame()
+    {
+        IsClick = false;
+        FadeManager.Instance.FadeOutLoadScene("ResultScene");
+    }
+
     [PunRPC]
     void RPChangeIsClick(bool value)
     {
@@ -127,19 +139,11 @@ public class InGameManager : MonoBehaviourPun
     {
         value -= _playerData.DefenseValue;
 
-        foreach (var playerUI in _playersUI)
-        {
-            if (playerUI.Type == MyType())
-            {
-                playerUI.OnDamage();
-            }
-        }
-
         if (value > 0)
         {
             _playerData.HP -= value;
-            PhotonNetwork.LocalPlayer.SetCustomProperties(
-            new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
+            var hp = PhotonNetwork.LocalPlayer.SetCustomProperties(
+             new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
 
             foreach (var playerUI in _playersUI)
             {

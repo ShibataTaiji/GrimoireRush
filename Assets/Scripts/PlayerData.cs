@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Photon.Pun;
 
 
 public class PlayerData
@@ -7,6 +7,16 @@ public class PlayerData
     public int AttackValue = 0;
     public int DefenseValue = 0;
     public int AddHP = 0;
+
+    public void OnDie()
+    {
+        if (HP <= 0)
+        {
+            InGameManager.Instance.IsClick = false;
+            HP = 0;
+            FadeManager.Instance.FadeOutLoadScene("ResultScene");
+        }
+    }
 }
 
 public enum PlayerType
