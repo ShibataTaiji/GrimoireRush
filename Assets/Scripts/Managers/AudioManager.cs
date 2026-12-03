@@ -21,6 +21,7 @@ public class AudioManager : MonoBehaviour
             return _instance;
         }
     }
+    public AudioSource Voice => _voiceSource;
 
     [SerializeField]
     private AudioSource _seSource;

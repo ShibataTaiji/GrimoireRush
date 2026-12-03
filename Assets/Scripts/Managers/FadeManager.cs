@@ -23,7 +23,6 @@ public class FadeManager : MonoBehaviour
         }
     }
 
-    [SerializeField]
     private CanvasGroup _fade;
 
     private void Awake()
@@ -31,8 +30,8 @@ public class FadeManager : MonoBehaviour
         if (_instance == null)
         {
             _instance = this;
+            _fade = GetComponent<CanvasGroup>();
             DontDestroyOnLoad(gameObject);
-            DontDestroyOnLoad(_fade);
         }
         else if (_instance != this)
         {
@@ -47,10 +46,10 @@ public class FadeManager : MonoBehaviour
         _fade.DOFade(0, 0.5f).SetEase(Ease.InOutSine).OnComplete(Complete);
     }
 
-    public void FadeOut()
+    public Tween FadeOut()
     {
         _fade.blocksRaycasts = true;
-        _fade.DOFade(1, 0.5f).SetEase(Ease.InOutSine).OnComplete(Complete);
+        return _fade.DOFade(1, 0.5f).SetEase(Ease.InOutSine);
     }
 
     public void FadeOutLoadScene(string name)
@@ -64,13 +63,6 @@ public class FadeManager : MonoBehaviour
 
     void Complete()
     {
-        if (_fade.blocksRaycasts)
-        {
-            _fade.blocksRaycasts = false;
-        }
-        else
-        {
-            _fade.blocksRaycasts = true;
-        }
+        _fade.blocksRaycasts = false;
     }
 }

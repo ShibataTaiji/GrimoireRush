@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Photon.Pun;
 using System.Collections;
 using UnityEngine;
@@ -5,10 +6,14 @@ using Image = UnityEngine.UI.Image;
 
 public class SpecialEffect : MonoBehaviourPun
 {
-    [SerializeField] RectTransform target;
-    [SerializeField] Image _icon;
-    [SerializeField] float duration = 0.4f;
-    [SerializeField] private CharactorDataBase _dataBase;
+    [SerializeField]
+    private RectTransform target;
+    [SerializeField]
+    private Image _icon;
+    [SerializeField] 
+    private CharactorDataBase _dataBase;
+    [SerializeField]
+    private AudioClip _se;
 
     public void Play()
     {
@@ -28,29 +33,13 @@ public class SpecialEffect : MonoBehaviourPun
         InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
         InGameManager.Instance.IsClick = false;
         _icon.sprite = face;
-        float t = 0f;
 
+        AudioManager.Instance.PlaySE(_se);
         AudioManager.Instance.PlayVoice(voice);
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            float x = Mathf.Clamp01(t / duration);
-            target.localScale = new Vector3(x, 1f, 1f);
-            yield return null;
-        }
-        target.localScale = new Vector3(1f, 1f, 1f);
 
-        yield return new WaitForSeconds(1f);
-
-        t = 0f;
-        while (t < duration)
-        {
-            t += Time.deltaTime;
-            float x = 1f - Mathf.Clamp01(t / duration);
-            target.localScale = new Vector3(x, 1f, 1f);
-            yield return null;
-        }
-        target.localScale = new Vector3(0f, 1f, 1f);
+        target.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine);
+        yield return new WaitUntil(() => !AudioManager.Instance.Voice.isPlaying);
+        target.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
 
         InGameManager.Instance.ItemSpawner.ChangeSpawn(true);
         InGameManager.Instance.IsClick = true;

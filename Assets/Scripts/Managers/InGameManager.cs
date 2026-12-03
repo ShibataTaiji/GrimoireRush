@@ -1,7 +1,10 @@
+using DG.Tweening;
 using Photon.Pun;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class InGameManager : MonoBehaviourPun
+public class InGameManager : MonoBehaviourPunCallbacks
 {
     private static InGameManager _instance;
 
@@ -106,7 +109,7 @@ public class InGameManager : MonoBehaviourPun
 
     private void AddHP()
     {
-        _playerData.HP += _playerData.AddHP;
+        _playerData.HP = Mathf.Clamp(_playerData.HP + _playerData.AddHP,0,_playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
         {
@@ -157,7 +160,18 @@ public class InGameManager : MonoBehaviourPun
     void RPCFinishGame()
     {
         IsClick = false;
-        FadeManager.Instance.FadeOutLoadScene("Result");
+        StartCoroutine(FinishRoutine());
+    }
+
+    IEnumerator FinishRoutine()
+    {
+        yield return FadeManager.Instance.FadeOut().WaitForCompletion();
+        PhotonNetwork.LeaveRoom();
+    }
+
+    public override void OnLeftRoom()
+    {
+        SceneManager.LoadScene("Result");
     }
 
     [PunRPC]
@@ -169,9 +183,6 @@ public class InGameManager : MonoBehaviourPun
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
-        Debug.Log(_playerData.DefenseValue);
-        Debug.Log(value);
-
         if (value > 0)
         {
             _playerData.HP -= value;

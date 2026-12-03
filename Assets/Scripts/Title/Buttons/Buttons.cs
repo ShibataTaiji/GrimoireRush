@@ -7,6 +7,8 @@ public class Buttons : MonoBehaviour
     private GameObject _option;
     [SerializeField]
     private GameObject _select;
+    [SerializeField]
+    private GameObject _buttons;
     public void OnCharactorSelect()
     {
         _select.gameObject.SetActive(true);
@@ -14,16 +16,23 @@ public class Buttons : MonoBehaviour
 
     public void OnOption()
     {
-        _option.gameObject.SetActive(true);
+        _option.SetActive(true);
+        _buttons.SetActive(false);
     }
 
     public void OnOptionClose()
     {
-        _option.gameObject.SetActive(false);
+        _option.SetActive(false);
+        _buttons.SetActive(true);
     }
 
     public void OnSelectClose()
     {
-        _select.gameObject.SetActive(false);
+        _select.SetActive(false);
+    }
+
+    private void Awake()
+    {
+        FadeManager.Instance.FadeIn();
     }
 }
