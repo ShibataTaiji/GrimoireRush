@@ -116,6 +116,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if (playerUI.Type == MyType())
             {
                 playerUI.HPText.text = _playerData.HP.ToString();
+                UpdateSlider(_playerData.HP);
             }
         }
     }
@@ -156,11 +157,28 @@ public class InGameManager : MonoBehaviourPunCallbacks
         photonView.RPC(nameof(RPCFinishGame), RpcTarget.AllBuffered);
     }
 
+    private void UpdateSlider(int value)
+    {
+        photonView.RPC(nameof(RPCUpdateSlider), RpcTarget.AllBuffered, value,PhotonNetwork.LocalPlayer.ActorNumber);
+    }
+
     [PunRPC]
     void RPCFinishGame()
     {
         IsClick = false;
         StartCoroutine(FinishRoutine());
+    }
+
+    [PunRPC]
+    void RPCUpdateSlider(int hp,int actorNumber)
+    {
+        foreach(var playerUI in _playersUI)
+        {
+            if ((int)playerUI.Type == actorNumber - 1)
+            {
+                playerUI.HPBar.value = hp;
+            }
+        }
     }
 
     IEnumerator FinishRoutine()
@@ -190,6 +208,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if (_playerData.HP <= 0)
             {
                 _playerData.HP = 0;
+                foreach(var playerUI in _playersUI)
+                {
+                    if ((int)playerUI.Type == PhotonNetwork.LocalPlayer.ActorNumber - 1)
+                    {
+                        playerUI.DestoryFill();
+                    }
+                }
                 FinishGame();
             }
 
@@ -198,6 +223,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 if (playerUI.Type == MyType())
                 {
                     playerUI.HPText.text = _playerData.HP.ToString();
+                    UpdateSlider(_playerData.HP);
                     playerUI.OnDamage();
                 }
             }

@@ -2,6 +2,7 @@ using DG.Tweening;
 using Photon.Pun;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
 
 public class PlayerUI : MonoBehaviourPun
@@ -10,6 +11,7 @@ public class PlayerUI : MonoBehaviourPun
     public DisplayItem items => _displayItem;
     public Image Icon => _playerIcon;
     public TextMeshProUGUI HPText => _hptext;
+    public Slider HPBar => _hpBar;
 
     public PlayerType Type;
     [SerializeField]
@@ -30,6 +32,10 @@ public class PlayerUI : MonoBehaviourPun
     private TextMeshProUGUI _hptext;
     [SerializeField]
     private SpecialEffect _effect;
+    [SerializeField]
+    private Slider _hpBar;
+    [SerializeField]
+    private GameObject _hpFill;
     private int _loopCount = 8;
 
     private void Awake()
@@ -45,6 +51,11 @@ public class PlayerUI : MonoBehaviourPun
             _hptext.gameObject.SetActive(false);
             _allyLabels.SetActive(false);
         }
+    }
+
+    public void DestoryFill()
+    {
+        _hpFill.SetActive(false);
     }
 
     public void PlaySpecial()
