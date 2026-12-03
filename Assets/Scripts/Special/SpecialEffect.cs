@@ -1,9 +1,11 @@
 using System.Collections;
 using UnityEngine;
+using Image = UnityEngine.UI.Image;
 
 public class SpecialEffect : MonoBehaviour
 {
     [SerializeField] RectTransform target;
+    [SerializeField] Image _icon;
     [SerializeField] float duration = 0.4f;
 
     public void Play()

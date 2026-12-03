@@ -92,17 +92,36 @@ public class InGameManager : MonoBehaviourPun
         _playerData.AddHP = 0;
     }
 
-    public void AttackEnemy()
+    public void OnEnter()
     {
         PlayEnemyAnimation(_playerData.AttackValue);
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+        AddHP();
         ResetValues();
     }
 
-    public void PlayEnemyAnimation(int value)
+    private void AddHP()
+    {
+        _playerData.HP += _playerData.AddHP;
+
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type == MyType())
+            {
+                playerUI.HPText.text = _playerData.HP.ToString();
+            }
+        }
+    }
+
+    private void PlayEnemyAnimation(int value)
     {
         if (value > 0)
         {
+            if(value == 30)
+            {
+                Debug.Log("Special Attack");
+            }
+
             foreach (var playerUI in _playersUI)
             {
                 if (playerUI.Type != MyType())
@@ -118,7 +137,7 @@ public class InGameManager : MonoBehaviourPun
         photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
     }
 
-    public void FinishGame()
+    private void FinishGame()
     {
         photonView.RPC(nameof(RPCFinishGame), RpcTarget.AllBuffered);
     }
@@ -127,7 +146,7 @@ public class InGameManager : MonoBehaviourPun
     void RPCFinishGame()
     {
         IsClick = false;
-        FadeManager.Instance.FadeOutLoadScene("ResultScene");
+        FadeManager.Instance.FadeOutLoadScene("Result");
     }
 
     [PunRPC]
@@ -137,7 +156,7 @@ public class InGameManager : MonoBehaviourPun
     }
 
     [PunRPC]
-    public void RPCTakeDamage(int value)
+    private void RPCTakeDamage(int value)
     {
         Debug.Log(_playerData.DefenseValue);
         Debug.Log(value);
@@ -145,6 +164,12 @@ public class InGameManager : MonoBehaviourPun
         if (value > 0)
         {
             _playerData.HP -= value;
+
+            if (_playerData.HP <= 0)
+            {
+                _playerData.HP = 0;
+                FinishGame();
+            }
 
             foreach (var playerUI in _playersUI)
             {

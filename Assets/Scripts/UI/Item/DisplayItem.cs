@@ -74,6 +74,6 @@ public class DisplayItem : MonoBehaviourPun
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
-        InGameManager.Instance.AttackEnemy();
+        InGameManager.Instance.OnEnter();
     }
 }

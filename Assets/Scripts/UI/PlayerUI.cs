@@ -28,6 +28,8 @@ public class PlayerUI : MonoBehaviourPun
     private Image _playerIcon;
     [SerializeField]
     private TextMeshProUGUI _hptext;
+    [SerializeField]
+    private SpecialEffect _effect;
     private int _loopCount = 8;
 
     private void Awake()
