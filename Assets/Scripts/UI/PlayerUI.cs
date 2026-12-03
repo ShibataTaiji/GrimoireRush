@@ -47,6 +47,16 @@ public class PlayerUI : MonoBehaviourPun
         }
     }
 
+    public void PlaySpecial()
+    {
+        _effect.Play();
+    }
+
+    public void PlaySpecialAnim()
+    {
+        _playerAnimator.SetTrigger("Damage");
+    }
+
     public void OnDamage()
     {
         _playerAnimator.SetTrigger("Damage");

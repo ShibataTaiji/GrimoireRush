@@ -24,6 +24,8 @@ public class AudioManager : MonoBehaviour
 
     [SerializeField]
     private AudioSource _seSource;
+    [SerializeField]
+    private AudioSource _voiceSource;
 
     private void Awake()
     {
@@ -47,5 +49,15 @@ public class AudioManager : MonoBehaviour
         }
 
         _seSource.PlayOneShot(clip);
+    }
+
+    public void PlayVoice(AudioClip clip)
+    {
+        if (_voiceSource.isPlaying)
+        {
+            _voiceSource.Stop();
+        }
+
+        _voiceSource.PlayOneShot(clip);
     }
 }

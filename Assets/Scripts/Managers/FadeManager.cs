@@ -32,6 +32,7 @@ public class FadeManager : MonoBehaviour
         {
             _instance = this;
             DontDestroyOnLoad(gameObject);
+            DontDestroyOnLoad(_fade);
         }
         else if (_instance != this)
         {

@@ -40,6 +40,7 @@ public class InGameManager : MonoBehaviourPun
 
     public bool isCheckMyType(PlayerType type) => MyType() == type;
     public int AttackValue => _playerData.AttackValue;
+    public int MyID => _myID;
     public ItemSpawner ItemSpawner => _itemSpawner;
 
     [SerializeField]
@@ -49,11 +50,12 @@ public class InGameManager : MonoBehaviourPun
     [SerializeField]
     private CharactorDataBase charactorDataBase;
     private PlayerData _playerData = new PlayerData();
+    private int _myID = 0;
 
     private void Start()
     {
         int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
-        int myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
+        _myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
 
         foreach (var playerUI in _playersUI)
         {
@@ -61,7 +63,7 @@ public class InGameManager : MonoBehaviourPun
 
             if (playerUI.Type == MyType())
             {
-                var Icon = charactorDataBase.CharactorDatas[myID].CharactorIcon;
+                var Icon = charactorDataBase.CharactorDatas[_myID].CharactorIcon;
                 playerUI.Icon.sprite = Icon;
             }
             else
@@ -83,6 +85,8 @@ public class InGameManager : MonoBehaviourPun
             Destroy(gameObject);
             return;
         }
+
+        FadeManager.Instance.FadeIn();
     }
 
     public void ResetValues()
@@ -117,9 +121,16 @@ public class InGameManager : MonoBehaviourPun
     {
         if (value > 0)
         {
-            if(value == 30)
+            if (value == 30)
             {
-                Debug.Log("Special Attack");
+                foreach (var playerUI in _playersUI)
+                {
+                    if (playerUI.Type == MyType())
+                    {
+                        playerUI.PlaySpecial();
+                        return;
+                    }
+                }
             }
 
             foreach (var playerUI in _playersUI)

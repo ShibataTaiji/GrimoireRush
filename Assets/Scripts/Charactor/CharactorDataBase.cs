@@ -1,7 +1,6 @@
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
-using Unity.XR.GoogleVr;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CharactorDataBase", menuName = "Scriptable Objects/CharactorDataBase")]
