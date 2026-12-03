@@ -324,7 +324,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1957094102515957124, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1806819239}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1817064095}
+    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1817064094}
+    - targetCorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1162147918}
+    - targetCorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1162147917}
   m_SourcePrefab: {fileID: 100100000, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
 --- !u!224 &235712087 stripped
 RectTransform:
@@ -1492,6 +1504,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036140012}
   m_CullTransparentMesh: 1
+--- !u!1 &1162147915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1162147916 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 235712086}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1162147917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162147915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 1162147918}
+  sceneViewId: 13
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
+--- !u!114 &1162147918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162147915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters:
+  - Type: 9
+    SynchronizeType: 0
+    Name: Attack
+  - Type: 9
+    SynchronizeType: 0
+    Name: Special
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
 --- !u!1 &1201042314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2248,12 +2317,56 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8842163500561520555, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
   m_PrefabInstance: {fileID: 235712086}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1162147916}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1817064094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162147916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters:
+  - Type: 9
+    SynchronizeType: 0
+    Name: Damage
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
+--- !u!114 &1817064095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1162147916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 1817064094}
+  sceneViewId: 12
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &2032600558
 GameObject:
   m_ObjectHideFlags: 0
@@ -2516,7 +2629,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1957094102515957124, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1660606048}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4874180537304538833}
+    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4874180537304538832}
+    - targetCorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4874180537304538831}
+    - targetCorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4874180537304538830}
   m_SourcePrefab: {fileID: 100100000, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
 --- !u!114 &4874180537304538825 stripped
 MonoBehaviour:
@@ -2539,12 +2664,113 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8842163500561520555, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
   m_PrefabInstance: {fileID: 4874180537304538824}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4874180537304538829}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &4874180537304538828 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 4874180537304538824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4874180537304538829 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+  m_PrefabInstance: {fileID: 4874180537304538824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4874180537304538830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4874180537304538828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters:
+  - Type: 9
+    SynchronizeType: 0
+    Name: Attack
+  - Type: 9
+    SynchronizeType: 0
+    Name: Special
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
+--- !u!114 &4874180537304538831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4874180537304538828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 4874180537304538830}
+  sceneViewId: 15
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
+--- !u!114 &4874180537304538832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4874180537304538829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
+  ShowLayerWeightsInspector: 1
+  ShowParameterInspector: 1
+  m_SynchronizeParameters:
+  - Type: 9
+    SynchronizeType: 0
+    Name: Damage
+  m_SynchronizeLayers:
+  - SynchronizeType: 0
+    LayerIndex: 0
+--- !u!114 &4874180537304538833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4874180537304538829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents:
+  - {fileID: 4874180537304538832}
+  sceneViewId: 14
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

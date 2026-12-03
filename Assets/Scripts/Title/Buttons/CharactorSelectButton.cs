@@ -31,6 +31,5 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         _dataBase.SelectButton(data);
 
         int id = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
-        Debug.Log(_dataBase.CharactorDatas[id].CharactorIcon.name);
     }
 }

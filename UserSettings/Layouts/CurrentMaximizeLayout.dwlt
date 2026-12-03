@@ -18,12 +18,12 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 36
-    width: 1920
-    height: 932.8
+    width: 1536
+    height: 812.8
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 1
-  controlID: 144983
+  controlID: 41
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -41,15 +41,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Game
-    m_Image: {fileID: -6423792434712278376, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: 4621777727084837110, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1688
-    y: 79
-    width: 1293
-    height: 645
+    x: 185.6
+    y: 79.200005
+    width: 1034
+    height: 557.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -69,7 +69,7 @@ MonoBehaviour:
   m_ShowGizmos: 0
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
-  m_TargetSize: {x: 1109, y: 624}
+  m_TargetSize: {x: 1192, y: 670.25}
   m_TextureFilterMode: 0
   m_TextureHideFlags: 61
   m_RenderIMGUI: 1
@@ -84,10 +84,10 @@ MonoBehaviour:
     m_VRangeLocked: 0
     hZoomLockedByDefault: 0
     vZoomLockedByDefault: 0
-    m_HBaseRangeMin: -554.5
-    m_HBaseRangeMax: 554.5
-    m_VBaseRangeMin: -312
-    m_VBaseRangeMax: 312
+    m_HBaseRangeMin: -476.80002
+    m_HBaseRangeMax: 476.80002
+    m_VBaseRangeMin: -268.1
+    m_VBaseRangeMax: 268.1
     m_HAllowExceedBaseRangeMin: 1
     m_HAllowExceedBaseRangeMax: 1
     m_VAllowExceedBaseRangeMin: 1
@@ -105,26 +105,26 @@ MonoBehaviour:
       serializedVersion: 2
       x: 0
       y: 21
-      width: 1293
-      height: 624
+      width: 1034
+      height: 536.2
     m_Scale: {x: 1, y: 1}
-    m_Translation: {x: 646.5, y: 312}
+    m_Translation: {x: 517, y: 268.1}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -646.5
-      y: -312
-      width: 1293
-      height: 624
+      x: -517
+      y: -268.1
+      width: 1034
+      height: 536.2
     m_MinimalGUI: 1
   m_defaultScale: 1
-  m_LastWindowPixelSize: {x: 1293, y: 645}
+  m_LastWindowPixelSize: {x: 1292.5, y: 696.5}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
-  m_LowResolutionForAspectRatios: 01000000000000000000
+  m_LowResolutionForAspectRatios: 00000000000000000000
   m_XRRenderMode: 0
   m_RenderTexture: {fileID: 0}
   m_showToolbar: 1
@@ -142,17 +142,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Children:
   - {fileID: 4}
-  - {fileID: 17}
+  - {fileID: 18}
   m_Position:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1920
-    height: 932.8
+    width: 1536
+    height: 812.8
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 144984
+  controlID: 42
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -173,12 +173,12 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1527
-    height: 932.8
+    width: 1221.6
+    height: 812.8
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 144985
+  controlID: 43
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -199,12 +199,12 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 1527
-    height: 671
+    width: 1221.6
+    height: 583.2
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 144986
+  controlID: 44
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -223,8 +223,8 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 232
-    height: 671
+    width: 185.6
+    height: 583.2
   m_MinSize: {x: 201, y: 226}
   m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 7}
@@ -248,15 +248,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Hierarchy
-    m_Image: {fileID: 7966133145522015247, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: -3734745235275155857, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1920
-    y: 79
-    width: 231
-    height: 645
+    x: 0
+    y: 79.200005
+    width: 184.6
+    height: 557.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -273,320 +273,31 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: []
+      m_SelectedIDs:
+      - m_Data: 49250
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -705742
-      - m_Data: -687094
-      - m_Data: -686432
-      - m_Data: -686320
-      - m_Data: -686318
-      - m_Data: -684026
-      - m_Data: -683968
-      - m_Data: -682738
-      - m_Data: -682680
-      - m_Data: -682456
-      - m_Data: -681150
-      - m_Data: -676672
-      - m_Data: -676260
-      - m_Data: -676122
-      - m_Data: -674902
-      - m_Data: -674768
-      - m_Data: -674640
-      - m_Data: -674230
-      - m_Data: -672390
-      - m_Data: -670074
-      - m_Data: -669510
-      - m_Data: -669508
-      - m_Data: -669340
-      - m_Data: -669072
-      - m_Data: -668538
-      - m_Data: -668400
-      - m_Data: -668116
-      - m_Data: -667486
-      - m_Data: -667484
-      - m_Data: -667184
-      - m_Data: -666670
-      - m_Data: -666532
-      - m_Data: -666202
-      - m_Data: -664928
-      - m_Data: -664790
-      - m_Data: -662692
-      - m_Data: -662634
-      - m_Data: -661352
-      - m_Data: -661304
-      - m_Data: -633758
-      - m_Data: -632338
-      - m_Data: -632336
-      - m_Data: -619466
-      - m_Data: -619408
-      - m_Data: -618110
-      - m_Data: -618052
-      - m_Data: -617830
-      - m_Data: -617264
-      - m_Data: -616474
-      - m_Data: -601690
-      - m_Data: -601632
-      - m_Data: -600338
-      - m_Data: -600284
-      - m_Data: -589192
-      - m_Data: -588636
-      - m_Data: -586556
-      - m_Data: -586498
-      - m_Data: -585204
-      - m_Data: -585150
-      - m_Data: -581534
-      - m_Data: -578718
-      - m_Data: -557288
-      - m_Data: -551972
-      - m_Data: -550990
-      - m_Data: -550242
-      - m_Data: -550070
-      - m_Data: -547612
-      - m_Data: -547486
-      - m_Data: -547290
-      - m_Data: -523554
-      - m_Data: -522476
-      - m_Data: -518312
-      - m_Data: -506740
-      - m_Data: -506682
-      - m_Data: -505398
-      - m_Data: -505362
-      - m_Data: -484644
-      - m_Data: -484474
-      - m_Data: -479420
-      - m_Data: -425304
-      - m_Data: -422330
-      - m_Data: -422306
-      - m_Data: -422196
-      - m_Data: -422172
-      - m_Data: -422170
-      - m_Data: -419492
-      - m_Data: -419468
-      - m_Data: -419050
-      - m_Data: -408872
-      - m_Data: -406554
-      - m_Data: -406496
-      - m_Data: -405202
-      - m_Data: -405162
-      - m_Data: -404370
-      - m_Data: -404244
-      - m_Data: -400342
-      - m_Data: -398840
-      - m_Data: -391684
-      - m_Data: -391660
-      - m_Data: -391550
-      - m_Data: -391526
-      - m_Data: -391246
-      - m_Data: -390838
-      - m_Data: -388582
-      - m_Data: -388524
-      - m_Data: -387242
-      - m_Data: -387208
-      - m_Data: -352292
-      - m_Data: -351308
-      - m_Data: -351300
-      - m_Data: -351210
-      - m_Data: -351192
-      - m_Data: -351060
-      - m_Data: -351058
-      - m_Data: -329116
-      - m_Data: -321582
-      - m_Data: -321524
-      - m_Data: -320252
-      - m_Data: -320220
-      - m_Data: -315454
-      - m_Data: -312956
-      - m_Data: -312898
-      - m_Data: -311610
-      - m_Data: -311570
-      - m_Data: -310378
-      - m_Data: -306978
-      - m_Data: -297472
-      - m_Data: -294790
-      - m_Data: -294682
-      - m_Data: -294680
-      - m_Data: -269234
-      - m_Data: -267174
-      - m_Data: -267116
-      - m_Data: -265844
-      - m_Data: -265812
-      - m_Data: -264436
-      - m_Data: -264428
-      - m_Data: -264410
-      - m_Data: -264278
-      - m_Data: -264276
-      - m_Data: -262100
-      - m_Data: -248856
-      - m_Data: -248336
-      - m_Data: -242346
-      - m_Data: -242288
-      - m_Data: -241000
-      - m_Data: -240960
-      - m_Data: -240714
-      - m_Data: -237336
-      - m_Data: -237260
-      - m_Data: -237252
-      - m_Data: -237234
-      - m_Data: -237134
-      - m_Data: -237126
-      - m_Data: -237108
-      - m_Data: -237106
-      - m_Data: -215462
-      - m_Data: -214352
-      - m_Data: -213724
-      - m_Data: -213258
-      - m_Data: -213064
-      - m_Data: -212478
-      - m_Data: -212226
-      - m_Data: -210382
-      - m_Data: -210260
-      - m_Data: -210242
-      - m_Data: -180514
-      - m_Data: -180456
-      - m_Data: -179204
-      - m_Data: -179174
-      - m_Data: -163050
-      - m_Data: -152052
-      - m_Data: -152012
-      - m_Data: -151996
-      - m_Data: -151872
-      - m_Data: -126504
-      - m_Data: -123942
-      - m_Data: -121578
-      - m_Data: -119338
-      - m_Data: -119280
-      - m_Data: -118030
-      - m_Data: -118000
-      - m_Data: -107818
-      - m_Data: -107810
-      - m_Data: -107786
-      - m_Data: -107772
-      - m_Data: -107768
-      - m_Data: -107736
-      - m_Data: -107728
-      - m_Data: -107694
-      - m_Data: -107686
-      - m_Data: -107674
-      - m_Data: -107662
-      - m_Data: -107648
-      - m_Data: -107644
-      - m_Data: -107612
-      - m_Data: -107604
-      - m_Data: -107584
-      - m_Data: -102764
-      - m_Data: -96590
-      - m_Data: -96490
-      - m_Data: -96488
-      - m_Data: -91462
-      - m_Data: -91404
-      - m_Data: -90200
-      - m_Data: -90170
-      - m_Data: -89226
-      - m_Data: -89018
-      - m_Data: -87856
-      - m_Data: -57858
-      - m_Data: -54872
-      - m_Data: -38246
-      - m_Data: -38188
-      - m_Data: -36982
-      - m_Data: -36956
-      - m_Data: -33334
-      - m_Data: -4374
-      - m_Data: -3370
-      - m_Data: -3350
-      - m_Data: -2662
-      - m_Data: -2036
-      - m_Data: -1934
-      - m_Data: -72
-      - m_Data: -12
-      - m_Data: 48644
-      - m_Data: 48700
-      - m_Data: 49134
-      - m_Data: 49190
-      - m_Data: 49200
-      - m_Data: 60874
-      - m_Data: 63502
-      - m_Data: 65118
-      - m_Data: 65224
-      - m_Data: 65248
-      - m_Data: 66986
-      - m_Data: 66998
-      - m_Data: 67020
-      - m_Data: 67072
-      - m_Data: 70630
-      - m_Data: 71138
-      - m_Data: 71190
-      - m_Data: 71784
-      - m_Data: 76424
-      - m_Data: 78284
-      - m_Data: 79080
-      - m_Data: 82634
-      - m_Data: 86930
-      - m_Data: 89758
-      - m_Data: 89862
-      - m_Data: 91706
-      - m_Data: 91762
-      - m_Data: 91772
-      - m_Data: 96042
-      - m_Data: 98314
-      - m_Data: 99084
-      - m_Data: 100822
-      - m_Data: 100976
-      - m_Data: 102654
-      - m_Data: 107494
-      - m_Data: 107520
-      - m_Data: 107564
-      - m_Data: 108130
-      - m_Data: 108218
-      - m_Data: 109910
-      - m_Data: 109936
-      - m_Data: 109980
-      - m_Data: 110084
-      - m_Data: 110102
-      - m_Data: 110152
-      - m_Data: 110186
-      - m_Data: 110252
-      - m_Data: 115490
-      - m_Data: 119374
-      - m_Data: 119488
-      - m_Data: 119512
-      - m_Data: 119602
-      - m_Data: 124346
-      - m_Data: 128208
-      - m_Data: 128252
-      - m_Data: 128710
-      - m_Data: 128824
-      - m_Data: 128848
-      - m_Data: 128948
-      - m_Data: 133416
-      - m_Data: 133706
-      - m_Data: 133738
-      - m_Data: 133862
-      - m_Data: 133908
-      - m_Data: 134050
-      - m_Data: 134380
-      - m_Data: 134452
-      - m_Data: 134504
-      - m_Data: 134550
-      - m_Data: 134692
-      - m_Data: 135022
-      - m_Data: 135146
-      - m_Data: 135192
-      - m_Data: 135334
-      - m_Data: 135664
-      - m_Data: 135788
-      - m_Data: 135834
-      - m_Data: 136286
-      - m_Data: 136584
-      - m_Data: 136786
-      - m_Data: 137638
-      - m_Data: 138622
-      - m_Data: 138632
-      - m_Data: 139412
-      - m_Data: 141444
-      - m_Data: 143008
+      - m_Data: -30428
+      - m_Data: -27016
+      - m_Data: -26888
+      - m_Data: -26886
+      - m_Data: -20454
+      - m_Data: -20404
+      - m_Data: -19106
+      - m_Data: -19048
+      - m_Data: -18784
+      - m_Data: -16554
+      - m_Data: -16418
+      - m_Data: -16416
+      - m_Data: -7140
+      - m_Data: -7090
+      - m_Data: -5802
+      - m_Data: -5754
+      - m_Data: -2332
+      - m_Data: -1360
+      - m_Data: 56708
+      - m_Data: 59682
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -627,10 +338,10 @@ MonoBehaviour:
   m_Children: []
   m_Position:
     serializedVersion: 2
-    x: 232
+    x: 185.6
     y: 0
-    width: 1295
-    height: 671
+    width: 1036
+    height: 583.2
   m_MinSize: {x: 52, y: 76}
   m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 2}
@@ -642,7 +353,7 @@ MonoBehaviour:
   - {fileID: 2}
   - {fileID: 13}
   m_Selected: 4
-  m_LastSelected: 1
+  m_LastSelected: 2
 --- !u!114 &9
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -659,7 +370,7 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Package Manager
-    m_Image: {fileID: -2824328813065806953, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: 5076950121296946556, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Package Manager\u200B"
   m_Pos:
@@ -697,15 +408,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Scene
-    m_Image: {fileID: 2593428753322112591, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: 8634526014445323508, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1688
-    y: 79
-    width: 1293
-    height: 645
+    x: 185.6
+    y: 79.200005
+    width: 1034
+    height: 558
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1220,9 +931,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -179.18639, y: 431.79825, z: -15.087341}
+    m_Target: {x: 350.3081, y: 295.6653, z: 0.29683688}
     speed: 2
-    m_Value: {x: -184.8045, y: 431.2283, z: -15.591342}
+    m_Value: {x: 350.3081, y: 295.6653, z: 0.29683688}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1272,9 +983,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 509.60178
+    m_Target: 354.88638
     speed: 2
-    m_Value: 560.00195
+    m_Value: 354.88638
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1329,10 +1040,10 @@ MonoBehaviour:
     m_TextWithWhitespace: "Build Profiles\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1688
-    y: 79
-    width: 1293
-    height: 645
+    x: 185.6
+    y: 79.200005
+    width: 1034
+    height: 557.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1362,15 +1073,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Animator
-    m_Image: {fileID: -1673928668082335149, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: 1711060831702674872, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Animator\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1688
-    y: 79
-    width: 1293
-    height: 645
+    x: 185.6
+    y: 79.200005
+    width: 1034
+    height: 557.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1389,14 +1100,14 @@ MonoBehaviour:
     - {fileID: 2059037934589045293, guid: 3290452b459e1b949b0d32ff6e02e473, type: 2}
     - {fileID: 6037426286842470332, guid: cebbefea8d7d9cf45b33fa62bd3a9f69, type: 2}
     m_ValueSerializationHelper:
-    - e00: 1.0962132
+    - e00: 1
       e01: 0
       e02: 0
-      e03: -268.701
+      e03: 44.5
       e10: 0
-      e11: 1.0962132
+      e11: 1
       e12: 0
-      e13: 182.83032
+      e13: 157.5
       e20: 0
       e21: 0
       e22: 1
@@ -1405,14 +1116,14 @@ MonoBehaviour:
       e31: 0
       e32: 0
       e33: 1
-    - e00: 1.3194038
+    - e00: 0.43262517
       e01: 0
       e02: 0
-      e03: -124.5331
+      e03: 103.022705
       e10: 0
-      e11: 1.3194038
+      e11: 0.43262517
       e12: 0
-      e13: 92.42877
+      e13: 139.42067
       e20: 0
       e21: 0
       e22: 1
@@ -1422,9 +1133,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: cebbefea8d7d9cf45b33fa62bd3a9f69, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: 3290452b459e1b949b0d32ff6e02e473, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 6037426286842470332, guid: cebbefea8d7d9cf45b33fa62bd3a9f69, type: 2}
+  - m_Target: {fileID: 2059037934589045293, guid: 3290452b459e1b949b0d32ff6e02e473, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -1453,15 +1164,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Audio Mixer
-    m_Image: {fileID: 2344599766593239149, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: -3283902137440876849, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Audio Mixer\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1688
-    y: 79
-    width: 1293
-    height: 645
+    x: 185.6
+    y: 79.200005
+    width: 1034
+    height: 558
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1479,7 +1190,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: []
     m_LastClickedID:
-      m_Data: -125132
+      m_Data: 47216
     m_ExpandedIDs:
     - m_Data: 1010101010
     m_RenameOverlay:
@@ -1598,12 +1309,12 @@ MonoBehaviour:
       oldMaxSizes: 
       oldSplitSize: 0
     m_HorizontalSplitter:
-      ID: 86920
+      ID: 994
       splitterInitialOffset: 0
       currentActiveSplitter: -1
       realSizes:
-      - 388
-      - 905
+      - 310.4
+      - 724
       relativeSizes:
       - 0.3
       - 0.7
@@ -1613,7 +1324,7 @@ MonoBehaviour:
       maxSizes:
       - 0
       - 0
-      lastTotalSize: 1293
+      lastTotalSize: 1034.4
       splitSize: 6
       xOffset: 0
       m_Version: 1
@@ -1643,17 +1354,18 @@ MonoBehaviour:
   m_Position:
     serializedVersion: 2
     x: 0
-    y: 671
-    width: 1527
-    height: 261.8
+    y: 583.2
+    width: 1221.6
+    height: 229.59998
   m_MinSize: {x: 231, y: 276}
   m_MaxSize: {x: 10001, y: 10026}
   m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
   - {fileID: 16}
+  - {fileID: 17}
   m_Selected: 0
-  m_LastSelected: 1
+  m_LastSelected: 2
 --- !u!114 &15
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1670,15 +1382,15 @@ MonoBehaviour:
   m_MaxSize: {x: 10000, y: 10000}
   m_TitleContent:
     m_Text: Project
-    m_Image: {fileID: -5467254957812901981, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: -5179483145760003458, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Project\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1920
-    y: 750
-    width: 1526
-    height: 235.79999
+    x: 0
+    y: 662.4
+    width: 1220.6
+    height: 203.59998
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1720,27 +1432,31 @@ MonoBehaviour:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 72.20001}
+    scrollPos: {x: 0, y: 216.40002}
     m_SelectedIDs:
-    - m_Data: 48576
+    - m_Data: 49150
     m_LastClickedID:
-      m_Data: 48576
+      m_Data: 49150
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 48170
-    - m_Data: 48172
-    - m_Data: 48174
-    - m_Data: 48178
-    - m_Data: 48574
-    - m_Data: 52574
-    - m_Data: 52584
-    - m_Data: 86704
-    - m_Data: 86710
-    - m_Data: 86712
-    - m_Data: 86722
-    - m_Data: 86726
-    - m_Data: 86746
-    - m_Data: 86750
+    - m_Data: 49004
+    - m_Data: 49006
+    - m_Data: 49008
+    - m_Data: 49010
+    - m_Data: 49012
+    - m_Data: 49014
+    - m_Data: 49016
+    - m_Data: 49018
+    - m_Data: 49020
+    - m_Data: 49022
+    - m_Data: 49024
+    - m_Data: 49026
+    - m_Data: 49028
+    - m_Data: 49030
+    - m_Data: 49138
+    - m_Data: 49146
+    - m_Data: 49152
+    - m_Data: 49156
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1774,21 +1490,20 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 48170
-    - m_Data: 48172
-    - m_Data: 48174
-    - m_Data: 48178
-    - m_Data: 48574
-    - m_Data: 52574
-    - m_Data: 52584
-    - m_Data: 86704
-    - m_Data: 86710
-    - m_Data: 86712
-    - m_Data: 86722
-    - m_Data: 86726
-    - m_Data: 86746
-    - m_Data: 86750
-    - m_Data: 1000000000
+    - m_Data: 49004
+    - m_Data: 49006
+    - m_Data: 49008
+    - m_Data: 49010
+    - m_Data: 49012
+    - m_Data: 49014
+    - m_Data: 49016
+    - m_Data: 49018
+    - m_Data: 49020
+    - m_Data: 49022
+    - m_Data: 49024
+    - m_Data: 49026
+    - m_Data: 49028
+    - m_Data: 49030
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1815,8 +1530,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: []
-    m_LastClickedInstanceID: 0
+    m_SelectedInstanceIDs:
+    - m_Data: 49250
+    m_LastClickedInstanceID: 49250
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 57530
@@ -1857,9 +1573,12 @@ MonoBehaviour:
     - m_Data: 91940
     - m_Data: 105056
     - m_Data: 109220
-    - m_Data: 107858
-    - m_Data: 109188
     - m_Data: 48938
+    - m_Data: 109204
+    - m_Data: 71394
+    - m_Data: 109188
+    - m_Data: 107858
+    - m_Data: 107862
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1905,15 +1624,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Console
-    m_Image: {fileID: -4327648978806127646, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: -4950941429401207979, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Console\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -1920
-    y: 750
-    width: 1526
-    height: 235.79999
+    x: 0
+    y: 663.2
+    width: 1220.6
+    height: 202.79999
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1935,6 +1654,47 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 12071, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.AnimationWindow
+  m_MinSize: {x: 50, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
+  m_TitleContent:
+    m_Text: Animation
+    m_Image: {fileID: -3237396543322336831, guid: 0000000000000000d000000000000000, type: 0}
+    m_Tooltip: 
+    m_TextWithWhitespace: "Animation\u200B"
+  m_Pos:
+    serializedVersion: 2
+    x: 0
+    y: 662.4
+    width: 1220.6
+    height: 203.59998
+  m_SerializedDataModeController:
+    m_DataMode: 0
+    m_PreferredDataMode: 0
+    m_SupportedDataModes: 
+    isAutomatic: 1
+  m_ViewDataDictionary: {fileID: 0}
+  m_OverlayCanvas:
+    m_LastAppliedPresetName: Default
+    m_SaveData: []
+    m_ContainerData: []
+    m_DynamicPanelContainerData: []
+    m_OverlaysVisible: 1
+    m_DynamicPanelBehavior: 0
+  m_LockTracker:
+    m_IsLocked: 0
+  m_LastSelectedObjectID: -27016
+--- !u!114 &18
+MonoBehaviour:
+  m_ObjectHideFlags: 52
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: InspectorWindow
@@ -1942,19 +1702,19 @@ MonoBehaviour:
   m_Children: []
   m_Position:
     serializedVersion: 2
-    x: 1527
+    x: 1221.6
     y: 0
-    width: 393
-    height: 932.8
+    width: 314.40002
+    height: 812.8
   m_MinSize: {x: 276, y: 76}
   m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 18}
+  m_ActualView: {fileID: 19}
   m_Panes:
-  - {fileID: 18}
   - {fileID: 19}
+  - {fileID: 20}
   m_Selected: 0
   m_LastSelected: 1
---- !u!114 &18
+--- !u!114 &19
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1970,15 +1730,15 @@ MonoBehaviour:
   m_MaxSize: {x: 4000, y: 4000}
   m_TitleContent:
     m_Text: Inspector
-    m_Image: {fileID: -2667387946076563598, guid: 0000000000000000d000000000000000, type: 0}
+    m_Image: {fileID: -440750813802333266, guid: 0000000000000000d000000000000000, type: 0}
     m_Tooltip: 
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: -393
-    y: 79
-    width: 392
-    height: 906.8
+    x: 1221.6
+    y: 79.200005
+    width: 313.40002
+    height: 786.8
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -2005,7 +1765,7 @@ MonoBehaviour:
   m_LockTracker:
     m_IsLocked: 0
   m_PreviewWindow: {fileID: 0}
---- !u!114 &19
+--- !u!114 &20
 MonoBehaviour:
   m_ObjectHideFlags: 52
   m_CorrespondingSourceObject: {fileID: 0}

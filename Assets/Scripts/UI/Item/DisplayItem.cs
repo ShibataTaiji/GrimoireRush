@@ -1,6 +1,5 @@
 using Photon.Pun;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -75,8 +74,6 @@ public class DisplayItem : MonoBehaviourPun
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
-        InGameManager.Instance.ResetValues();
         InGameManager.Instance.AttackEnemy();
-        InGameManager.Instance.PlayEnemyAnimation();
     }
 }

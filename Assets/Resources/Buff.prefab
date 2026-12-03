@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   _dataBase: {fileID: 11400000, guid: 0b8aa6b0e36c1c54e9d7ddf4b161cf71, type: 2}
   _type: 1
-  _speed: 12
+  _speed: 8
   _clip: {fileID: 8300000, guid: 1d32bd6aceea49e488de0c4090f6eeb6, type: 3}
 --- !u!61 &3462683309506428526
 BoxCollider2D:
@@ -174,8 +174,7 @@ MonoBehaviour:
   Synchronization: 3
   OwnershipTransfer: 0
   observableSearch: 2
-  ObservedComponents:
-  - {fileID: 0}
+  ObservedComponents: []
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0

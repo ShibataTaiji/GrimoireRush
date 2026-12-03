@@ -55,9 +55,6 @@ public class InGameManager : MonoBehaviourPun
         int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
         int myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
 
-        Debug.Log($"登録した自分のID: {myID}");
-        Debug.Log($"登録した相手のID: {enemyID}");
-
         foreach (var playerUI in _playersUI)
         {
             playerUI.StartAction(this);
@@ -97,16 +94,21 @@ public class InGameManager : MonoBehaviourPun
 
     public void AttackEnemy()
     {
+        PlayEnemyAnimation(_playerData.AttackValue);
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+        ResetValues();
     }
 
-    public void PlayEnemyAnimation()
+    public void PlayEnemyAnimation(int value)
     {
-        foreach (var playerUI in _playersUI)
+        if (value > 0)
         {
-            if (playerUI.Type != MyType())
+            foreach (var playerUI in _playersUI)
             {
-                playerUI.OnDamage();
+                if (playerUI.Type != MyType())
+                {
+                    playerUI.OnDamage();
+                }
             }
         }
     }
@@ -137,18 +139,18 @@ public class InGameManager : MonoBehaviourPun
     [PunRPC]
     public void RPCTakeDamage(int value)
     {
-        value -= _playerData.DefenseValue;
+        Debug.Log(_playerData.DefenseValue);
+        Debug.Log(value);
 
         if (value > 0)
         {
             _playerData.HP -= value;
-            var hp = PhotonNetwork.LocalPlayer.SetCustomProperties(
-             new ExitGames.Client.Photon.Hashtable { { "hp", _playerData.HP } });
 
             foreach (var playerUI in _playersUI)
             {
                 if (playerUI.Type == MyType())
                 {
+                    playerUI.HPText.text = _playerData.HP.ToString();
                     playerUI.OnDamage();
                 }
             }

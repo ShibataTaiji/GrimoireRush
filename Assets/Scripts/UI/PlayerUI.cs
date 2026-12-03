@@ -1,13 +1,15 @@
 using DG.Tweening;
+using Photon.Pun;
 using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
-public class PlayerUI : MonoBehaviour
+public class PlayerUI : MonoBehaviourPun
 {
     public DisplayItem Display => _displayItem;
     public DisplayItem items => _displayItem;
     public Image Icon => _playerIcon;
+    public TextMeshProUGUI HPText => _hptext;
 
     public PlayerType Type;
     [SerializeField]
@@ -26,12 +28,15 @@ public class PlayerUI : MonoBehaviour
     private Image _playerIcon;
     [SerializeField]
     private TextMeshProUGUI _hptext;
+    private int _loopCount = 8;
 
     private void Awake()
     {
         if (Type == InGameManager.Instance.MyType())
         {
             _text.text = "You";
+            _hptext.text = InGameManager.Instance.PlayerData.HP.ToString();
+            photonView.TransferOwnership(PhotonNetwork.LocalPlayer);
         }
         else
         {
@@ -52,11 +57,11 @@ public class PlayerUI : MonoBehaviour
         InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
         if (_isUp)
         {
-            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete);
+            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(_loopCount, LoopType.Yoyo).OnComplete(Complete);
         }
         else
         {
-            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y - 10, 0.5f).SetLoops(5, LoopType.Yoyo).OnComplete(Complete);
+            _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y - 10, 0.5f).SetLoops(_loopCount, LoopType.Yoyo).OnComplete(Complete);
         }
 
         void Complete()
