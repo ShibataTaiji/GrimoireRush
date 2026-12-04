@@ -539,6 +539,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 235712089}
     - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _extra
+      value: 
+      objectReference: {fileID: 635056950}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: _hpBar
       value: 
       objectReference: {fileID: 1444882376}
@@ -1238,6 +1242,7 @@ GameObject:
   - component: {fileID: 635056949}
   - component: {fileID: 635056948}
   - component: {fileID: 635056947}
+  - component: {fileID: 635056950}
   m_Layer: 5
   m_Name: Player1
   m_TagString: Untagged
@@ -1264,7 +1269,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1410, y: 265.467}
+  m_SizeDelta: {x: 1410, y: 324.1826}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &635056947
 MonoBehaviour:
@@ -1317,6 +1322,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 635056945}
   m_CullTransparentMesh: 1
+--- !u!114 &635056950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635056945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621420fdb3b3526489906a87b4c7c458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtraSkill
+  _dataBase: {fileID: 11400000, guid: 53438bf816d198b4fa09dabb57bf13ec, type: 2}
+  _icon: {fileID: 84839895}
+  _se: {fileID: 8300000, guid: 72816c625d667bc41b2e564b08938109, type: 3}
 --- !u!1 &661870076
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,6 +2507,7 @@ GameObject:
   - component: {fileID: 1039801167}
   - component: {fileID: 1039801166}
   - component: {fileID: 1039801165}
+  - component: {fileID: 1039801168}
   m_Layer: 5
   m_Name: Player2
   m_TagString: Untagged
@@ -2566,6 +2587,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1039801163}
   m_CullTransparentMesh: 1
+--- !u!114 &1039801168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039801163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621420fdb3b3526489906a87b4c7c458, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExtraSkill
+  _dataBase: {fileID: 11400000, guid: 53438bf816d198b4fa09dabb57bf13ec, type: 2}
+  _icon: {fileID: 1551968186}
+  _se: {fileID: 8300000, guid: 72816c625d667bc41b2e564b08938109, type: 3}
 --- !u!1 &1162147915 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
@@ -2974,6 +3010,7 @@ MonoBehaviour:
   - {fileID: 2893838482148826882, guid: 4682c93d8b6bb52429a1006ebded1b3d, type: 3}
   - {fileID: 5495843607802896416, guid: 91c9777e2f36d4440be2beea08b5607d, type: 3}
   - {fileID: 3340939018921638510, guid: bf4888215e3d9d34d9169144817df67f, type: 3}
+  - {fileID: 6049311562459865946, guid: ea7084a5b0d037443b377df6a593a7b2, type: 3}
   _waitTime: 0.2
   minX: -10.98255
   maxX: -10
@@ -3529,6 +3566,7 @@ MonoBehaviour:
   - {fileID: 2893838482148826882, guid: a9416543ad72def448e0e357450a9adb, type: 3}
   - {fileID: 5495843607802896416, guid: 4f1bd0a50fbb8db4a8d40f8d2de0089a, type: 3}
   - {fileID: 3340939018921638510, guid: b5381898c6e4e114f9f18c69b294ae07, type: 3}
+  - {fileID: 6049311562459865946, guid: 43c23375d0421524d9ce6016555cefae, type: 3}
   _waitTime: 0.2
   minX: 9.9
   maxX: 10
@@ -4110,6 +4148,10 @@ PrefabInstance:
       propertyPath: _text
       value: 
       objectReference: {fileID: 877655096}
+    - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _extra
+      value: 
+      objectReference: {fileID: 1039801168}
     - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: _hpBar
       value: 

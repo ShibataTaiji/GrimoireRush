@@ -6,6 +6,12 @@ public class PlayerData
     public int AttackValue = 0;
     public int DefenseValue = 0;
     public int AddHP = 0;
+    public int MagicBookCount = 0;
+
+    public void ResetCounter()
+    {
+        MagicBookCount = 0;
+    }
 
     public void OnDie()
     {

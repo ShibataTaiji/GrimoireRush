@@ -21,3 +21,6 @@ MonoBehaviour:
     ItemType: 2
   - ItemIcon: {fileID: -5744239880708467601, guid: a98bc5a93f4f24a43b7039b8bb0ef5c5, type: 3}
     ItemType: 3
+  - ItemIcon: {fileID: 8142553966387714440, guid: 14ec7eac044f95f4b8e10c4165989008, type: 3}
+    ItemType: 4
+  HaveItem: []

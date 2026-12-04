@@ -12,6 +12,7 @@ public class PlayerUI : MonoBehaviourPun
     public Image Icon => _playerIcon;
     public TextMeshProUGUI HPText => _hptext;
     public Slider HPBar => _hpBar;
+    public ExtraSkill Extra => _extra;
 
     public PlayerType Type;
     [SerializeField]
@@ -36,6 +37,8 @@ public class PlayerUI : MonoBehaviourPun
     private Slider _hpBar;
     [SerializeField]
     private GameObject _hpFill;
+    [SerializeField]
+    private ExtraSkill _extra;
     private int _loopCount = 8;
 
     private void Awake()
@@ -76,7 +79,8 @@ public class PlayerUI : MonoBehaviourPun
 
     public void StartAction(InGameManager inGameManager)
     {
-        InGameManager.Instance.IsClick = false;
+        InGameManager.Instance.ChangeClick(false);
+
         foreach(var spawn in InGameManager.Instance.ItemSpawner)
         {
             spawn.ChangeSpawn(false);
@@ -97,8 +101,10 @@ public class PlayerUI : MonoBehaviourPun
             {
                 spawn.ChangeSpawn(true);
             }
-            InGameManager.Instance.IsClick = true;
+            InGameManager.Instance.ChangeClick(true);
             _allyLabels.SetActive(false);
+
+            Debug.Log(InGameManager.Instance.IsClick);
         }
     }
 }

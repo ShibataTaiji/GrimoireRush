@@ -53,6 +53,9 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
             case PartType.Defense:
                 InGameManager.Instance.AddDefense(10);
                 break;
+            case PartType.MagicBook:
+                InGameManager.Instance.PlayerData.MagicBookCount++;
+                break;
         }
 
         AudioManager.Instance.PlaySE(_clip);
@@ -86,4 +89,4 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     }
 }
 
-public enum PartType { Attack, Buff, Heal, Defense }
+public enum PartType { Attack, Buff, Heal, Defense, MagicBook}

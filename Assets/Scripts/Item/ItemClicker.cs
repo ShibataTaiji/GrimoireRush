@@ -11,7 +11,7 @@ public class ItemClicker : MonoBehaviour
     {
         if (waitTime > 0) waitTime -= Time.deltaTime;
 
-        if (!Mouse.current.leftButton.wasPressedThisFrame || !InGameManager.Instance.IsClick || waitTime <= 0) return;
+        if (!Mouse.current.leftButton.wasPressedThisFrame || !InGameManager.Instance.IsClick || waitTime > 0) return;
 
         Vector2 screenPos = Mouse.current.position.ReadValue();
         Vector2 worldPos = _camera.ScreenToWorldPoint(screenPos);
@@ -24,7 +24,7 @@ public class ItemClicker : MonoBehaviour
         }
         else
         {
-            waitTime = 3;
+            //waitTime = 3;
         }
     }
 }

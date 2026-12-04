@@ -54,6 +54,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private CharactorDataBase charactorDataBase;
     private PlayerData _playerData = new PlayerData();
     private int _myID = 0;
+    private bool _isInvincible = false;
 
     private void Start()
     {
@@ -68,11 +69,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
             {
                 var Icon = charactorDataBase.CharactorDatas[_myID].CharactorIcon;
                 playerUI.Icon.sprite = Icon;
+                playerUI.Extra.ChangeState(_myID);
             }
             else
             {
                 var Icon = charactorDataBase.CharactorDatas[enemyID].CharactorIcon;
                 playerUI.Icon.sprite = Icon;
+                playerUI.Extra.ChangeState(enemyID);
             }
         }
     }
@@ -92,10 +95,16 @@ public class InGameManager : MonoBehaviourPunCallbacks
         FadeManager.Instance.FadeIn();
     }
 
+    public void ChangeInvincible(bool invincible)
+    {
+        _isInvincible = invincible;
+    }
+
     public void ResetValues()
     {
         _playerData.AttackValue = 0;
         _playerData.DefenseValue = 0;
+        _playerData.ResetCounter();
         _playerData.AddHP = 0;
     }
 
@@ -104,12 +113,19 @@ public class InGameManager : MonoBehaviourPunCallbacks
         PlayEnemyAnimation(_playerData.AttackValue);
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
         AddHP();
+        Extra();
         ResetValues();
+    }
+
+    public void MaxHP()
+    {
+        _playerData.HP = _playerData.MaxHP;
+        UpdateSlider(_playerData.HP);
     }
 
     private void AddHP()
     {
-        _playerData.HP = Mathf.Clamp(_playerData.HP + _playerData.AddHP,0,_playerData.MaxHP);
+        _playerData.HP = Mathf.Clamp(_playerData.HP + _playerData.AddHP, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
         {
@@ -152,6 +168,11 @@ public class InGameManager : MonoBehaviourPunCallbacks
         photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
     }
 
+    public void ResetDifence()
+    {
+        photonView.RPC(nameof(RPCResetDefence), RpcTarget.Others);
+    }
+
     private void FinishGame()
     {
         photonView.RPC(nameof(RPCFinishGame), RpcTarget.AllBuffered);
@@ -159,14 +180,34 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     private void UpdateSlider(int value)
     {
-        photonView.RPC(nameof(RPCUpdateSlider), RpcTarget.AllBuffered, value,PhotonNetwork.LocalPlayer.ActorNumber);
+        photonView.RPC(nameof(RPCUpdateSlider), RpcTarget.AllBuffered, value, PhotonNetwork.LocalPlayer.ActorNumber);
+    }
+
+    void Extra()
+    {
+        if (_playerData.MagicBookCount == 3)
+        {
+            photonView.RPC(nameof(RPCExtra), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber, _myID); ;
+        }
+    }
+
+    [PunRPC]
+    void RPCExtra(int actorNumber, int id)
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if ((int)playerUI.Type == actorNumber - 1)
+            {
+                playerUI.Extra.Play(id);
+            }
+        }
     }
 
     [PunRPC]
     void RPCFinishGame()
     {
         IsClick = false;
-        foreach(var spawn in ItemSpawner)
+        foreach (var spawn in ItemSpawner)
         {
             spawn.ChangeSpawn(false);
         }
@@ -180,9 +221,9 @@ public class InGameManager : MonoBehaviourPunCallbacks
     }
 
     [PunRPC]
-    void RPCUpdateSlider(int hp,int actorNumber)
+    void RPCUpdateSlider(int hp, int actorNumber)
     {
-        foreach(var playerUI in _playersUI)
+        foreach (var playerUI in _playersUI)
         {
             if ((int)playerUI.Type == actorNumber - 1)
             {
@@ -211,6 +252,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
+        if (_isInvincible)
+        {
+            _isInvincible = false;
+            value = 0;
+            return;
+        }
+
         if (value > 0)
         {
             _playerData.HP -= value;
@@ -218,7 +266,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if (_playerData.HP <= 0)
             {
                 _playerData.HP = 0;
-                foreach(var playerUI in _playersUI)
+                foreach (var playerUI in _playersUI)
                 {
                     if ((int)playerUI.Type == PhotonNetwork.LocalPlayer.ActorNumber - 1)
                     {
@@ -238,6 +286,12 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 }
             }
         }
+    }
+
+    [PunRPC]
+    public void RPCResetDefence()
+    {
+        _playerData.DefenseValue = 0;
     }
 
     public void AddDefense(int value)
