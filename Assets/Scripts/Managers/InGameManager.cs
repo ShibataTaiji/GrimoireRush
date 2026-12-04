@@ -44,10 +44,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public bool isCheckMyType(PlayerType type) => MyType() == type;
     public int AttackValue => _playerData.AttackValue;
     public int MyID => _myID;
-    public ItemSpawner ItemSpawner => _itemSpawner;
+    public ItemSpawner[] ItemSpawner => _itemSpawner;
 
     [SerializeField]
-    private ItemSpawner _itemSpawner;
+    private ItemSpawner[] _itemSpawner;
     [SerializeField]
     private PlayerUI[] _playersUI;
     [SerializeField]
@@ -166,7 +166,17 @@ public class InGameManager : MonoBehaviourPunCallbacks
     void RPCFinishGame()
     {
         IsClick = false;
+        foreach(var spawn in ItemSpawner)
+        {
+            spawn.ChangeSpawn(false);
+        }
         StartCoroutine(FinishRoutine());
+    }
+
+    [PunRPC]
+    public void ChangeClick(bool click)
+    {
+        IsClick = click;
     }
 
     [PunRPC]

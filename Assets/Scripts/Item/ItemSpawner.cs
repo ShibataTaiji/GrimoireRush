@@ -10,6 +10,14 @@ public class ItemSpawner : MonoBehaviour
     GameObject[] _itemPrefabs;
     [SerializeField]
     private float _waitTime;
+    [SerializeField]
+    private float minX = 9.9f;
+    [SerializeField]
+    private float maxX = 9.9f;
+    [SerializeField]
+    private float minY = -4.3f;
+    [SerializeField]
+    private float maxY = 4.3f;
     private float time = 0;
     private bool isSpanw = false;
 
@@ -20,8 +28,8 @@ public class ItemSpawner : MonoBehaviour
 
     private Vector3 ItemPos()
     {
-        float x = 9.9f;
-        float y = Random.Range(-4.3f, 4.3f);
+        float x = Random.Range(minX, maxX);
+        float y = Random.Range(minY, maxY);
         return new Vector3(x, y, 0);
     }
 

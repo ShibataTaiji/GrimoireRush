@@ -108,8 +108,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   _dataBase: {fileID: 11400000, guid: 0b8aa6b0e36c1c54e9d7ddf4b161cf71, type: 2}
   _type: 3
-  _speed: 11
+  _speed: 4
   _clip: {fileID: 8300000, guid: fc7e8fcf201aeaa4c89613e2dac22604, type: 3}
+  dir: {x: -1, y: 0}
 --- !u!61 &1251465553852887648
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -154,7 +155,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 5, y: 5}
+  m_Size: {x: 10, y: 10}
   m_EdgeRadius: 0
 --- !u!114 &9057111757823765493
 MonoBehaviour:

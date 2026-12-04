@@ -26,12 +26,11 @@ public class SpecialEffect : MonoBehaviourPun
         StartCoroutine(Expand(id));
     }
 
-    public IEnumerator Expand(int id)
+    private IEnumerator Expand(int id)
     {
         var face = _dataBase.CharactorDatas[id].SpecialIcon;
         var voice = _dataBase.CharactorDatas[id].SpecialVoice;
-        InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
-        InGameManager.Instance.IsClick = false;
+        InGameManager.Instance.ChangeClick(false);
         _icon.sprite = face;
 
         AudioManager.Instance.PlaySE(_se);
@@ -41,7 +40,6 @@ public class SpecialEffect : MonoBehaviourPun
         yield return new WaitUntil(() => !AudioManager.Instance.Voice.isPlaying);
         target.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
 
-        InGameManager.Instance.ItemSpawner.ChangeSpawn(true);
-        InGameManager.Instance.IsClick = true;
+        InGameManager.Instance.ChangeClick(true);
     }
 }

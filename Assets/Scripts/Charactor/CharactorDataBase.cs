@@ -1,6 +1,7 @@
 using Photon.Pun;
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CharactorDataBase", menuName = "Scriptable Objects/CharactorDataBase")]
@@ -37,6 +38,19 @@ public class CharactorData
 {
     public Sprite CharactorIcon;
     public Sprite SpecialIcon;
+    public Sprite SkillIcon;
     public int ID;
     public AudioClip SpecialVoice;
+    public string SkillName;
+    public string SkillExplanation;
+
+    public void SetaSkillExplanation(TextMeshProUGUI text)
+    {
+        text.text = SkillExplanation;
+    }
+
+    public void SetSkillName(TextMeshProUGUI text)
+    {
+        text.text = SkillName;
+    }
 }

@@ -77,7 +77,11 @@ public class PlayerUI : MonoBehaviourPun
     public void StartAction(InGameManager inGameManager)
     {
         InGameManager.Instance.IsClick = false;
-        InGameManager.Instance.ItemSpawner.ChangeSpawn(false);
+        foreach(var spawn in InGameManager.Instance.ItemSpawner)
+        {
+            spawn.ChangeSpawn(false);
+        }
+
         if (_isUp)
         {
             _allyLabels.transform.DOMoveY(_allyLabels.transform.position.y + 10, 0.5f).SetLoops(_loopCount, LoopType.Yoyo).OnComplete(Complete);
@@ -89,7 +93,10 @@ public class PlayerUI : MonoBehaviourPun
 
         void Complete()
         {
-            inGameManager.ItemSpawner.ChangeSpawn(true);
+            foreach (var spawn in InGameManager.Instance.ItemSpawner)
+            {
+                spawn.ChangeSpawn(true);
+            }
             InGameManager.Instance.IsClick = true;
             _allyLabels.SetActive(false);
         }

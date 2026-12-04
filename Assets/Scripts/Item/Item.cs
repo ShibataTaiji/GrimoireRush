@@ -12,16 +12,14 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     [SerializeField] private float _speed = 12f;
     [SerializeField] private AudioClip _clip;
     bool _isDestory = false;
+    [SerializeField]
+    private Vector2 dir;
+    private float time = 0;
 
     void Update()
     {
-        transform.Translate(Vector2.left * _speed * Time.deltaTime);
-
-        if (transform.position.x < -10f && !_isDestory)
-        {
-            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
-            else gameObject.SetActive(false);
-        }
+        time += Time.deltaTime;
+        transform.Translate(dir.normalized * _speed * Time.deltaTime);
     }
 
     [PunRPC]
@@ -76,6 +74,15 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     void RPChangePart()
     {
         _dataBase.ChangePart(this);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+            else gameObject.SetActive(false);
+        }
     }
 }
 

@@ -1,8 +1,6 @@
-using Photon.Pun;
-
-
 public class PlayerData
 {
+    public static bool isSkip;
     public int MaxHP = 200;
     public int HP = 200;
     public int AttackValue = 0;
