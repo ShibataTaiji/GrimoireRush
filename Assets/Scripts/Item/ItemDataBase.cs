@@ -20,6 +20,19 @@ public class ItemDataBase : ScriptableObject
         HaveItem.Clear();
     }
 
+    public Sprite GetTypeIcon(PartType type)
+    {
+        foreach (var itemData in ItemDatas)
+        {
+            if (itemData.ItemType == type)
+            {
+                return itemData.ItemIcon;
+            }
+        }
+
+        return null;
+    }
+
     public Sprite GetIcon()
     {
         foreach (var itemData in ItemDatas)

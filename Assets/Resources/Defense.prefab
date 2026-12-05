@@ -155,7 +155,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 10}
+  m_Size: {x: 8, y: 6}
   m_EdgeRadius: 0
 --- !u!114 &9057111757823765493
 MonoBehaviour:

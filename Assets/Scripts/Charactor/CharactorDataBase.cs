@@ -41,6 +41,7 @@ public class CharactorData
     public Sprite SkillIcon;
     public int ID;
     public AudioClip SpecialVoice;
+    public AudioClip SkillVoice;
     public string SkillName;
     public string SkillExplanation;
 

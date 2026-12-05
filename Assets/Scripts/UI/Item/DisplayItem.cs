@@ -70,10 +70,10 @@ public class DisplayItem : MonoBehaviourPun
 
     IEnumerator WaitReset()
     {
-        ResetIcons();
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
         InGameManager.Instance.OnEnter();
+        ResetIcons();
     }
 }

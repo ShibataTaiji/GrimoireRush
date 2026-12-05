@@ -52,6 +52,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private PlayerUI[] _playersUI;
     [SerializeField]
     private CharactorDataBase charactorDataBase;
+    [SerializeField]
+    private ItemDataBase _dataBase;
     private PlayerData _playerData = new PlayerData();
     private int _myID = 0;
     private bool _isInvincible = false;
@@ -103,14 +105,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void ResetValues()
     {
         _playerData.AttackValue = 0;
-        _playerData.DefenseValue = 0;
         _playerData.ResetCounter();
         _playerData.AddHP = 0;
     }
 
     public void OnEnter()
     {
-        PlayEnemyAnimation(_playerData.AttackValue);
+        PlaySpecial();
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
         AddHP();
         Extra();
@@ -120,6 +121,15 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void MaxHP()
     {
         _playerData.HP = _playerData.MaxHP;
+
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type == MyType())
+            {
+                playerUI.HPText.text = _playerData.HP.ToString();
+            }
+        }
+
         UpdateSlider(_playerData.HP);
     }
 
@@ -137,28 +147,38 @@ public class InGameManager : MonoBehaviourPunCallbacks
         }
     }
 
-    private void PlayEnemyAnimation(int value)
+    void PlaySpecial()
     {
-        if (value > 0)
+        foreach (var playerUI in _playersUI)
         {
-            if (value == 30)
+            if (playerUI.Type == MyType())
             {
-                foreach (var playerUI in _playersUI)
+                foreach (var slot in playerUI.Display.Icons)
                 {
-                    if (playerUI.Type == MyType())
+                    if (slot.sprite != _dataBase.GetTypeIcon(PartType.Attack))
                     {
-                        playerUI.PlaySpecial();
                         return;
                     }
                 }
             }
+        }
 
-            foreach (var playerUI in _playersUI)
+        _playerData.AttackValue += 15;
+        PlayEnemyAnimation(_playerData.AttackValue, PhotonNetwork.LocalPlayer.ActorNumber);
+    }
+
+    private void PlayEnemyAnimation(int value, int playerNum)
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if ((int)playerUI.Type == playerNum - 1)
             {
-                if (playerUI.Type != MyType())
-                {
-                    playerUI.OnDamage();
-                }
+                playerUI.PlaySpecial();
+                return;
+            }
+            else
+            {
+                playerUI.OnDamage();
             }
         }
     }
@@ -192,13 +212,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
     }
 
     [PunRPC]
-    void RPCExtra(int actorNumber, int id)
+    void RPCExtra(int actorNumber, int id , PhotonMessageInfo info)
     {
         foreach (var playerUI in _playersUI)
         {
             if ((int)playerUI.Type == actorNumber - 1)
             {
-                playerUI.Extra.Play(id);
+                playerUI.Extra.Play(id,info.Sender.IsLocal);
             }
         }
     }
@@ -252,6 +272,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
+        Debug.Log(_playerData.DefenseValue + "分減る");
+        value -= _playerData.DefenseValue;
+        Debug.Log(value);
+
         if (_isInvincible)
         {
             _isInvincible = false;
@@ -262,6 +286,17 @@ public class InGameManager : MonoBehaviourPunCallbacks
         if (value > 0)
         {
             _playerData.HP -= value;
+
+            foreach (var playerUI in _playersUI)
+            {
+                if (playerUI.Type == MyType())
+                {
+                    playerUI.PlayTextAnim(value);
+                    playerUI.HPText.text = _playerData.HP.ToString();
+                    UpdateSlider(_playerData.HP);
+                    playerUI.OnDamage();
+                }
+            }
 
             if (_playerData.HP <= 0)
             {
@@ -274,16 +309,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
                     }
                 }
                 FinishGame();
-            }
-
-            foreach (var playerUI in _playersUI)
-            {
-                if (playerUI.Type == MyType())
-                {
-                    playerUI.HPText.text = _playerData.HP.ToString();
-                    UpdateSlider(_playerData.HP);
-                    playerUI.OnDamage();
-                }
             }
         }
     }

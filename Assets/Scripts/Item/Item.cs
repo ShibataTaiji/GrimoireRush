@@ -51,7 +51,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
                 InGameManager.Instance.AddHeal(10);
                 break;
             case PartType.Defense:
-                InGameManager.Instance.AddDefense(10);
+                //InGameManager.Instance.AddDefense(10);
                 break;
             case PartType.MagicBook:
                 InGameManager.Instance.PlayerData.MagicBookCount++;

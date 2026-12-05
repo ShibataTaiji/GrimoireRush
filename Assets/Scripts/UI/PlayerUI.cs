@@ -28,6 +28,8 @@ public class PlayerUI : MonoBehaviourPun
     [SerializeField]
     private Animator _effectAnimator;
     [SerializeField]
+    private DamageTextAnimation _textAnim;
+    [SerializeField]
     private Image _playerIcon;
     [SerializeField]
     private TextMeshProUGUI _hptext;
@@ -54,6 +56,11 @@ public class PlayerUI : MonoBehaviourPun
             _hptext.gameObject.SetActive(false);
             _allyLabels.SetActive(false);
         }
+    }
+
+    public void PlayTextAnim(int value)
+    {
+        _textAnim.OnDamage(value);
     }
 
     public void DestoryFill()

@@ -109,7 +109,7 @@ MonoBehaviour:
   _dataBase: {fileID: 11400000, guid: 0b8aa6b0e36c1c54e9d7ddf4b161cf71, type: 2}
   _type: 4
   _speed: 6
-  _clip: {fileID: 8300000, guid: bc6e0326a7c3550439e6236b4e8e5f26, type: 3}
+  _clip: {fileID: 8300000, guid: fc7e8fcf201aeaa4c89613e2dac22604, type: 3}
   dir: {x: 1, y: 0}
 --- !u!61 &4259363519891750422
 BoxCollider2D:
@@ -155,7 +155,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 10}
+  m_Size: {x: 7, y: 4}
   m_EdgeRadius: 0
 --- !u!114 &-2175233792898418477
 MonoBehaviour:
