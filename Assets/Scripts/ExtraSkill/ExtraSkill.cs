@@ -58,7 +58,7 @@ public class ExtraSkill : MonoBehaviourPun
 
         var face = _dataBase.CharactorDatas[id].SkillIcon;
         var voice = _dataBase.CharactorDatas[id].SkillVoice;
-        InGameManager.Instance.ChangeClick(false);
+        InGameManager.Instance.ChangeIsClick(false);
         _icon.sprite = face;
 
         AudioManager.Instance.PlaySE(_se);
@@ -68,8 +68,28 @@ public class ExtraSkill : MonoBehaviourPun
         yield return new WaitForSeconds(1f);
         transform.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
 
-        if (isMine) state.OnEnter();
+        if (isMine)
+        {
+            state.OnEnter();
+            StartCoroutine(InvincibleTime());
+        }
 
-        InGameManager.Instance.ChangeClick(true);
+        InGameManager.Instance.ChangeIsClick(true);
+    }
+
+    IEnumerator InvincibleTime()
+    {
+        if (state == catState)
+        {
+            float t = 0;
+
+            while (t < 4)
+            {
+                yield return null;
+                t += Time.deltaTime;
+            }
+
+            InGameManager.Instance.ChangeInvincible(false);
+        }
     }
 }

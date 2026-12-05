@@ -15,6 +15,7 @@ public class DamageTextAnimation : MonoBehaviourPun
 
     public void OnDamage(int value)
     {
+        Debug.Log("damage");
         SetText(value);
         animator.SetTrigger("Damage");
     }

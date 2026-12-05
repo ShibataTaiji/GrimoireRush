@@ -35,7 +35,17 @@ public class Room : MonoBehaviourPunCallbacks
         );
     }
 
+    public void OnClickLeaveRoom()
+    {
+        if (PhotonNetwork.CurrentRoom.PlayerCount < PhotonNetwork.CurrentRoom.MaxPlayers)
+        {
+            if (!PhotonNetwork.InRoom) return;
 
+            _isClick = false;
+            PhotonNetwork.LeaveRoom();
+            obj.SetActive(false);
+        }
+    }
 
     private void Awake()
     {

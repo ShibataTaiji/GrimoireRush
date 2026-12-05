@@ -12,16 +12,6 @@ public class PlayerData
     {
         MagicBookCount = 0;
     }
-
-    public void OnDie()
-    {
-        if (HP <= 0)
-        {
-            InGameManager.Instance.IsClick = false;
-            HP = 0;
-            FadeManager.Instance.FadeOutLoadScene("ResultScene");
-        }
-    }
 }
 
 public enum PlayerType

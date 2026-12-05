@@ -38,6 +38,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     {
         if (_isDestory) return;  
         _isDestory = true;
+        InGameManager.Instance.AddItem();
 
         switch (_type)
         {
@@ -45,13 +46,10 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
                 InGameManager.Instance.AddAttackValue(10);
                 break;
             case PartType.Buff:
-                InGameManager.Instance.AddBuff();
+                InGameManager.Instance.AddBuffMagnification();
                 break;
             case PartType.Heal:
                 InGameManager.Instance.AddHeal(10);
-                break;
-            case PartType.Defense:
-                //InGameManager.Instance.AddDefense(10);
                 break;
             case PartType.MagicBook:
                 InGameManager.Instance.PlayerData.MagicBookCount++;
@@ -60,7 +58,6 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
 
         AudioManager.Instance.PlaySE(_clip);
         photonView.RPC(nameof(RPChangePart), RpcTarget.AllBuffered);
-        InGameManager.Instance.AddItem();
 
         if (photonView.IsMine)
         {

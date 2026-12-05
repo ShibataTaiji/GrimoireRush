@@ -28,6 +28,8 @@ public class PlayerUI : MonoBehaviourPun
     [SerializeField]
     private Animator _effectAnimator;
     [SerializeField]
+    private Animator _Buff;
+    [SerializeField]
     private DamageTextAnimation _textAnim;
     [SerializeField]
     private Image _playerIcon;
@@ -56,6 +58,12 @@ public class PlayerUI : MonoBehaviourPun
             _hptext.gameObject.SetActive(false);
             _allyLabels.SetActive(false);
         }
+    }
+
+    public void Buff()
+    {
+        Debug.Log("aaa");
+        _Buff.SetTrigger("Buff");
     }
 
     public void PlayTextAnim(int value)
@@ -108,6 +116,7 @@ public class PlayerUI : MonoBehaviourPun
             {
                 spawn.ChangeSpawn(true);
             }
+
             InGameManager.Instance.ChangeClick(true);
             _allyLabels.SetActive(false);
 

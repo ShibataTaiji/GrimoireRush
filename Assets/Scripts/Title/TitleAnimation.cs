@@ -10,6 +10,6 @@ public class TitleAnimation : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.DOScale(MaxScale, 5f).SetEase(ease);
+        transform.DOScale(MaxScale, 0.5f).SetEase(ease);
     }
 }

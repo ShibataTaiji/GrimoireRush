@@ -4,6 +4,20 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// クリック時なにかクリックしたことがわかるアニメーション
+/// バフは最後に与えて被れば＋3倍する
+/// ネコの無敵を秒数制限
+/// 探偵のEXはルーレットで決まる
+/// 
+/// ルーレット1内容
+/// 自分
+/// 敵
+/// 両者
+/// 
+/// ルーレット２内容
+/// -150～150回復のルーレット
+/// </summary>
 public class InGameManager : MonoBehaviourPunCallbacks
 {
     private static InGameManager _instance;
@@ -35,12 +49,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
             : PlayerType.Player2;
     }
 
-    public PlayerType GetPlayerType(Photon.Realtime.Player player)
-    {
-        int index = System.Array.IndexOf(PhotonNetwork.PlayerList, player);
-        return index == 0 ? PlayerType.Player1 : PlayerType.Player2;
-    }
-
     public bool isCheckMyType(PlayerType type) => MyType() == type;
     public int AttackValue => _playerData.AttackValue;
     public int MyID => _myID;
@@ -57,6 +65,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private PlayerData _playerData = new PlayerData();
     private int _myID = 0;
     private bool _isInvincible = false;
+    private int BuffMagnification = 2;
 
     private void Start()
     {
@@ -97,6 +106,38 @@ public class InGameManager : MonoBehaviourPunCallbacks
         FadeManager.Instance.FadeIn();
     }
 
+    public void AddBuffMagnification()
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type == MyType())
+            {
+                foreach (var slot in playerUI.Display.Icons)
+                {
+                    if (slot.sprite != _dataBase.GetTypeIcon(PartType.Buff))
+                    {
+                        return;
+                    }
+                }
+            }
+        }
+
+        photonView.RPC(nameof(PlayBuff), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber);
+        BuffMagnification += 1;
+    }
+
+    [PunRPC]
+    public void PlayBuff(int playerNum)
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if ((int)playerUI.Type == playerNum -1)
+            {
+                playerUI.Buff();
+            }
+        }
+    }
+
     public void ChangeInvincible(bool invincible)
     {
         _isInvincible = invincible;
@@ -112,10 +153,24 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void OnEnter()
     {
         PlaySpecial();
-        photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+        AttackMotion();
         AddHP();
         Extra();
         ResetValues();
+    }
+
+    void AttackMotion()
+    {
+        _playerData.AttackValue *= BuffMagnification;
+        photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+
+        foreach(var playerUI in _playersUI)
+        {
+            if (playerUI.Type != MyType() && _playerData.AttackValue > 0)
+            {
+                playerUI.OnDamage();
+            }
+        }
     }
 
     public void MaxHP()
@@ -186,11 +241,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void ChangeIsClick(bool value)
     {
         photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
-    }
-
-    public void ResetDifence()
-    {
-        photonView.RPC(nameof(RPCResetDefence), RpcTarget.Others);
     }
 
     private void FinishGame()
@@ -272,13 +322,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
-        Debug.Log(_playerData.DefenseValue + "分減る");
-        value -= _playerData.DefenseValue;
-        Debug.Log(value);
-
         if (_isInvincible)
         {
-            _isInvincible = false;
             value = 0;
             return;
         }
@@ -313,17 +358,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
         }
     }
 
-    [PunRPC]
-    public void RPCResetDefence()
-    {
-        _playerData.DefenseValue = 0;
-    }
-
-    public void AddDefense(int value)
-    {
-        _playerData.DefenseValue += value;
-    }
-
     public void AddHeal(int value)
     {
         _playerData.AddHP += value;
@@ -332,11 +366,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void AddAttackValue(int value)
     {
         _playerData.AttackValue += value;
-    }
-
-    public void AddBuff()
-    {
-        _playerData.AttackValue += _playerData.AttackValue / 2;
     }
 
     public void AddItem()

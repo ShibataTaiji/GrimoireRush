@@ -59,6 +59,7 @@ MonoBehaviour:
   - RPCExtra
   - SetText
   - PlayEnemyAnimation
+  - PlayBuff
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0
