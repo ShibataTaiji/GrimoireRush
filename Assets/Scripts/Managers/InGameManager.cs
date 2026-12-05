@@ -3,6 +3,7 @@ using Photon.Pun;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEngine.Rendering.DebugUI;
 
 /// <summary>
 /// クリック時なにかクリックしたことがわかるアニメーション
@@ -169,6 +170,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if (playerUI.Type != MyType() && _playerData.AttackValue > 0)
             {
                 playerUI.OnDamage();
+                playerUI.PlayTextAnim(_playerData.AttackValue);
             }
         }
     }
@@ -336,7 +338,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
             {
                 if (playerUI.Type == MyType())
                 {
-                    playerUI.PlayTextAnim(value);
                     playerUI.HPText.text = _playerData.HP.ToString();
                     UpdateSlider(_playerData.HP);
                     playerUI.OnDamage();

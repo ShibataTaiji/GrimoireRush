@@ -3762,8 +3762,8 @@ GameObject:
   - component: {fileID: 1660606049}
   - component: {fileID: 1660606051}
   - component: {fileID: 1660606052}
-  - component: {fileID: 1660606054}
   - component: {fileID: 1660606053}
+  - component: {fileID: 1660606054}
   m_Layer: 5
   m_Name: DamageText (TMP)
   m_TagString: Untagged
@@ -3810,7 +3810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: -20
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b9b90ec94d81bd4e8027bc56d4d5950, type: 2}
   m_sharedMaterial: {fileID: 8962806739885086948, guid: 7b9b90ec94d81bd4e8027bc56d4d5950, type: 2}
@@ -3819,8 +3819,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 255
-  m_fontColor: {r: 1, g: 0, b: 0, a: 0}
+    rgba: 4278190335
+  m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3941,10 +3941,10 @@ MonoBehaviour:
   ShowParameterInspector: 1
   m_SynchronizeParameters:
   - Type: 9
-    SynchronizeType: 0
+    SynchronizeType: 2
     Name: Damage
   m_SynchronizeLayers:
-  - SynchronizeType: 0
+  - SynchronizeType: 2
     LayerIndex: 0
 --- !u!95 &1660606054
 Animator:
@@ -4218,7 +4218,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190335
+    rgba: 167772415
   m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
