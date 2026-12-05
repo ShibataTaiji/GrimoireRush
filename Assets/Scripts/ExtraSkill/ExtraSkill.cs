@@ -16,9 +16,6 @@ public class ExtraSkill : MonoBehaviourPun
     private Image _icon;
     [SerializeField]
     private AudioClip _se;
-    [SerializeField]
-    private RectTransform _target;
-    private float _startX;
 
     private Cat catState = new();
     private Sister sisterState = new();
@@ -47,15 +44,8 @@ public class ExtraSkill : MonoBehaviourPun
         StartCoroutine(Expand(id,isMine));
     }
 
-    private void Start()
-    {
-        _startX = _icon.rectTransform.localPosition.x;
-    }
-
     private IEnumerator Expand(int id, bool isMine)
     {
-        _icon.rectTransform.localPosition = new Vector3(_startX, _icon.rectTransform.localPosition.y, 0); ;
-
         var face = _dataBase.CharactorDatas[id].SkillIcon;
         var voice = _dataBase.CharactorDatas[id].SkillVoice;
         InGameManager.Instance.ChangeIsClick(false);
@@ -64,7 +54,7 @@ public class ExtraSkill : MonoBehaviourPun
         AudioManager.Instance.PlaySE(_se);
         AudioManager.Instance.PlayVoice(voice);
 
-        transform.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=> _icon.rectTransform.DOMoveX(_target.position.x, 1f).SetEase(Ease.InOutSine));
+        transform.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine);
         yield return new WaitForSeconds(1f);
         transform.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
 

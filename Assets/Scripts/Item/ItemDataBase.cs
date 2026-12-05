@@ -7,7 +7,6 @@ public class ItemDataBase : ScriptableObject
 {
     public List<ItemData> ItemDatas;
     public List<ItemData> HaveItem;
-    public PartType Type => _clickPart;
     private PartType _clickPart;
 
     public void ChangePart(Item item)
@@ -26,6 +25,7 @@ public class ItemDataBase : ScriptableObject
         {
             if (itemData.ItemType == type)
             {
+                Debug.Log(itemData.ItemType);
                 return itemData.ItemIcon;
             }
         }

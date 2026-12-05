@@ -38,7 +38,9 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     {
         if (_isDestory) return;  
         _isDestory = true;
+        _dataBase.ChangePart(this);
         InGameManager.Instance.AddItem();
+
 
         switch (_type)
         {
@@ -57,7 +59,6 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
         }
 
         AudioManager.Instance.PlaySE(_clip);
-        photonView.RPC(nameof(RPChangePart), RpcTarget.AllBuffered);
 
         if (photonView.IsMine)
         {
@@ -68,12 +69,6 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
             gameObject.SetActive(false);                              
             photonView.RPC(nameof(DestroyItem), photonView.Owner);    
         }
-    }
-
-    [PunRPC]
-    void RPChangePart()
-    {
-        _dataBase.ChangePart(this);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

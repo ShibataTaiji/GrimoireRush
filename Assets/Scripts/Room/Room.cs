@@ -1,7 +1,6 @@
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
-using static UnityEngine.Audio.GeneratorInstance;
 
 public class Room : MonoBehaviourPunCallbacks
 {
@@ -74,10 +73,8 @@ public class Room : MonoBehaviourPunCallbacks
 
         if (PhotonNetwork.CurrentRoom == null) return;
 
-        // 2人揃っているか
         if (PhotonNetwork.PlayerList.Length < 2) return;
 
-        // 全員のCharacterIDが登録されているか
         foreach (Player player in PhotonNetwork.PlayerList)
         {
             if (!player.CustomProperties.ContainsKey("CharacterID"))
@@ -86,6 +83,7 @@ public class Room : MonoBehaviourPunCallbacks
             }
         }
 
+        obj.SetActive(false);
         _started = true;
 
         if (PhotonNetwork.IsMasterClient)
@@ -110,10 +108,8 @@ public class Room : MonoBehaviourPunCallbacks
         _isLoadServer = false;
     }
 
-    // ランダムで参加できるルームが存在しないなら、新規でルームを作成する
     public override void OnJoinRandomFailed(short returnCode, string message)
     {
-        // ルームの参加人数を2人に設定する
         var roomOptions = new RoomOptions();
         roomOptions.MaxPlayers = 2;
 
@@ -122,7 +118,7 @@ public class Room : MonoBehaviourPunCallbacks
 
     public override void OnPlayerEnteredRoom(Player newPlayer)
     {
-        CheckStart(); // 1人目の部屋に誰かが入ってきたとき
+        CheckStart();
     }
 
     public override void OnJoinedRoom()
@@ -133,6 +129,6 @@ public class Room : MonoBehaviourPunCallbacks
     public override void OnCreateRoomFailed(short returnCode, string message)
     {
         Debug.Log($"作成失敗: {message}");
-        PhotonNetwork.JoinRandomRoom(); // もう一度ランダム参加からやり直す
+        PhotonNetwork.JoinRandomRoom();
     }
 }

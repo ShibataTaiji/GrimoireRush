@@ -46,7 +46,7 @@ public class SpecialEffect : MonoBehaviourPun
         AudioManager.Instance.PlayVoice(voice);
 
         target.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=>
-        _icon.rectTransform.DOMoveX(_target.transform.position.x,2f)).SetEase(Ease.InOutSine);
+        _icon.rectTransform.DOMove(_target.transform.position,2f)).SetEase(Ease.InCirc);
         yield return new WaitForSeconds(2);
         target.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
 

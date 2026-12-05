@@ -16,10 +16,11 @@ public class DamageTextAnimation : MonoBehaviourPun
     public void OnDamage(int value)
     {
         Debug.Log("damage");
-        SetText(value);
+        photonView.RPC(nameof(SetText),RpcTarget.AllBuffered,value);
         animator.SetTrigger("Damage");
     }
 
+    [PunRPC]
     void SetText(int value)
     {
         value *= -1;
