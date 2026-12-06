@@ -3,6 +3,7 @@ using Photon.Pun;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI;
 using Image = UnityEngine.UI.Image;
 
 public class PlayerUI : MonoBehaviourPun
@@ -13,6 +14,7 @@ public class PlayerUI : MonoBehaviourPun
     public TextMeshProUGUI HPText => _hptext;
     public Slider HPBar => _hpBar;
     public ExtraSkill Extra => _extra;
+    public DamageTextAnimation DamageAnimator => _textAnim;
 
     public PlayerType Type;
     [SerializeField]
@@ -58,17 +60,13 @@ public class PlayerUI : MonoBehaviourPun
             _hptext.gameObject.SetActive(false);
             _allyLabels.SetActive(false);
         }
+
+        StartAction();
     }
 
     public void Buff()
     {
-        Debug.Log("aaa");
         _Buff.SetTrigger("Buff");
-    }
-
-    public void PlayTextAnim(int value)
-    {
-        _textAnim.OnDamage(value);
     }
 
     public void DestoryFill()
@@ -86,13 +84,20 @@ public class PlayerUI : MonoBehaviourPun
         _playerAnimator.SetTrigger("Damage");
     }
 
-    public void OnDamage()
+    public void Damage(int value)
+    {
+        photonView.RPC(nameof(OnDamage), RpcTarget.AllBuffered,value);
+    }
+
+    [PunRPC]
+    public void OnDamage(int value)
     {
         _playerAnimator.SetTrigger("Damage");
         _effectAnimator.SetTrigger("Attack");
+        _textAnim.OnDamage(value);
     }
 
-    public void StartAction(InGameManager inGameManager)
+    public void StartAction()
     {
         InGameManager.Instance.ChangeClick(false);
 
@@ -119,8 +124,6 @@ public class PlayerUI : MonoBehaviourPun
 
             InGameManager.Instance.ChangeClick(true);
             _allyLabels.SetActive(false);
-
-            Debug.Log(InGameManager.Instance.IsClick);
         }
     }
 }

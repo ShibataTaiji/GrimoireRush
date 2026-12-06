@@ -9,7 +9,11 @@ public class ItemClicker : MonoBehaviour
 
     void Update()
     {
-        if (waitTime > 0) waitTime -= Time.deltaTime;
+        if (waitTime > 0)
+        {
+            waitTime -= Time.deltaTime;
+            return;
+        }
 
         if (!Mouse.current.leftButton.wasPressedThisFrame || !InGameManager.Instance.IsClick || waitTime > 0) return;
 
@@ -24,7 +28,7 @@ public class ItemClicker : MonoBehaviour
         }
         else
         {
-            //waitTime = 3;
+            //waitTime = 1;
         }
     }
 }

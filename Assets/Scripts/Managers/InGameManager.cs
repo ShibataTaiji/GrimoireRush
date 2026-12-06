@@ -1,9 +1,9 @@
 using DG.Tweening;
 using Photon.Pun;
+using Photon.Pun.Demo.PunBasics;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static UnityEngine.Rendering.DebugUI;
 
 /// <summary>
 /// クリック時なにかクリックしたことがわかるアニメーション
@@ -54,6 +54,14 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public int AttackValue => _playerData.AttackValue;
     public int MyID => _myID;
     public ItemSpawner[] ItemSpawner => _itemSpawner;
+    public int PlayerID()
+    {
+        return PhotonNetwork.LocalPlayer.ActorNumber;
+    }
+    public int EnemyID()
+    {
+        return PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1;
+    }
 
     [SerializeField]
     private ItemSpawner[] _itemSpawner;
@@ -67,15 +75,41 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private int _myID = 0;
     private bool _isInvincible = false;
     private int BuffMagnification = 2;
+    private PlayerUI myUI()
+    {
+        foreach(var playerUI in _playersUI)
+        {
+            if (playerUI.Type == MyType())
+            {
+                return playerUI;
+            }
+        }
+
+        return null;
+    }
+
+    private PlayerUI enemyUI()
+    {
+        foreach (var playerUI in _playersUI)
+        {
+            if (playerUI.Type != MyType())
+            {
+                return playerUI;
+            }
+        }
+
+        return null;
+    }
 
     private void Start()
     {
         int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
         _myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
 
+
         foreach (var playerUI in _playersUI)
         {
-            playerUI.StartAction(this);
+            playerUI.StartAction();
 
             if (playerUI.Type == MyType())
             {
@@ -123,6 +157,14 @@ public class InGameManager : MonoBehaviourPunCallbacks
             }
         }
 
+        foreach(var slot in myUI().Display.Icons)
+        {
+            if (slot.sprite != _dataBase.GetTypeIcon(PartType.Buff))
+            {
+                return;
+            }
+        }
+
         photonView.RPC(nameof(PlayBuff), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber);
         BuffMagnification += 1;
     }
@@ -132,7 +174,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     {
         foreach (var playerUI in _playersUI)
         {
-            if ((int)playerUI.Type == playerNum -1)
+            if ((int)playerUI.Type == playerNum - 1)
             {
                 playerUI.Buff();
             }
@@ -164,15 +206,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     {
         _playerData.AttackValue *= BuffMagnification;
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
-
-        foreach(var playerUI in _playersUI)
-        {
-            if (playerUI.Type != MyType() && _playerData.AttackValue > 0)
-            {
-                playerUI.OnDamage();
-                playerUI.PlayTextAnim(_playerData.AttackValue);
-            }
-        }
     }
 
     public void MaxHP()
@@ -233,10 +266,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 playerUI.PlaySpecial();
                 return;
             }
-            else
-            {
-                playerUI.OnDamage();
-            }
         }
     }
 
@@ -264,13 +293,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
     }
 
     [PunRPC]
-    void RPCExtra(int actorNumber, int id , PhotonMessageInfo info)
+    void RPCExtra(int actorNumber, int id, PhotonMessageInfo info)
     {
         foreach (var playerUI in _playersUI)
         {
             if ((int)playerUI.Type == actorNumber - 1)
             {
-                playerUI.Extra.Play(id,info.Sender.IsLocal);
+                playerUI.Extra.Play(id, info.Sender.IsLocal);
             }
         }
     }
@@ -340,13 +369,16 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 {
                     playerUI.HPText.text = _playerData.HP.ToString();
                     UpdateSlider(_playerData.HP);
-                    playerUI.OnDamage();
+                    playerUI.Damage(value);
                 }
             }
 
             if (_playerData.HP <= 0)
             {
                 _playerData.HP = 0;
+
+                UpdateSlider(_playerData.HP);
+
                 foreach (var playerUI in _playersUI)
                 {
                     if ((int)playerUI.Type == PhotonNetwork.LocalPlayer.ActorNumber - 1)
@@ -369,13 +401,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
         _playerData.AttackValue += value;
     }
 
-    public void AddItem()
+    public void AddItem(int id)
     {
         foreach (var player in _playersUI)
         {
             if (player.Type == MyType())
             {
-                player.Display.AddItem();
+                player.Display.AddItem(id);
             }
         }
     }

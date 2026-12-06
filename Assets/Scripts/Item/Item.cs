@@ -39,7 +39,8 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
         if (_isDestory) return;  
         _isDestory = true;
         _dataBase.ChangePart(this);
-        InGameManager.Instance.AddItem();
+        int id = (int)_type;
+        InGameManager.Instance.AddItem(id);
 
 
         switch (_type)

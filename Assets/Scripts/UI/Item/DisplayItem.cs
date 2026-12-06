@@ -25,9 +25,9 @@ public class DisplayItem : MonoBehaviourPun
         photonView.RPC(nameof(RPCResetIcons), RpcTarget.AllBuffered);
     }
 
-    public void AddItem()
+    public void AddItem(int id)
     {
-        photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered);
+        photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered,id);
 
         if (counter >= 2)
         {
@@ -48,9 +48,8 @@ public class DisplayItem : MonoBehaviourPun
     }
 
     [PunRPC]
-    public void RPCAddItem()
+    public void RPCAddItem(int id)
     {
-
         foreach (var icon in _icons)
         {
             if (icon.sprite == null)
@@ -58,7 +57,7 @@ public class DisplayItem : MonoBehaviourPun
                 Color c = icon.color;
                 c.a = 1;
                 icon.color = c;
-                icon.sprite = _dataBase.GetIcon();
+                icon.sprite = _dataBase.GetIcon(id);
                 return;
             }
             else

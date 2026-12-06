@@ -1,17 +1,19 @@
+using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 [CreateAssetMenu(fileName = "ItemDataBase", menuName = "Scriptable Objects/ItemDataBase")]
 public class ItemDataBase : ScriptableObject
 {
     public List<ItemData> ItemDatas;
     public List<ItemData> HaveItem;
-    private PartType _clickPart;
+    private int _haveItemID;
 
     public void ChangePart(Item item)
     {
-        _clickPart = item.Type;
+        _haveItemID = (int)item.Type;
     }
 
     public void ResetHaveItem()
@@ -25,7 +27,6 @@ public class ItemDataBase : ScriptableObject
         {
             if (itemData.ItemType == type)
             {
-                Debug.Log(itemData.ItemType);
                 return itemData.ItemIcon;
             }
         }
@@ -33,11 +34,12 @@ public class ItemDataBase : ScriptableObject
         return null;
     }
 
-    public Sprite GetIcon()
+    public Sprite GetIcon(int id)
     {
+        var type = (PartType)id;
         foreach (var itemData in ItemDatas)
         {
-            if (itemData.ItemType == _clickPart)
+            if (itemData.ItemType == type)
             {
                 return itemData.ItemIcon;
             }
