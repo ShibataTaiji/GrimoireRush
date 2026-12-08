@@ -54,6 +54,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public int AttackValue => _playerData.AttackValue;
     public int MyID => _myID;
     public ItemSpawner[] ItemSpawner => _itemSpawner;
+    public CharactorDataBase CharaDataBase => charactorDataBase;
     public int PlayerID()
     {
         return PhotonNetwork.LocalPlayer.ActorNumber;
@@ -80,19 +81,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
         foreach(var playerUI in _playersUI)
         {
             if (playerUI.Type == MyType())
-            {
-                return playerUI;
-            }
-        }
-
-        return null;
-    }
-
-    private PlayerUI enemyUI()
-    {
-        foreach (var playerUI in _playersUI)
-        {
-            if (playerUI.Type != MyType())
             {
                 return playerUI;
             }
@@ -370,6 +358,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
                     playerUI.HPText.text = _playerData.HP.ToString();
                     UpdateSlider(_playerData.HP);
                     playerUI.Damage(value);
+                    return;
                 }
             }
 

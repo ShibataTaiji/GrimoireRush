@@ -61,6 +61,10 @@ MonoBehaviour:
   - PlayEnemyAnimation
   - PlayBuff
   - OnDamage
+  - RPCWaitValue
+  - RPCChangeNoClickFace
+  - RPCResetFace
+  - WaitValue
   DisableAutoOpenWizard: 1
   ShowSettings: 1
   DevRegionSetOnce: 0

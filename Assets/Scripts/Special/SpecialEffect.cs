@@ -39,17 +39,14 @@ public class SpecialEffect : MonoBehaviourPun
         _icon.rectTransform.localPosition = _startPos;
         var face = _dataBase.CharactorDatas[id].SpecialIcon;
         var voice = _dataBase.CharactorDatas[id].SpecialVoice;
-        InGameManager.Instance.ChangeClick(false);
         _icon.sprite = face;
 
         AudioManager.Instance.PlaySE(_se);
         AudioManager.Instance.PlayVoice(voice);
 
-        target.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=>
-        _icon.rectTransform.DOMove(_target.transform.position,2f)).SetEase(Ease.InCirc);
+        target.DOScaleX(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=>
+        _icon.rectTransform.DOMoveX(_target.transform.position.x,2.2f)).SetEase(Ease.InCirc);
         yield return new WaitForSeconds(2);
-        target.DOScaleY(0, 0.3f).SetEase(Ease.InOutSine);
-
-        InGameManager.Instance.ChangeClick(true);
+        target.DOScaleX(0, 0.3f).SetEase(Ease.InOutSine);
     }
 }

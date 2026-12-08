@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.Audio;
-using UnityEngine.UI;
+using Slider = UnityEngine.UI.Slider;
 
 public class AudioVolume : MonoBehaviour
 {
     [SerializeField]
     private AudioMixer mixer;
-    [SerializeField] 
+    [SerializeField]
     private Slider masterSlider;
     [SerializeField]
     private Slider bgmSlider;
@@ -16,19 +16,28 @@ public class AudioVolume : MonoBehaviour
     private Slider voiceSlider;
     [SerializeField]
     private GameObject options;
+    [SerializeField]
+    private AudioSource BGM;
 
-    void Awake()
+    void Start()
     {
         Setup(masterSlider, "MasterVolume");
         Setup(bgmSlider, "BGMVolume");
         Setup(seSlider, "SEVolume");
         Setup(voiceSlider, "VoiceVolume");
         options.SetActive(false);
+
+        BGM.Play();
+    }
+
+    public void ReSet()
+    {
+        PlayerPrefs.DeleteAll();
     }
 
     void Setup(Slider slider, string param)
     {
-        float v = PlayerPrefs.GetFloat(param, 1f);
+        float v = PlayerPrefs.GetFloat(param, 0.5f);
         slider.value = v;
         SetVolume(param, v);
 

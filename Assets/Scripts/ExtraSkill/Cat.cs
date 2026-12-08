@@ -1,10 +1,9 @@
-using System.Collections;
-using UnityEngine;
-
 public class Cat : IExtra
 {
-    public void OnEnter()
+    private float waitTime = 3;
+
+    public void OnEnter(ExtraSkill skill)
     {
-        InGameManager.Instance.ChangeInvincible(true);
+        skill.Cliker.SetWaitTime(waitTime);
     }
 }

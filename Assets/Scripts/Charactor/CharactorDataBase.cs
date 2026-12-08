@@ -38,6 +38,7 @@ public class CharactorData
 {
     public Sprite CharactorIcon;
     public Sprite SpecialIcon;
+    public Sprite NoClickIcon;
     public Sprite SkillIcon;
     public int ID;
     public AudioClip SpecialVoice;

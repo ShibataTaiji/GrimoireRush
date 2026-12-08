@@ -6,9 +6,7 @@ using Image = UnityEngine.UI.Image;
 
 public class ExtraSkill : MonoBehaviourPun
 {
-    public Cat Cat => catState;
-    public Sister Sister => sisterState;
-    public Detective Detective => detectiveState;
+    public ItemClicker Cliker => _clicker;
 
     [SerializeField]
     private CharactorDataBase _dataBase;
@@ -16,6 +14,8 @@ public class ExtraSkill : MonoBehaviourPun
     private Image _icon;
     [SerializeField]
     private AudioClip _se;
+    [SerializeField]
+    private ItemClicker _clicker;
 
     private Cat catState = new();
     private Sister sisterState = new();
@@ -60,26 +60,10 @@ public class ExtraSkill : MonoBehaviourPun
 
         if (isMine)
         {
-            state.OnEnter();
-            StartCoroutine(InvincibleTime());
+            Debug.Log(state + "のEX");
+            state.OnEnter(this);
         }
 
         InGameManager.Instance.ChangeIsClick(true);
-    }
-
-    IEnumerator InvincibleTime()
-    {
-        if (state == catState)
-        {
-            float t = 0;
-
-            while (t < 4)
-            {
-                yield return null;
-                t += Time.deltaTime;
-            }
-
-            InGameManager.Instance.ChangeInvincible(false);
-        }
     }
 }

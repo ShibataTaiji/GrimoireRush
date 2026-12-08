@@ -64,6 +64,18 @@ public class PlayerUI : MonoBehaviourPun
         StartAction();
     }
 
+    public void NoClicked()
+    {
+        int id = InGameManager.Instance.MyID;
+        photonView.RPC(nameof(RPCChangeNoClickFace), RpcTarget.All, id);
+    }
+
+    public void ResetIcon()
+    {
+        int id = InGameManager.Instance.MyID;
+        photonView.RPC(nameof(RPCResetFace), RpcTarget.All, id);
+    }
+
     public void Buff()
     {
         _Buff.SetTrigger("Buff");
@@ -90,8 +102,25 @@ public class PlayerUI : MonoBehaviourPun
     }
 
     [PunRPC]
+    private void RPCChangeNoClickFace(int id)
+    {
+        var Icon = InGameManager.Instance.CharaDataBase.CharactorDatas[id].NoClickIcon;
+
+        _playerIcon.sprite = Icon;
+    }
+
+    [PunRPC]
+    private void RPCResetFace(int id)
+    {
+        var Icon = InGameManager.Instance.CharaDataBase.CharactorDatas[id].CharactorIcon;
+
+        _playerIcon.sprite = Icon;
+    }
+
+    [PunRPC]
     public void OnDamage(int value)
     {
+        Debug.Log("呼ばれたよー");
         _playerAnimator.SetTrigger("Damage");
         _effectAnimator.SetTrigger("Attack");
         _textAnim.OnDamage(value);

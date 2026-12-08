@@ -1,4 +1,4 @@
 public interface IExtra
 {
-    public void OnEnter();
+    public void OnEnter(ExtraSkill skill);
 }

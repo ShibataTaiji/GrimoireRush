@@ -52,7 +52,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
                 InGameManager.Instance.AddBuffMagnification();
                 break;
             case PartType.Heal:
-                InGameManager.Instance.AddHeal(10);
+                InGameManager.Instance.AddHeal(20);
                 break;
             case PartType.MagicBook:
                 InGameManager.Instance.PlayerData.MagicBookCount++;
