@@ -1,6 +1,6 @@
 using DG.Tweening;
 using Photon.Pun;
-using System;
+using Photon.Realtime;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -58,7 +58,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private CharactorDataBase charactorDataBase;
     [SerializeField]
     private ItemDataBase _dataBase;
+    [SerializeField]
+    private AudioClip _up;
     private PlayerData _playerData = new PlayerData();
+    private AudioSource _source;
     private int _myID = 0;
     private bool _isInvincible = false;
     private int BuffMagnification = 2;
@@ -81,6 +84,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
         int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
         _myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
 
+        ExCooldownSync.NotifyUsed(5);
 
         foreach (var playerUI in _playersUI)
         {
@@ -114,6 +118,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
         }
 
         FadeManager.Instance.FadeIn();
+        _source = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -145,6 +150,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             }
         }
 
+        _source.PlayOneShot(_up);
         photonView.RPC(nameof(PlayBuff), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber);
         BuffMagnification += 1;
     }
@@ -191,6 +197,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void skillAddHP()
     {
         _playerData.HP += 100;
+        _playerData.HP = Mathf.Clamp(_playerData.HP, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
         {
@@ -266,9 +273,15 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     void Extra()
     {
-        if (_playerData.MagicBookCount == 3 && _playerData.EXCoolTime <= 0)
+        float cooltime;
+
+        Player owner = PhotonNetwork.CurrentRoom?.GetPlayer((int)MyType() + 1);
+        if (owner == null) return;
+        cooltime = ExCooldownSync.GetRemaining(owner);
+
+        if (_playerData.MagicBookCount == 3 && cooltime <= 0)
         {
-            _playerData.EXCoolTime = 5;
+            ExCooldownSync.NotifyUsed(5);
             photonView.RPC(nameof(RPCExtra), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber, _myID); ;
         }
     }
@@ -340,7 +353,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         var ui = myUI();
         ui.HPText.text = _playerData.HP.ToString();
-        UpdateSlider(_playerData.HP);  
+        UpdateSlider(_playerData.HP);
 
         photonView.RPC(nameof(RPCPlayDamage), RpcTarget.All,
             PhotonNetwork.LocalPlayer.ActorNumber, value);

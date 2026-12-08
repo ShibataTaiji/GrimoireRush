@@ -136,6 +136,26 @@ AudioMixerSnapshotController:
     472d57eee482adf42bf132c27dd2c108: -30
     72b118ff0d78218408f44d493fd0b4d2: -30
   m_TransitionOverrides: {}
+--- !u!244 &2258946056707790156
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 2dd39724a507dc24f832835c7095df91
+  m_EffectName: Normalize
+  m_MixLevel: be45b69e7bdc57c42be32f10cc3f19cb
+  m_Parameters:
+  - m_ParameterName: Fade in time
+    m_GUID: d5385758ba5b39748a3153f836cce75a
+  - m_ParameterName: Lowest volume
+    m_GUID: 012b8eb7901e58e4fbc89f6ac4921084
+  - m_ParameterName: Maximum amp
+    m_GUID: 11af67543bb277441842a4563d5305f6
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!244 &2517180290201060981
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

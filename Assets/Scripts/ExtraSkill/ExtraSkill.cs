@@ -1,9 +1,11 @@
 using DG.Tweening;
 using Photon.Pun;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
+[RequireComponent(typeof(AudioSource))]
 public class ExtraSkill : MonoBehaviourPun
 {
     public ItemClicker Cliker => _clicker;
@@ -16,12 +18,20 @@ public class ExtraSkill : MonoBehaviourPun
     private AudioClip _se;
     [SerializeField]
     private ItemClicker _clicker;
+    [SerializeField]
+    private TextMeshProUGUI _text;
+    private AudioSource _source;
 
     private Cat catState = new();
     private Sister sisterState = new();
     private Detective detectiveState = new();
 
     private IExtra state;
+
+    private void Awake()
+    {
+        _source = GetComponent<AudioSource>();
+    }
 
     public void ChangeState(int id)
     {
@@ -48,10 +58,11 @@ public class ExtraSkill : MonoBehaviourPun
     {
         var face = _dataBase.CharactorDatas[id].SkillIcon;
         var voice = _dataBase.CharactorDatas[id].SkillVoice;
+        _text.text = _dataBase.CharactorDatas[id].SkillName;
         InGameManager.Instance.ChangeIsClick(false);
         _icon.sprite = face;
 
-        AudioManager.Instance.PlaySE(_se);
+        _source.PlayOneShot(_se);
         AudioManager.Instance.PlayVoice(voice);
 
         transform.DOScaleY(1, 0.3f).SetEase(Ease.InOutSine);
@@ -60,7 +71,6 @@ public class ExtraSkill : MonoBehaviourPun
 
         if (isMine)
         {
-            Debug.Log(state + "のEX");
             state.OnEnter(this);
         }
 

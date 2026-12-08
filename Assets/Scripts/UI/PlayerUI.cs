@@ -97,7 +97,7 @@ public class PlayerUI : MonoBehaviourPun
 
     public void Damage(int value)
     {
-        photonView.RPC(nameof(OnDamage), RpcTarget.AllBuffered,value);
+        OnDamage(value);
     }
 
     [PunRPC]
