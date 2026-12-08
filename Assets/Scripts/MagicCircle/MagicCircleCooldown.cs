@@ -5,16 +5,13 @@ using Image = UnityEngine.UI.Image;
 [RequireComponent(typeof(PhotonView))]
 public class MagicCircleCooldown : MonoBehaviourPun
 {
-    [SerializeField]
-    private PlayerType _type;
-    [SerializeField]
-    private PlayerUI _playerUI;
-    [SerializeField]
-    private AudioClip _clip;
-    private bool isPlaySE = false;
+    [SerializeField] private PlayerType _type;
+    [SerializeField] private AudioClip _clip;
+
     private Image _magic;
-    private float remaining;
-    float duraction = 5;
+    private bool _isPlaySE;
+
+    private const float Duration = 5f;
 
     private void Awake()
     {
@@ -23,37 +20,26 @@ public class MagicCircleCooldown : MonoBehaviourPun
 
     private void Update()
     {
-        if(InGameManager.Instance.PlayerData.EXCoolTime > 0)
-        {
-            if(!isPlaySE) isPlaySE = false;
+        if (PhotonNetwork.LocalPlayer.ActorNumber - 1 != (int)_type) return;
 
-            remaining = duraction - InGameManager.Instance.PlayerData.EXCoolTime;
-            _magic.fillAmount = (remaining / duraction);
+        float cooldown = InGameManager.Instance.PlayerData.EXCoolTime;
+
+        if (cooldown > 0)
+        {
+            _isPlaySE = false;
+
+            float progress = 1f - cooldown / Duration;
+            _magic.fillAmount = Mathf.Clamp01(progress);
         }
         else
         {
-            if(!isPlaySE)
+            if (!_isPlaySE)
             {
                 AudioManager.Instance.PlaySE(_clip);
+                _isPlaySE = true;
             }
 
-            isPlaySE = true;
-            _magic.fillAmount = 1;
-        }
-    }
-
-    public void ResetMagic()
-    {
-        int id = PhotonNetwork.LocalPlayer.ActorNumber;
-        photonView.RPC(nameof(RPCSetImage), RpcTarget.AllBuffered,id);
-    }
-
-    [PunRPC]
-    void RPCSetImage(int id)
-    {
-        if(id == PhotonNetwork.LocalPlayer.ActorNumber)
-        {
-            _magic.fillAmount = 0;
+            _magic.fillAmount = 1f;
         }
     }
 }
