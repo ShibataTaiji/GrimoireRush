@@ -1,24 +1,9 @@
 using DG.Tweening;
 using Photon.Pun;
-using Photon.Pun.Demo.PunBasics;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// クリック時なにかクリックしたことがわかるアニメーション
-/// バフは最後に与えて被れば＋3倍する
-/// ネコの無敵を秒数制限
-/// 探偵のEXはルーレットで決まる
-/// 
-/// ルーレット1内容
-/// 自分
-/// 敵
-/// 両者
-/// 
-/// ルーレット２内容
-/// -150～150回復のルーレット
-/// </summary>
 public class InGameManager : MonoBehaviourPunCallbacks
 {
     private static InGameManager _instance;
@@ -76,9 +61,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private int _myID = 0;
     private bool _isInvincible = false;
     private int BuffMagnification = 2;
+    private bool _isFinished = false;
     private PlayerUI myUI()
     {
-        foreach(var playerUI in _playersUI)
+        foreach (var playerUI in _playersUI)
         {
             if (playerUI.Type == MyType())
             {
@@ -129,6 +115,11 @@ public class InGameManager : MonoBehaviourPunCallbacks
         FadeManager.Instance.FadeIn();
     }
 
+    private void Update()
+    {
+        _playerData.Update();
+    }
+
     public void AddBuffMagnification()
     {
         foreach (var playerUI in _playersUI)
@@ -145,7 +136,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             }
         }
 
-        foreach(var slot in myUI().Display.Icons)
+        foreach (var slot in myUI().Display.Icons)
         {
             if (slot.sprite != _dataBase.GetTypeIcon(PartType.Buff))
             {
@@ -196,9 +187,9 @@ public class InGameManager : MonoBehaviourPunCallbacks
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
     }
 
-    public void MaxHP()
+    public void skillAddHP()
     {
-        _playerData.HP = _playerData.MaxHP;
+        _playerData.HP += 100;
 
         foreach (var playerUI in _playersUI)
         {
@@ -274,8 +265,9 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     void Extra()
     {
-        if (_playerData.MagicBookCount == 3)
+        if (_playerData.MagicBookCount == 3 && _playerData.EXCoolTime <= 0)
         {
+            _playerData.EXCoolTime = 5;
             photonView.RPC(nameof(RPCExtra), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber, _myID); ;
         }
     }
@@ -341,44 +333,46 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
-        if (_isInvincible)
+        if (_isInvincible || _isFinished || value <= 0) return;
+
+        _playerData.HP = Mathf.Max(0, _playerData.HP - value);
+
+        var ui = myUI();
+        ui.HPText.text = _playerData.HP.ToString();
+        UpdateSlider(_playerData.HP);  
+
+        photonView.RPC(nameof(RPCPlayDamage), RpcTarget.All,
+            PhotonNetwork.LocalPlayer.ActorNumber, value);
+
+        if (_playerData.HP <= 0)
         {
-            value = 0;
-            return;
+            _isFinished = true;
+            WinOrLose.isWin = false;
+            photonView.RPC(nameof(RPCYourWin), RpcTarget.Others);
+            ui.DestoryFill();
+            FinishGame();
         }
+    }
 
-        if (value > 0)
+    [PunRPC]
+    private void RPCYourWin()
+    {
+        WinOrLose.isWin = true;
+    }
+
+    [PunRPC]
+    private void RPCPlayDamage(int actorNumber, int value)
+    {
+        foreach (var playerUI in _playersUI)
         {
-            _playerData.HP -= value;
-
-            foreach (var playerUI in _playersUI)
+            if ((int)playerUI.Type == actorNumber - 1)
             {
-                if (playerUI.Type == MyType())
-                {
-                    playerUI.HPText.text = _playerData.HP.ToString();
-                    UpdateSlider(_playerData.HP);
-                    playerUI.Damage(value);
-                    return;
-                }
-            }
-
-            if (_playerData.HP <= 0)
-            {
-                _playerData.HP = 0;
-
-                UpdateSlider(_playerData.HP);
-
-                foreach (var playerUI in _playersUI)
-                {
-                    if ((int)playerUI.Type == PhotonNetwork.LocalPlayer.ActorNumber - 1)
-                    {
-                        playerUI.DestoryFill();
-                    }
-                }
-                FinishGame();
+                playerUI.Damage(value);
+                break;
             }
         }
     }
+
 
     public void AddHeal(int value)
     {

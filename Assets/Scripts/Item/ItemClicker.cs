@@ -52,7 +52,7 @@ public class ItemClicker : MonoBehaviourPun
         }
         else
         {
-            WaitValue(1);
+            WaitValue(0.3f);
         }
     }
 

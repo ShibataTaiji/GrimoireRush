@@ -21,7 +21,7 @@ MonoBehaviour:
     SpecialVoice: {fileID: 8300000, guid: 8b421889e188a8245840f79154866f4e, type: 3}
     SkillVoice: {fileID: 8300000, guid: 4f7973ebbc163784ca2c23df019a13e3, type: 3}
     SkillName: "\u30D5\u30A1\u30E9\u30AA\u306E\u5B88\u308A"
-    SkillExplanation: "2\u79D2\u9593\u76F8\u624B\u306F\u30A2\u30A4\u30C6\u30E0\u304C\u53D6\u308C\u306A\u3044"
+    SkillExplanation: "1\u79D2\u9593\u76F8\u624B\u306F\u30A2\u30A4\u30C6\u30E0\u304C\u53D6\u308C\u306A\u3044"
   - CharactorIcon: {fileID: 6785154941570252749, guid: a649f693026dd784c8efe3f6b7aeae9e, type: 3}
     SpecialIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
     NoClickIcon: {fileID: 2027060113442082943, guid: 9ed41b567ca3b6a4285288eb9bfbcaa8, type: 3}
@@ -30,7 +30,7 @@ MonoBehaviour:
     SpecialVoice: {fileID: 8300000, guid: bc6e0326a7c3550439e6236b4e8e5f26, type: 3}
     SkillVoice: {fileID: 8300000, guid: ba24f155a849a784da5933447f975f08, type: 3}
     SkillName: "\u30A2\u30EA\u30D0\u30A4\u5D29\u3057"
-    SkillExplanation: "\u4F55\u304C\u8D77\u3053\u308B\u304B\u308F\u304B\u3089\u306A\u3044"
+    SkillExplanation: "\u306A\u3044"
   - CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
     SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}
     NoClickIcon: {fileID: 1568180506079581120, guid: 98487e82d4f5e534a9d85b513a7a878d, type: 3}
@@ -39,7 +39,7 @@ MonoBehaviour:
     SpecialVoice: {fileID: 8300000, guid: d95d33958e7c08d44bb3735eb3e44ded, type: 3}
     SkillVoice: {fileID: 8300000, guid: b9064e1d8bcc25c4f8de5179f71688be, type: 3}
     SkillName: "\u795E\u69D8\u3001\u304A\u9858\u3044\u3057\u307E\u3059\uFF01"
-    SkillExplanation: "HP\u3092\u5168\u56DE\u5FA9\u3059\u308B"
+    SkillExplanation: "HP\u3092100\u56DE\u5FA9\u3059\u308B"
   SelectData:
     CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
     SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}

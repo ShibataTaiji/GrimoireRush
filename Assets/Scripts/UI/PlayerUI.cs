@@ -120,7 +120,6 @@ public class PlayerUI : MonoBehaviourPun
     [PunRPC]
     public void OnDamage(int value)
     {
-        Debug.Log("呼ばれたよー");
         _playerAnimator.SetTrigger("Damage");
         _effectAnimator.SetTrigger("Attack");
         _textAnim.OnDamage(value);
