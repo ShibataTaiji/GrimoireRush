@@ -12,7 +12,6 @@ public class MagicCircleCooldown : MonoBehaviourPun
     [SerializeField]
     private AudioClip _clip;
     private bool isPlaySE = false;
-    private bool isSame = false;
     private Image _magic;
     private float remaining;
     float duraction = 5;
@@ -20,18 +19,10 @@ public class MagicCircleCooldown : MonoBehaviourPun
     private void Awake()
     {
         _magic = GetComponent<Image>();
-
-        if (_type == _playerUI.Type)
-        {
-            isSame = true;
-        }
-        else isSame = false;
     }
 
     private void Update()
     {
-        if (!isSame) return;
-
         if(InGameManager.Instance.PlayerData.EXCoolTime > 0)
         {
             if(!isPlaySE) isPlaySE = false;
@@ -60,7 +51,7 @@ public class MagicCircleCooldown : MonoBehaviourPun
     [PunRPC]
     void RPCSetImage(int id)
     {
-        if(id == PhotonNetwork.LocalPlayer.ActorNumber - 1)
+        if(id == PhotonNetwork.LocalPlayer.ActorNumber)
         {
             _magic.fillAmount = 0;
         }

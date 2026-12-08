@@ -3,7 +3,6 @@ using Photon.Pun;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 using Image = UnityEngine.UI.Image;
 
 public class PlayerUI : MonoBehaviourPun
