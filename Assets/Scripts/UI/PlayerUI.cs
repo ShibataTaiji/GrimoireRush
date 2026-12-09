@@ -95,11 +95,6 @@ public class PlayerUI : MonoBehaviourPun
         _playerAnimator.SetTrigger("Damage");
     }
 
-    public void Damage(int value)
-    {
-        OnDamage(value);
-    }
-
     [PunRPC]
     private void RPCChangeNoClickFace(int id)
     {
@@ -116,7 +111,6 @@ public class PlayerUI : MonoBehaviourPun
         _playerIcon.sprite = Icon;
     }
 
-    [PunRPC]
     public void OnDamage(int value)
     {
         _playerAnimator.SetTrigger("Damage");

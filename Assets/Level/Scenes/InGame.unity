@@ -814,12 +814,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1036140013}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1817064095}
-    - targetCorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1817064094}
     - targetCorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1162147918}
@@ -4413,11 +4407,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5234034724363880316, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
   m_PrefabInstance: {fileID: 235712086}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1162147916 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1007152489157513080, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
-  m_PrefabInstance: {fileID: 235712086}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1162147917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4457,13 +4446,13 @@ MonoBehaviour:
   ShowParameterInspector: 1
   m_SynchronizeParameters:
   - Type: 9
-    SynchronizeType: 1
+    SynchronizeType: 0
     Name: Attack
   - Type: 9
-    SynchronizeType: 1
+    SynchronizeType: 0
     Name: Special
   m_SynchronizeLayers:
-  - SynchronizeType: 1
+  - SynchronizeType: 0
     LayerIndex: 0
 --- !u!1 &1201042314
 GameObject:
@@ -5386,10 +5375,10 @@ MonoBehaviour:
   ShowParameterInspector: 1
   m_SynchronizeParameters:
   - Type: 9
-    SynchronizeType: 2
+    SynchronizeType: 0
     Name: Damage
   m_SynchronizeLayers:
-  - SynchronizeType: 2
+  - SynchronizeType: 0
     LayerIndex: 0
 --- !u!95 &1660606054
 Animator:
@@ -5654,7 +5643,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: aaa
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7b9b90ec94d81bd4e8027bc56d4d5950, type: 2}
   m_sharedMaterial: {fileID: 8962806739885086948, guid: 7b9b90ec94d81bd4e8027bc56d4d5950, type: 2}
@@ -5663,7 +5652,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 2768240895
+    rgba: 255
   m_fontColor: {r: 1, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5807,66 +5796,22 @@ MonoBehaviour:
   ShowParameterInspector: 1
   m_SynchronizeParameters:
   - Type: 9
-    SynchronizeType: 1
+    SynchronizeType: 0
     Name: Damage
   m_SynchronizeLayers:
-  - SynchronizeType: 1
+  - SynchronizeType: 0
     LayerIndex: 0
 --- !u!114 &1817064093 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8842163500561520555, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
   m_PrefabInstance: {fileID: 235712086}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1162147916}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!114 &1817064094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1162147916}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b8c4a61274f60b4ea5fb4299cfdbf14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonAnimatorView
-  ShowLayerWeightsInspector: 1
-  ShowParameterInspector: 1
-  m_SynchronizeParameters:
-  - Type: 9
-    SynchronizeType: 0
-    Name: Damage
-  m_SynchronizeLayers:
-  - SynchronizeType: 0
-    LayerIndex: 0
---- !u!114 &1817064095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1162147916}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents:
-  - {fileID: 1817064094}
-  sceneViewId: 12
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
 --- !u!1 &1940747659 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1105985698418137269, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}

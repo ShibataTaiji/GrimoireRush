@@ -50,6 +50,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
         return PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1;
     }
 
+    int EnemyPlayerID()
+    {
+        return PhotonNetwork.LocalPlayer.ActorNumber == 1
+            ? 2
+            : 1;
+    }
+
     [SerializeField]
     private ItemSpawner[] _itemSpawner;
     [SerializeField]
@@ -167,11 +174,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
         }
     }
 
-    public void ChangeInvincible(bool invincible)
-    {
-        _isInvincible = invincible;
-    }
-
     public void ResetValues()
     {
         _playerData.AttackValue = 0;
@@ -183,6 +185,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     {
         PlaySpecial();
         AttackMotion();
+        PlayAnim(_playerData.AttackValue);
         AddHP();
         Extra();
         ResetValues();
@@ -271,6 +274,16 @@ public class InGameManager : MonoBehaviourPunCallbacks
         photonView.RPC(nameof(RPCUpdateSlider), RpcTarget.AllBuffered, value, PhotonNetwork.LocalPlayer.ActorNumber);
     }
 
+    void PlayAnim(int value)
+    {
+        if (_isInvincible || _isFinished || value <= 0) return;
+
+        photonView.RPC(nameof(RPCPlayDamage),
+            RpcTarget.All,
+            EnemyPlayerID(), 
+            value);
+    }
+
     void Extra()
     {
         float cooltime;
@@ -355,9 +368,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
         ui.HPText.text = _playerData.HP.ToString();
         UpdateSlider(_playerData.HP);
 
-        photonView.RPC(nameof(RPCPlayDamage), RpcTarget.All,
-            PhotonNetwork.LocalPlayer.ActorNumber, value);
-
         if (_playerData.HP <= 0)
         {
             _isFinished = true;
@@ -381,7 +391,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
         {
             if ((int)playerUI.Type == actorNumber - 1)
             {
-                playerUI.Damage(value);
+                playerUI.OnDamage(value);
                 break;
             }
         }
