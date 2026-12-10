@@ -36,18 +36,26 @@ public class InGameManager : MonoBehaviourPunCallbacks
             : PlayerType.Player2;
     }
 
-    public bool isCheckMyType(PlayerType type) => MyType() == type;
-    public int AttackValue => _playerData.AttackValue;
     public int MyID => _myID;
     public ItemSpawner[] ItemSpawner => _itemSpawner;
     public CharactorDataBase CharaDataBase => charactorDataBase;
-    public int PlayerID()
-    {
-        return PhotonNetwork.LocalPlayer.ActorNumber;
-    }
+    public ItemDataBase ItemDataBase => _dataBase;
     public int EnemyID()
     {
         return PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1;
+    }
+
+    public PlayerUI GetPlayerUI(int id)
+    {
+        foreach(var playerui in _playersUI)
+        {
+            if((int)playerui.Type == id - 1)
+            {
+                return playerui;
+            }
+        }
+
+        return null;
     }
 
     int EnemyPlayerID()
@@ -71,7 +79,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private AudioSource _source;
     private int _myID = 0;
     private bool _isInvincible = false;
-    private int BuffMagnification = 2;
     private bool _isFinished = false;
     private PlayerUI myUI()
     {
@@ -159,7 +166,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         _source.PlayOneShot(_up);
         photonView.RPC(nameof(PlayBuff), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber);
-        BuffMagnification += 1;
+        _playerData.BuffMagnification += 1;
     }
 
     [PunRPC]
@@ -193,13 +200,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     void AttackMotion()
     {
-        _playerData.AttackValue *= BuffMagnification;
+        _playerData.AttackValue *= _playerData.BuffMagnification;
         photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
     }
 
     public void skillAddHP()
     {
-        _playerData.HP += 100;
+        _playerData.HP += 150;
         _playerData.HP = Mathf.Clamp(_playerData.HP, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
@@ -336,6 +343,11 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if ((int)playerUI.Type == actorNumber - 1)
             {
                 playerUI.HPBar.value = hp;
+
+                if(hp <= 0)
+                {
+                    playerUI.DestoryFill();
+                }
             }
         }
     }
@@ -374,6 +386,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             WinOrLose.isWin = false;
             photonView.RPC(nameof(RPCYourWin), RpcTarget.Others);
             ui.DestoryFill();
+            UpdateSlider(_playerData.HP);
             FinishGame();
         }
     }

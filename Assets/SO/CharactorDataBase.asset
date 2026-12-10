@@ -29,8 +29,8 @@ MonoBehaviour:
     ID: 1
     SpecialVoice: {fileID: 8300000, guid: c14402b91729b504ba098cbbaa00d59c, type: 3}
     SkillVoice: {fileID: 8300000, guid: 1eba2c8d4a40f584a91d07773030e4e5, type: 3}
-    SkillName: "\u30A2\u30EA\u30D0\u30A4\u5D29\u3057"
-    SkillExplanation: "\u306A\u3044"
+    SkillName: "\u8A3C\u62E0\u54C1\u306F\u62BC\u53CE"
+    SkillExplanation: "\u4E00\u756A\u65B0\u3057\u3044\u6575\u30A2\u30A4\u30C6\u30E0\u4E00\u3064\u6D88\u3059"
   - CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
     SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}
     NoClickIcon: {fileID: 1568180506079581120, guid: 98487e82d4f5e534a9d85b513a7a878d, type: 3}
@@ -43,10 +43,10 @@ MonoBehaviour:
   SelectData:
     CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
     SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}
-    NoClickIcon: {fileID: 0}
+    NoClickIcon: {fileID: 1568180506079581120, guid: 98487e82d4f5e534a9d85b513a7a878d, type: 3}
     SkillIcon: {fileID: -7879593710374376060, guid: 1bdf3af8f9b94a2499c0f17f1720065c, type: 3}
     ID: 2
-    SpecialVoice: {fileID: 8300000, guid: d95d33958e7c08d44bb3735eb3e44ded, type: 3}
-    SkillVoice: {fileID: 8300000, guid: b9064e1d8bcc25c4f8de5179f71688be, type: 3}
+    SpecialVoice: {fileID: 8300000, guid: 6575852f16750c2499a998ad6de1a28a, type: 3}
+    SkillVoice: {fileID: 8300000, guid: c0202c55c20e62b40b48c192f946fdbe, type: 3}
     SkillName: "\u795E\u69D8\u3001\u304A\u9858\u3044\u3057\u307E\u3059\uFF01"
-    SkillExplanation: "HP\u3092\u5168\u56DE\u5FA9\u3059\u308B"
+    SkillExplanation: "HP\u3092100\u56DE\u5FA9\u3059\u308B"

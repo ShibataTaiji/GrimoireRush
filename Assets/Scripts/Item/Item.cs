@@ -25,7 +25,14 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     [PunRPC]
     void DestroyItem()
     {
-        if (photonView.IsMine) PhotonNetwork.Destroy(gameObject);
+        if (photonView.IsMine)
+        {
+            PhotonNetwork.Destroy(gameObject);
+        }
+        else
+        {
+            gameObject.SetActive(false);
+        }
     }
 
     public void OnPhotonInstantiate(PhotonMessageInfo info)
@@ -52,7 +59,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
                 InGameManager.Instance.AddBuffMagnification();
                 break;
             case PartType.Heal:
-                InGameManager.Instance.AddHeal(20);
+                InGameManager.Instance.AddHeal(InGameManager.Instance.PlayerData.AddHPVolume);
                 break;
             case PartType.MagicBook:
                 InGameManager.Instance.PlayerData.MagicBookCount++;
@@ -66,8 +73,7 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
             PhotonNetwork.Destroy(gameObject);
         }
         else
-        {
-            gameObject.SetActive(false);                              
+        {                             
             photonView.RPC(nameof(DestroyItem), photonView.Owner);    
         }
     }
@@ -82,4 +88,4 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     }
 }
 
-public enum PartType { Attack, Buff, Heal, Defense, MagicBook}
+public enum PartType { Attack, Buff, Heal, Defense, MagicBook,Null}

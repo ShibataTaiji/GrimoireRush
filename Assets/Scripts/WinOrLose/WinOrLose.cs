@@ -1,19 +1,20 @@
-using TMPro;
 using UnityEngine;
 
 public class WinOrLose
 {
     public static bool isWin = false;
 
-    public static void OnJudge(TextMeshProUGUI text)
+    public static void OnJudge(GameObject win,GameObject lose)
     {
         if(isWin)
         {
-            text.text = "Win!!";
+            win.SetActive(true);
+            lose.SetActive(false);
         }
         else
         {
-            text.text = "Lose";
+            win.SetActive(false);
+            lose.SetActive(true);
         }
     }
 }

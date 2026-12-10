@@ -8,6 +8,9 @@ public class PlayerData
     public int AttackValue = 0;
     public int AddHP = 0;
     public int MagicBookCount = 0;
+    public int BuffMagnification = 2;
+    public int AddHPVolume = 20;
+
 
     public void SetCoolTime(int time)
     {
@@ -28,6 +31,23 @@ public class PlayerData
     public void ResetCounter()
     {
         MagicBookCount = 0;
+    }
+
+    public void PullVolume(Sprite sprite)
+    {
+        var data = InGameManager.Instance.ItemDataBase;
+        PartType type = data.GetType(sprite);
+        Debug.Log(type);
+
+        switch (type)
+        {
+            case PartType.Attack:
+                AttackValue -= 10;
+                break;
+            case PartType.Heal:
+                AddHP -= AddHPVolume;
+                break;
+        }
     }
 }
 

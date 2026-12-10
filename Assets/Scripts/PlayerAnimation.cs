@@ -11,8 +11,6 @@ public class PlayerAnimation : MonoBehaviour
     void Start()
     {
         transform.DOMoveY(_animationVec.y, _animationTime).
-            SetEase(Ease.InOutSine).
-            OnComplete(() => transform.DOMoveY(0,_animationTime)).
-            SetLoops(-1);
+            SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
     }
 }

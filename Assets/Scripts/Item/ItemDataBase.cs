@@ -1,8 +1,6 @@
-using Photon.Pun;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 [CreateAssetMenu(fileName = "ItemDataBase", menuName = "Scriptable Objects/ItemDataBase")]
 public class ItemDataBase : ScriptableObject
@@ -32,6 +30,19 @@ public class ItemDataBase : ScriptableObject
         }
 
         return null;
+    }
+
+    public PartType GetType(Sprite sprite)
+    {
+        foreach (var itemData in ItemDatas)
+        {
+            if (itemData.ItemIcon == sprite)
+            {
+                return itemData.ItemType;
+            }
+        }
+
+        return PartType.Null;
     }
 
     public Sprite GetIcon(int id)

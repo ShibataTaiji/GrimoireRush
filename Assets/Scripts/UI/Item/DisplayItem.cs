@@ -35,6 +35,11 @@ public class DisplayItem : MonoBehaviourPun
         }
     }
 
+    public void RemoveItem(int id)
+    {
+        photonView.RPC(nameof(RPCItemRemove), RpcTarget.AllBuffered,id);
+    }
+
     [PunRPC]
     public void RPCResetIcons()
     {
@@ -63,6 +68,31 @@ public class DisplayItem : MonoBehaviourPun
             else
             {
                 counter++;
+            }
+        }
+    }
+
+    [PunRPC]
+    private void RPCItemRemove(int id)
+    {
+        for (int i = _icons.Length - 1; i >= 0; i--)
+        {
+            var icon = _icons[i].sprite;
+
+            if (icon != null)
+            {
+                if (id - 1 == (int)InGameManager.Instance.MyType())
+                {
+                    InGameManager.Instance.PlayerData.PullVolume(icon);
+                    var playerData = InGameManager.Instance.PlayerData;
+                    Debug.Log(playerData.AddHP);
+                    Debug.Log(playerData.AttackValue);
+                }
+
+                _icons[i].color = _reset;
+                _icons[i].sprite = null;
+                counter--;
+                return;
             }
         }
     }
