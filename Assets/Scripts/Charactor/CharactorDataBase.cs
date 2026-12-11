@@ -41,6 +41,7 @@ public class CharactorData
     public Sprite NoClickIcon;
     public Sprite SkillIcon;
     public int ID;
+    public int CoolTime;
     public AudioClip SpecialVoice;
     public AudioClip SkillVoice;
     public string SkillName;
@@ -54,5 +55,10 @@ public class CharactorData
     public void SetSkillName(TextMeshProUGUI text)
     {
         text.text = SkillName;
+    }
+
+    public void SetCoolTimeText(TextMeshProUGUI text)
+    {
+        text.text = "クールタイム:" +CoolTime.ToString() + "秒";
     }
 }

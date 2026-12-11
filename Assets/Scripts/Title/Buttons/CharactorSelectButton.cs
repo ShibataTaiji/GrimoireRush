@@ -16,6 +16,8 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
     private TextMeshProUGUI _skillNameText;
     [SerializeField]
     private TextMeshProUGUI _skillText;
+    [SerializeField]
+    private TextMeshProUGUI _coolTimeText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,6 +26,7 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         _selectCharactorImage.sprite = _dataBase.CharactorDatas[SelectedID].CharactorIcon;
         _skillText.text = _dataBase.CharactorDatas[SelectedID].SkillExplanation;
         _skillNameText.text = _dataBase.CharactorDatas[SelectedID].SkillName;
+        _coolTimeText.text = "クールタイム:" + _dataBase.CharactorDatas[SelectedID].CoolTime.ToString() + "秒";
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -38,6 +41,7 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         _dataBase.SelectButton(data);
         data.SetaSkillExplanation(_skillText);
         data.SetSkillName(_skillNameText);
+        data.SetCoolTimeText(_coolTimeText);
 
         int id = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
     }

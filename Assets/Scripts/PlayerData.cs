@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerData
 {
-    public float EXCoolTime = 5;
+    public float EXCoolTime = 0;
     public int MaxHP = 400;
     public int HP = 400;
     public int AttackValue = 0;
@@ -10,12 +10,6 @@ public class PlayerData
     public int MagicBookCount = 0;
     public int BuffMagnification = 2;
     public int AddHPVolume = 20;
-
-
-    public void SetCoolTime(int time)
-    {
-        EXCoolTime = time;
-    }
 
     public void Update()
     {

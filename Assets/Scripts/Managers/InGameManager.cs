@@ -78,6 +78,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private PlayerData _playerData = new PlayerData();
     private AudioSource _source;
     private int _myID = 0;
+    private int ExCoolTime = 0;
     private bool _isInvincible = false;
     private bool _isFinished = false;
     private PlayerUI myUI()
@@ -98,8 +99,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
         int enemyID = (int)PhotonNetwork.CurrentRoom.GetPlayer(PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1).CustomProperties["CharacterID"];
         _myID = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
 
-        ExCooldownSync.NotifyUsed(5);
-
         foreach (var playerUI in _playersUI)
         {
             playerUI.StartAction();
@@ -107,6 +106,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             if (playerUI.Type == MyType())
             {
                 var Icon = charactorDataBase.CharactorDatas[_myID].CharactorIcon;
+                PlayerData.EXCoolTime = charactorDataBase.CharactorDatas[_myID].CoolTime;
                 playerUI.Icon.sprite = Icon;
                 playerUI.Extra.ChangeState(_myID);
             }
@@ -117,6 +117,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 playerUI.Extra.ChangeState(enemyID);
             }
         }
+
+        ExCooldownSync.NotifyUsed(PlayerData.EXCoolTime);
     }
 
     private void Awake()
@@ -301,7 +303,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         if (_playerData.MagicBookCount == 3 && cooltime <= 0)
         {
-            ExCooldownSync.NotifyUsed(5);
+            ExCooldownSync.NotifyUsed(PlayerData.EXCoolTime);
             photonView.RPC(nameof(RPCExtra), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber, _myID); ;
         }
     }

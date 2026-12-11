@@ -2268,8 +2268,8 @@ RectTransform:
   m_Children:
   - {fileID: 192725021}
   - {fileID: 2039247353}
-  - {fileID: 84839894}
   - {fileID: 1021119143}
+  - {fileID: 84839894}
   m_Father: {fileID: 682288907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

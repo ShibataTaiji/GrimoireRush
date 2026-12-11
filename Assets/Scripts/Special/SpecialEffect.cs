@@ -32,10 +32,16 @@ public class SpecialEffect : MonoBehaviourPun
     private void Start()
     {
         _startPos = _icon.rectTransform.localPosition;
+        _icon.transform.SetParent(this.transform,true);
+        _target.transform.SetParent(this.transform,true);
     }
 
     private IEnumerator Expand(int id)
     {
+        target.localScale = new Vector3(0, 1, 1);
+        _icon.DOKill();
+        target.DOKill();
+
         _icon.rectTransform.localPosition = _startPos;
         var face = _dataBase.CharactorDatas[id].SpecialIcon;
         var voice = _dataBase.CharactorDatas[id].SpecialVoice;
