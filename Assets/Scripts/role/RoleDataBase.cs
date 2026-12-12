@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "RoleDataBase", menuName = "Scriptable Objects/RoleDataBase")]
+public class RoleDataBase : ScriptableObject
+{
+    public List<Role> Roles;
+}
+
+[System.Serializable]
+public class Role
+{
+    [TextArea]
+    public string Name;
+    [TextArea]
+    public string EffectSentence;
+    public List<Effect> Effects;
+    public PartType[] Types = new PartType[3];
+
+    public bool Matches(IList<PartType> slots)
+    {
+        var a = Types.OrderBy(x => x);
+        var b = slots.OrderBy(x => x);
+        return a.SequenceEqual(b);
+    }
+
+    public void OnApply()
+    {
+        foreach(var effect in Effects)
+        {
+            effect.Executor.ChangeState(this);
+        }
+    }
+}
+
+public enum EffectType
+{
+    Damage,
+    Heal,
+    Buff,
+    TimeSaving,
+    DamageDealtMultiplier,
+    HealMultiplier
+}

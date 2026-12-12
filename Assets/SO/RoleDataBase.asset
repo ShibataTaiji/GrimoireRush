@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b635f5855ee5f744b437f26cc310406, type: 3}
+  m_Name: RoleDataBase
+  m_EditorClassIdentifier: Assembly-CSharp::RoleDataBase
+  Roles:
+  - Name: "\u5438\u8840"
+    EffectSentence: "\u6575\u306EHP\u309220\u6E1B\u3089\u3057\u81EA\u5206\u306EHP\u306B20\u4E0E\u3048\u308B"
+    Effects:
+    - Value: 20
+      Type: 0
+    - Value: 20
+      Type: 1
+    Types: 000000000000000002000000
+  - Name: "\u8A60\u5531"
+    EffectSentence: "HP\u304C20\u56DE\u5FA9\u3057\u3001\u4E00\u5EA6\u3060\u3051\u53D7\u3051\u308B\u30C0\u30E1\u30FC\u30B8\u3092\u6E1B\u3089\u3059"
+    Effects:
+    - Value: 20
+      Type: 1
+    - Value: 20
+      Type: 4
+    Types: 010000000100000004000000
+  - Name: "\u7948\u308A"
+    EffectSentence: "\u6B21\u306E\u56DE\u5FA9\u304C2\u500D\uFF08\u53E4\u306E\u30B9\u30AD\u30EB\u306F\u9664\u304F\uFF09"
+    Effects:
+    - Value: 2
+      Type: 5
+    Types: 020000000400000004000000

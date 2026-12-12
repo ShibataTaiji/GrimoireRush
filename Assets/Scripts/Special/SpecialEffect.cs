@@ -7,7 +7,7 @@ using Image = UnityEngine.UI.Image;
 public class SpecialEffect : MonoBehaviourPun
 {
     [SerializeField]
-    private RectTransform target;
+    private Image target;
     [SerializeField]
     private Image _icon;
     [SerializeField] 
@@ -32,13 +32,11 @@ public class SpecialEffect : MonoBehaviourPun
     private void Start()
     {
         _startPos = _icon.rectTransform.localPosition;
-        _icon.transform.SetParent(this.transform,true);
-        _target.transform.SetParent(this.transform,true);
     }
 
     private IEnumerator Expand(int id)
     {
-        target.localScale = new Vector3(0, 1, 1);
+        target.fillAmount = 0;
         _icon.DOKill();
         target.DOKill();
 
@@ -50,9 +48,9 @@ public class SpecialEffect : MonoBehaviourPun
         AudioManager.Instance.PlaySE(_se);
         AudioManager.Instance.PlayVoice(voice);
 
-        target.DOScaleX(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=>
+        target.DOFillAmount(1, 0.3f).SetEase(Ease.InOutSine).OnComplete(()=>
         _icon.rectTransform.DOMoveX(_target.transform.position.x,2.2f)).SetEase(Ease.InCirc);
         yield return new WaitForSeconds(2);
-        target.DOScaleX(0, 0.3f).SetEase(Ease.InOutSine);
+        target.DOFillAmount(0, 0.3f).SetEase(Ease.InOutSine);
     }
 }

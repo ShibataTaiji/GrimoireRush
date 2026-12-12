@@ -1,5 +1,7 @@
+using NUnit.Framework;
 using Photon.Pun;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -13,7 +15,10 @@ public class DisplayItem : MonoBehaviourPun
     private ItemDataBase _dataBase;
     [SerializeField]
     private Color _reset;
+    [SerializeField]
+    private RoleDataBase _roles;
     private int counter = 0;
+    private List<PartType> _haveItemTypes = new List<PartType>();
 
     private void Awake()
     {
@@ -44,6 +49,7 @@ public class DisplayItem : MonoBehaviourPun
     public void RPCResetIcons()
     {
         counter = 0;
+        _haveItemTypes.Clear();
 
         foreach (var icon in _icons)
         {
@@ -63,6 +69,7 @@ public class DisplayItem : MonoBehaviourPun
                 c.a = 1;
                 icon.color = c;
                 icon.sprite = _dataBase.GetIcon(id);
+                _haveItemTypes.Add(_dataBase.GetType(icon.sprite));
                 return;
             }
             else
@@ -75,6 +82,9 @@ public class DisplayItem : MonoBehaviourPun
     [PunRPC]
     private void RPCItemRemove(int id)
     {
+        int Count = 0;
+        int MaxCount = 3;
+
         for (int i = _icons.Length - 1; i >= 0; i--)
         {
             var icon = _icons[i].sprite;
@@ -85,14 +95,16 @@ public class DisplayItem : MonoBehaviourPun
                 {
                     InGameManager.Instance.PlayerData.PullVolume(icon);
                     var playerData = InGameManager.Instance.PlayerData;
-                    Debug.Log(playerData.AddHP);
-                    Debug.Log(playerData.AttackValue);
                 }
 
                 _icons[i].color = _reset;
                 _icons[i].sprite = null;
                 counter--;
-                return;
+
+                if (counter <= 0) return;
+
+                Count++;
+                if(Count == MaxCount) return;
             }
         }
     }
@@ -102,6 +114,16 @@ public class DisplayItem : MonoBehaviourPun
         InGameManager.Instance.IsClick = false;
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
+
+        foreach(var role in _roles.Roles)
+        {
+            if(role.Matches(_haveItemTypes))
+            {
+                role.OnApply();
+                break;
+            }
+        }
+
         InGameManager.Instance.OnEnter();
         ResetIcons();
     }

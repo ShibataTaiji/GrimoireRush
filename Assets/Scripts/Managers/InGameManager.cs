@@ -40,6 +40,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public ItemSpawner[] ItemSpawner => _itemSpawner;
     public CharactorDataBase CharaDataBase => charactorDataBase;
     public ItemDataBase ItemDataBase => _dataBase;
+    public int DamageDealt = 0;
+    public int HealMultiplier = 0;
     public int EnemyID()
     {
         return PhotonNetwork.LocalPlayer.ActorNumber == 1 ? 2 : 1;
@@ -47,9 +49,9 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     public PlayerUI GetPlayerUI(int id)
     {
-        foreach(var playerui in _playersUI)
+        foreach (var playerui in _playersUI)
         {
-            if((int)playerui.Type == id - 1)
+            if ((int)playerui.Type == id - 1)
             {
                 return playerui;
             }
@@ -74,11 +76,12 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [SerializeField]
     private ItemDataBase _dataBase;
     [SerializeField]
+    private RoleDataBase _roleDataBase;
+    [SerializeField]
     private AudioClip _up;
     private PlayerData _playerData = new PlayerData();
     private AudioSource _source;
     private int _myID = 0;
-    private int ExCoolTime = 0;
     private bool _isInvincible = false;
     private bool _isFinished = false;
     private PlayerUI myUI()
@@ -135,6 +138,14 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         FadeManager.Instance.FadeIn();
         _source = GetComponent<AudioSource>();
+
+        foreach(var role in _roleDataBase.Roles)
+        {
+            foreach(var effect in role.Effects)
+            {
+                effect.SetExcecutor();
+            }
+        }
     }
 
     private void Update()
@@ -192,23 +203,23 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     public void OnEnter()
     {
+        _playerData.AttackValue *= _playerData.BuffMagnification;
         PlaySpecial();
-        AttackMotion();
+        AttackMotion(_playerData.AttackValue);
         PlayAnim(_playerData.AttackValue);
-        AddHP();
+        AddHP(_playerData.AddHP);
         Extra();
         ResetValues();
     }
 
-    void AttackMotion()
+    public void AttackMotion(int value)
     {
-        _playerData.AttackValue *= _playerData.BuffMagnification;
-        photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, _playerData.AttackValue);
+        photonView.RPC(nameof(RPCTakeDamage), RpcTarget.Others, value);
     }
 
     public void skillAddHP()
     {
-        _playerData.HP += 150;
+        _playerData.HP += 180;
         _playerData.HP = Mathf.Clamp(_playerData.HP, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
@@ -222,9 +233,14 @@ public class InGameManager : MonoBehaviourPunCallbacks
         UpdateSlider(_playerData.HP);
     }
 
-    private void AddHP()
+    private void AddHP(int value)
     {
-        _playerData.HP = Mathf.Clamp(_playerData.HP + _playerData.AddHP, 0, _playerData.MaxHP);
+        if(1 < HealMultiplier)
+        {
+            value *= HealMultiplier;
+        }
+
+        _playerData.HP = Mathf.Clamp(_playerData.HP + value, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
         {
@@ -234,6 +250,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 UpdateSlider(_playerData.HP);
             }
         }
+
+        HealMultiplier = 0;
     }
 
     void PlaySpecial()
@@ -289,7 +307,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         photonView.RPC(nameof(RPCPlayDamage),
             RpcTarget.All,
-            EnemyPlayerID(), 
+            EnemyPlayerID(),
             value);
     }
 
@@ -346,7 +364,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             {
                 playerUI.HPBar.value = hp;
 
-                if(hp <= 0)
+                if (hp <= 0)
                 {
                     playerUI.DestoryFill();
                 }
@@ -374,6 +392,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
+        value -= DamageDealt;
         if (_isInvincible || _isFinished || value <= 0) return;
 
         _playerData.HP = Mathf.Max(0, _playerData.HP - value);
@@ -391,6 +410,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
             UpdateSlider(_playerData.HP);
             FinishGame();
         }
+
+        DamageDealt = 0;
     }
 
     [PunRPC]

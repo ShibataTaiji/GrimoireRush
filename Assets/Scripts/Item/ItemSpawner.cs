@@ -35,6 +35,8 @@ public class ItemSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (InGameManager.Instance.MyType() != PlayerType.Player1) return;
+
         if (time > _waitTime && isSpanw)
         {
             SpawnItem();

@@ -71,7 +71,9 @@ public class ExtraSkill : MonoBehaviourPun
 
         if (isMine)
         {
+            var cooltime = _dataBase.CharactorDatas[id].CoolTime;
             state.OnEnter(this);
+            ExCooldownSync.NotifyUsed(cooltime);
         }
 
         InGameManager.Instance.ChangeIsClick(true);
