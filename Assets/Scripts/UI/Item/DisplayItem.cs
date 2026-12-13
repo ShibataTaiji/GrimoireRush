@@ -1,7 +1,9 @@
+using DG.Tweening;
 using NUnit.Framework;
 using Photon.Pun;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -17,6 +19,12 @@ public class DisplayItem : MonoBehaviourPun
     private Color _reset;
     [SerializeField]
     private RoleDataBase _roles;
+    [SerializeField]
+    private Image _synergyImages;
+    [SerializeField]
+    private TextMeshProUGUI _synergyName;
+    [SerializeField]
+    private TextMeshProUGUI _synergyText;
     private int counter = 0;
     private List<PartType> _haveItemTypes = new List<PartType>();
 
@@ -109,6 +117,33 @@ public class DisplayItem : MonoBehaviourPun
         }
     }
 
+    [PunRPC]
+    void PlaySynergyAnim()
+    {
+        StartCoroutine(SynergyAnimation());
+    }
+
+    IEnumerator SynergyAnimation()
+    {
+        _synergyImages.DOKill();
+        _synergyName.DOKill();
+        _synergyText.DOKill();
+
+        _synergyImages.color = new Color(1,1,1,0);
+        _synergyName.color = new Color(1,1,1,0);
+        _synergyText.color = new Color(1,1,1,0);
+
+        _synergyImages.DOFade(1, 0.3f);
+        _synergyName.DOFade(1, 0.3f);
+        _synergyText.DOFade(1, 0.3f);
+
+        yield return new WaitForSeconds(1f);
+
+        _synergyImages.DOFade(0, 0.3f);
+        _synergyName.DOFade(0, 0.3f);
+        _synergyText.DOFade(0, 0.3f);
+    }
+
     IEnumerator WaitReset()
     {
         InGameManager.Instance.IsClick = false;
@@ -117,8 +152,9 @@ public class DisplayItem : MonoBehaviourPun
 
         foreach(var role in _roles.Roles)
         {
-            if(role.Matches(_haveItemTypes))
+            if(role.Matches(_haveItemTypes,_synergyName))
             {
+                photonView.RPC(nameof(PlaySynergyAnim),RpcTarget.AllBuffered);
                 role.OnApply();
                 break;
             }

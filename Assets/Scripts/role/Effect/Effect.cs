@@ -62,6 +62,7 @@ public class Damage : IEffect
 {
     public void OnEnter(int value)
     {
+        Debug.Log("ダメージ");
         InGameManager.Instance.AttackMotion(value);
         InGameManager.Instance.AddAttackValue(value);
     }
@@ -71,7 +72,8 @@ public class Heal : IEffect
 {
     public void OnEnter(int value)
     {
-        InGameManager.Instance.AddHeal(value);
+        Debug.Log("Heal");
+        InGameManager.Instance.AddHP(value);
     }
 }
 
@@ -79,6 +81,7 @@ public class DamageDealtMultiplier : IEffect
 {
     public void OnEnter(int value)
     {
+        Debug.Log("ダメージ軽減");
         InGameManager.Instance.DamageDealt = value;
     }
 }
@@ -87,6 +90,7 @@ public class HealMultiplier : IEffect
 {
     public void OnEnter(int value)
     {
+        Debug.Log("回復量増");
         InGameManager.Instance.HealMultiplier = value;
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "RoleDataBase", menuName = "Scriptable Objects/RoleDataBase")]
@@ -19,11 +20,18 @@ public class Role
     public List<Effect> Effects;
     public PartType[] Types = new PartType[3];
 
-    public bool Matches(IList<PartType> slots)
+    public bool Matches(IList<PartType> slots,TextMeshProUGUI text)
     {
         var a = Types.OrderBy(x => x);
         var b = slots.OrderBy(x => x);
-        return a.SequenceEqual(b);
+
+        if (!a.SequenceEqual(b)) return false;
+
+        if (text != null)
+        {
+            text.text = Name;
+        }
+        return true;
     }
 
     public void OnApply()

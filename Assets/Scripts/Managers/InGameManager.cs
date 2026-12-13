@@ -233,10 +233,11 @@ public class InGameManager : MonoBehaviourPunCallbacks
         UpdateSlider(_playerData.HP);
     }
 
-    private void AddHP(int value)
+    public void AddHP(int value)
     {
         if(1 < HealMultiplier)
         {
+            Debug.Log("回復の倍率は" + HealMultiplier);
             value *= HealMultiplier;
         }
 
@@ -392,6 +393,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
+        Debug.Log("ダメージ軽減量は" + DamageDealt);
+
         value -= DamageDealt;
         if (_isInvincible || _isFinished || value <= 0) return;
 
