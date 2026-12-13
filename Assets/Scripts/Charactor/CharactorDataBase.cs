@@ -44,6 +44,7 @@ public class CharactorData
     public int CoolTime;
     public AudioClip SpecialVoice;
     public AudioClip SkillVoice;
+    public AudioClip SynergyVoice;
     public string SkillName;
     public string SkillExplanation;
 

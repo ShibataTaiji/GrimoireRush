@@ -20,17 +20,13 @@ public class Role
     public List<Effect> Effects;
     public PartType[] Types = new PartType[3];
 
-    public bool Matches(IList<PartType> slots,TextMeshProUGUI text)
+    public bool Matches(IList<PartType> slots)
     {
         var a = Types.OrderBy(x => x);
         var b = slots.OrderBy(x => x);
 
         if (!a.SequenceEqual(b)) return false;
 
-        if (text != null)
-        {
-            text.text = Name;
-        }
         return true;
     }
 

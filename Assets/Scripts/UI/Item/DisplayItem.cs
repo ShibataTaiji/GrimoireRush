@@ -1,5 +1,4 @@
 using DG.Tweening;
-using NUnit.Framework;
 using Photon.Pun;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +6,7 @@ using TMPro;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
+[RequireComponent(typeof(AudioSource))]
 public class DisplayItem : MonoBehaviourPun
 {
     public Image[] Icons => _icons;
@@ -25,11 +25,16 @@ public class DisplayItem : MonoBehaviourPun
     private TextMeshProUGUI _synergyName;
     [SerializeField]
     private TextMeshProUGUI _synergyText;
+    [SerializeField]
+    private AudioClip _se;
+
+    private AudioSource _source;
     private int counter = 0;
     private List<PartType> _haveItemTypes = new List<PartType>();
 
     private void Awake()
     {
+        _source = GetComponent<AudioSource>();
         ResetIcons();
     }
 
@@ -40,7 +45,7 @@ public class DisplayItem : MonoBehaviourPun
 
     public void AddItem(int id)
     {
-        photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered,id);
+        photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered, id);
 
         if (counter >= 2)
         {
@@ -50,7 +55,7 @@ public class DisplayItem : MonoBehaviourPun
 
     public void RemoveItem(int id)
     {
-        photonView.RPC(nameof(RPCItemRemove), RpcTarget.AllBuffered,id);
+        photonView.RPC(nameof(RPCItemRemove), RpcTarget.AllBuffered, id);
     }
 
     [PunRPC]
@@ -112,7 +117,7 @@ public class DisplayItem : MonoBehaviourPun
                 if (counter <= 0) return;
 
                 Count++;
-                if(Count == MaxCount) return;
+                if (Count == MaxCount) return;
             }
         }
     }
@@ -123,15 +128,22 @@ public class DisplayItem : MonoBehaviourPun
         StartCoroutine(SynergyAnimation());
     }
 
+    [PunRPC]
+    void SetSynergyName(string name)
+    {
+        _synergyName.text = name;
+    }
+
     IEnumerator SynergyAnimation()
     {
         _synergyImages.DOKill();
         _synergyName.DOKill();
         _synergyText.DOKill();
 
-        _synergyImages.color = new Color(1,1,1,0);
-        _synergyName.color = new Color(1,1,1,0);
-        _synergyText.color = new Color(1,1,1,0);
+        _source.PlayOneShot(_se);
+        _synergyImages.color = new Color(1, 1, 1, 0);
+        _synergyName.color = new Color(1, 1, 1, 0);
+        _synergyText.color = new Color(1, 1, 1, 0);
 
         _synergyImages.DOFade(1, 0.3f);
         _synergyName.DOFade(1, 0.3f);
@@ -150,11 +162,12 @@ public class DisplayItem : MonoBehaviourPun
         yield return new WaitForSeconds(0.5f);
         InGameManager.Instance.IsClick = true;
 
-        foreach(var role in _roles.Roles)
+        foreach (var role in _roles.Roles)
         {
-            if(role.Matches(_haveItemTypes,_synergyName))
+            if (role.Matches(_haveItemTypes))
             {
-                photonView.RPC(nameof(PlaySynergyAnim),RpcTarget.AllBuffered);
+                photonView.RPC(nameof(SetSynergyName), RpcTarget.AllBuffered, role.Name);
+                photonView.RPC(nameof(PlaySynergyAnim), RpcTarget.AllBuffered);
                 role.OnApply();
                 break;
             }

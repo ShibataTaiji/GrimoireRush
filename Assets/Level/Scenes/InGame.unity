@@ -584,6 +584,14 @@ PrefabInstance:
       propertyPath: m_PreserveAspect
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1191485841477143660, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1191485841477143660, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -8517372910481470958, guid: 318296006d4c6af459b9afc9056deab6, type: 2}
     - target: {fileID: 1361451123087030273, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: sceneViewId
       value: 7
@@ -756,6 +764,10 @@ PrefabInstance:
       propertyPath: sceneViewId
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: _se
+      value: 
+      objectReference: {fileID: 8300000, guid: bea321945f3710847a6f0bf4316183c3, type: 3}
     - target: {fileID: 2345453258302918825, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: _roles
       value: 
@@ -6596,7 +6608,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5438\u8840"
+  m_text: "\u7948\u308A"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cf5c4ce723bf6dd48b74a3ec6a0e35b9, type: 2}
   m_sharedMaterial: {fileID: -1827075357598440144, guid: cf5c4ce723bf6dd48b74a3ec6a0e35b9, type: 2}
@@ -6863,6 +6875,14 @@ PrefabInstance:
       propertyPath: m_PreserveAspect
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1191485841477143660, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1191485841477143660, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -8517372910481470958, guid: 318296006d4c6af459b9afc9056deab6, type: 2}
     - target: {fileID: 1361451123087030273, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: sceneViewId
       value: 2

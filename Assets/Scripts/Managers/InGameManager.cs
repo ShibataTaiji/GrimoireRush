@@ -219,7 +219,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     public void skillAddHP()
     {
-        _playerData.HP += 180;
+        _playerData.HP += 100;
         _playerData.HP = Mathf.Clamp(_playerData.HP, 0, _playerData.MaxHP);
 
         foreach (var playerUI in _playersUI)
