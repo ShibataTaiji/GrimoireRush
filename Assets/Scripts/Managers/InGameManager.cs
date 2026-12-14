@@ -79,6 +79,8 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private RoleDataBase _roleDataBase;
     [SerializeField]
     private AudioClip _up;
+    [SerializeField]
+    private AudioClip _addHpSE;
     private PlayerData _playerData = new PlayerData();
     private AudioSource _source;
     private int _myID = 0;
@@ -235,6 +237,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
     public void AddHP(int value)
     {
+        if (value <= 0) return;
+
+        photonView.RPC(nameof(HealSE), RpcTarget.AllBuffered);
+
         if(1 < HealMultiplier)
         {
             Debug.Log("回復の倍率は" + HealMultiplier);
@@ -247,6 +253,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
         {
             if (playerUI.Type == MyType())
             {
+                playerUI.DamageAnimator.AddHP(value);
                 playerUI.HPText.text = _playerData.HP.ToString();
                 UpdateSlider(_playerData.HP);
             }
@@ -325,6 +332,12 @@ public class InGameManager : MonoBehaviourPunCallbacks
             ExCooldownSync.NotifyUsed(PlayerData.EXCoolTime);
             photonView.RPC(nameof(RPCExtra), RpcTarget.AllBuffered, PhotonNetwork.LocalPlayer.ActorNumber, _myID); ;
         }
+    }
+
+    [PunRPC]
+    void HealSE()
+    {
+        _source.PlayOneShot(_addHpSE);
     }
 
     [PunRPC]
