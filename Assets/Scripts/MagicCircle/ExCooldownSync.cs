@@ -15,12 +15,14 @@ public static class ExCooldownSync
             { StartKey, PhotonNetwork.Time },
             { DurationKey, duration }
         };
+
         PhotonNetwork.LocalPlayer.SetCustomProperties(props);
     }
 
     public static float GetRemaining(Player player)
     {
         var p = player.CustomProperties;
+
         if (!p.TryGetValue(StartKey, out object s) || !p.TryGetValue(DurationKey, out object d))
         {
             return 0f;

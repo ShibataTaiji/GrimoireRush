@@ -1,15 +1,19 @@
 using Photon.Pun;
 using Photon.Realtime;
+using System;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
 [RequireComponent(typeof(PhotonView))]
 public class MagicCircleCooldown : MonoBehaviourPun
 {
+    public float CoolDown => coolDown;
+
     [SerializeField] private PlayerType _type;
     [SerializeField] private AudioClip _clip;
     private AudioSource _source;
     private Image _magic;
+    private float coolDown = 0;
     private bool _isPlaySE = true;
 
     private void Awake()
@@ -18,18 +22,23 @@ public class MagicCircleCooldown : MonoBehaviourPun
         _source = GetComponent<AudioSource>();
     }
 
+    public void SavingTime(float time)
+    {
+        coolDown -= time;
+    }
+
     private void Update()
     {
         Player owner = PhotonNetwork.CurrentRoom?.GetPlayer((int)_type + 1);
         if (owner == null) return;
 
-        float cooldown = ExCooldownSync.GetRemaining(owner);
+        coolDown = ExCooldownSync.GetRemaining(owner);
 
-        if (cooldown > 0)
+        if (coolDown > 0)
         {
             _isPlaySE = false;
             float duration = GetDuration(owner);
-            _magic.fillAmount = Mathf.Clamp01(1f - cooldown / duration);
+            _magic.fillAmount = Mathf.Clamp01(1f - coolDown / duration);
         }
         else
         {

@@ -32,7 +32,6 @@ public class PlayerData
         Debug.Log("時短量" + time);
         EXCoolTime = Mathf.Max(0, EXCoolTime - time);
         Debug.Log("時短後:"+EXCoolTime);
-        ExCooldownSync.NotifyUsed(EXCoolTime);
     }
 
     public void ResetCounter()
