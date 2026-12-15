@@ -4089,7 +4089,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CursorChanger
   _cursor: {fileID: 1548236534}
   _canvas: {fileID: 894657072}
-  _offset: {x: 20, y: -24}
+  _offset: {x: 18.8, y: -24}
 --- !u!114 &894657070
 MonoBehaviour:
   m_ObjectHideFlags: 0

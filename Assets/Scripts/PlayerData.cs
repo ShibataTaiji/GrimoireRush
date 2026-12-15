@@ -1,3 +1,5 @@
+using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 
 public class PlayerData
@@ -20,6 +22,17 @@ public class PlayerData
         }
 
         EXCoolTime = 0;
+    }
+
+    public void AbbreviationCoolTime(float time,PlayerType type)
+    {
+        Player player = PhotonNetwork.CurrentRoom?.GetPlayer((int)type + 1);
+        EXCoolTime = ExCooldownSync.GetRemaining(player);
+        Debug.Log("時短前:" + EXCoolTime);
+        Debug.Log("時短量" + time);
+        EXCoolTime = Mathf.Max(0, EXCoolTime - time);
+        Debug.Log("時短後:"+EXCoolTime);
+        ExCooldownSync.NotifyUsed(EXCoolTime);
     }
 
     public void ResetCounter()

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -13,7 +11,7 @@ public class Effect
 
     public void SetExcecutor()
     {
-        Executor = new(Type,Value);
+        Executor = new(Type, Value);
     }
 }
 
@@ -25,6 +23,7 @@ public class EffectExecutor
     private Heal heal = new();
     private DamageDealtMultiplier damageDealtMultiplier = new();
     private HealMultiplier healMultiplier = new();
+    private TimeSaving timeSaving = new();
     private EffectType _type;
     private int _value;
     private IEffect state;
@@ -37,7 +36,7 @@ public class EffectExecutor
 
     public void ChangeState(Role role)
     {
-        switch(_type)
+        switch (_type)
         {
             case EffectType.Damage:
                 state = damage;
@@ -51,9 +50,22 @@ public class EffectExecutor
             case EffectType.HealMultiplier:
                 state = healMultiplier;
                 break;
+            case EffectType.TimeSaving:
+                state = timeSaving;
+                break;
         }
 
         state.OnEnter(_value);
+    }
+}
+
+public class TimeSaving : IEffect
+{
+    public void OnEnter(int value)
+    {
+        InGameManager.Instance.PlayerData.AbbreviationCoolTime(
+            value,
+            InGameManager.Instance.MyType());
     }
 }
 

@@ -10,7 +10,7 @@ public class MagicCircleCooldown : MonoBehaviourPun
     [SerializeField] private AudioClip _clip;
     private AudioSource _source;
     private Image _magic;
-    private bool _isPlaySE = true; 
+    private bool _isPlaySE = true;
 
     private void Awake()
     {
