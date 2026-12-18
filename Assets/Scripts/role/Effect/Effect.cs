@@ -63,9 +63,7 @@ public class TimeSaving : IEffect
 {
     public void OnEnter(int value)
     {
-        InGameManager.Instance.PlayerData.AbbreviationCoolTime(
-            value,
-            InGameManager.Instance.MyType());
+        ExCooldownSync.ReduceCooldown(value);
     }
 }
 
