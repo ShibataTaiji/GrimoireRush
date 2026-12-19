@@ -40,7 +40,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public ItemSpawner[] ItemSpawner => _itemSpawner;
     public CharactorDataBase CharaDataBase => charactorDataBase;
     public ItemDataBase ItemDataBase => _dataBase;
-    public int DamageDealt = 0;
     public int HealMultiplier = 0;
     public int EnemyID()
     {
@@ -84,6 +83,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private PlayerData _playerData = new PlayerData();
     private AudioSource _source;
     private int _myID = 0;
+    private int _damageDealt;
     private bool _isInvincible = false;
     private bool _isFinished = false;
     private PlayerUI myUI()
@@ -141,9 +141,9 @@ public class InGameManager : MonoBehaviourPunCallbacks
         FadeManager.Instance.FadeIn();
         _source = GetComponent<AudioSource>();
 
-        foreach(var role in _roleDataBase.Roles)
+        foreach (var role in _roleDataBase.Roles)
         {
-            foreach(var effect in role.Effects)
+            foreach (var effect in role.Effects)
             {
                 effect.SetExcecutor();
             }
@@ -206,6 +206,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     public void OnEnter()
     {
         _playerData.AttackValue *= _playerData.BuffMagnification;
+
+        _damageDealt = GetInt(EnemyPlayerID());
+        _playerData.AttackValue -= _damageDealt;
+
         PlaySpecial();
         AttackMotion(_playerData.AttackValue);
         PlayAnim(_playerData.AttackValue);
@@ -241,7 +245,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         photonView.RPC(nameof(HealSE), RpcTarget.AllBuffered);
 
-        if(1 < HealMultiplier)
+        if (1 < HealMultiplier)
         {
             Debug.Log("回復の倍率は" + HealMultiplier);
             value *= HealMultiplier;
@@ -294,6 +298,21 @@ public class InGameManager : MonoBehaviourPunCallbacks
         }
     }
 
+    int GetInt(int actorNumber,  int defaultValue = 0)
+    {
+        if (PhotonNetwork.CurrentRoom == null) return defaultValue;
+
+        Player player = PhotonNetwork.CurrentRoom.GetPlayer(actorNumber);
+        if (player == null) return defaultValue;
+        Debug.Log($"actor={actorNumber} props={player.CustomProperties.ToStringFull()}");
+        if (player.CustomProperties[DamageDealtMultiplier.password] == null)
+        {
+            Debug.Log(DamageDealtMultiplier.password + "がnullだよ");
+            return defaultValue;
+        }
+
+        return (int)player.CustomProperties[DamageDealtMultiplier.password];
+    }
     public void ChangeIsClick(bool value)
     {
         photonView.RPC(nameof(RPChangeIsClick), RpcTarget.AllBuffered, value);
@@ -406,9 +425,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
     [PunRPC]
     private void RPCTakeDamage(int value)
     {
-        Debug.Log("ダメージ軽減量は" + DamageDealt);
-
-        value -= DamageDealt;
         if (_isInvincible || _isFinished || value <= 0) return;
 
         _playerData.HP = Mathf.Max(0, _playerData.HP - value);
@@ -427,7 +443,7 @@ public class InGameManager : MonoBehaviourPunCallbacks
             FinishGame();
         }
 
-        DamageDealt = 0;
+        _damageDealt = 0;
     }
 
     [PunRPC]

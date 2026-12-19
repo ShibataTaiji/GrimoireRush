@@ -40,6 +40,8 @@ public class CharactorData
     public Sprite SpecialIcon;
     public Sprite NoClickIcon;
     public Sprite SkillIcon;
+    public Sprite LoseFace;
+    public Sprite WinnerFace;
     public int ID;
     public int CoolTime;
     public AudioClip SpecialVoice;

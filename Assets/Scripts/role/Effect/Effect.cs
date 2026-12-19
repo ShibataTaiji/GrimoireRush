@@ -1,4 +1,8 @@
+using ExitGames.Client.Photon;
+using Photon.Pun;
+using System.Collections;
 using UnityEngine;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 [System.Serializable]
 public class Effect
@@ -86,9 +90,20 @@ public class Heal : IEffect
 
 public class DamageDealtMultiplier : IEffect
 {
+    Hashtable props;
+    public static string password = "DamageDealt";
     public void OnEnter(int value)
     {
-        InGameManager.Instance.DamageDealt = value;
+        Debug.Log(value + "保存");
+
+        props = new Hashtable
+        {
+            {
+                password,value
+            }
+        };
+
+        PhotonNetwork.LocalPlayer.SetCustomProperties(props);
     }
 }
 

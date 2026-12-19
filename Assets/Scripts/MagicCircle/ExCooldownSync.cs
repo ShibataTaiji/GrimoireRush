@@ -10,21 +10,32 @@ public static class ExCooldownSync
 
     public static void ReduceCooldown(float seconds)
     {
-        Debug.Log(seconds + "秒短縮");
-
+        Hashtable props;
+        float t = 0;
         var p = PhotonNetwork.LocalPlayer.CustomProperties;
 
-        // まだ一度も使っていなければ何もしない
         if (!p.TryGetValue(StartKey, out object s)) return;
 
-        // クールタイム中でなければ何もしない
         if (GetRemaining(PhotonNetwork.LocalPlayer) <= 0f) return;
 
-        // 開始時刻を seconds 秒だけ過去にずらす（残り時間が seconds 秒減る）
-        var props = new Hashtable
+        while (t < seconds)
+        {
+            t += Time.deltaTime;
+
+            props = new Hashtable
+            {
+                { StartKey, (double)s - t }
+            };
+
+
+            PhotonNetwork.LocalPlayer.SetCustomProperties(props);
+        }
+
+        props = new Hashtable
         {
             { StartKey, (double)s - seconds }
         };
+
 
         PhotonNetwork.LocalPlayer.SetCustomProperties(props);
     }

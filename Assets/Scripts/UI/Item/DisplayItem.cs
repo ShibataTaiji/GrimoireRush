@@ -95,9 +95,6 @@ public class DisplayItem : MonoBehaviourPun
     [PunRPC]
     private void RPCItemRemove(int id)
     {
-        int Count = 0;
-        int MaxCount = 3;
-
         for (int i = _icons.Length - 1; i >= 0; i--)
         {
             var icon = _icons[i].sprite;
@@ -107,17 +104,13 @@ public class DisplayItem : MonoBehaviourPun
                 if (id - 1 == (int)InGameManager.Instance.MyType())
                 {
                     InGameManager.Instance.PlayerData.PullVolume(icon);
-                    var playerData = InGameManager.Instance.PlayerData;
                 }
 
                 _icons[i].color = _reset;
                 _icons[i].sprite = null;
                 counter--;
 
-                if (counter <= 0) return;
-
-                Count++;
-                if (Count == MaxCount) return;
+                if (counter == 0) return;
             }
         }
     }
