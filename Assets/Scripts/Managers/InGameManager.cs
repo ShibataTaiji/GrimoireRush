@@ -81,6 +81,10 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private AudioClip _up;
     [SerializeField]
     private AudioClip _addHpSE;
+    [SerializeField]
+    private Color _playerColor;
+    [SerializeField]
+    private Color _enemyColor;
     private PlayerData _playerData = new PlayerData();
     private AudioSource _source;
     private int _myID = 0;
@@ -115,11 +119,13 @@ public class InGameManager : MonoBehaviourPunCallbacks
                 PlayerData.EXCoolTime = charactorDataBase.CharactorDatas[_myID].CoolTime;
                 playerUI.Icon.sprite = Icon;
                 playerUI.Extra.ChangeState(_myID);
+                playerUI.Fill.color = _playerColor;
             }
             else
             {
                 var Icon = charactorDataBase.CharactorDatas[enemyID].CharactorIcon;
                 playerUI.Icon.sprite = Icon;
+                playerUI.Fill.color = _enemyColor;
                 playerUI.Extra.ChangeState(enemyID);
             }
         }
@@ -154,6 +160,12 @@ public class InGameManager : MonoBehaviourPunCallbacks
     private void Update()
     {
         _playerData.Update();
+    }
+
+    void PlayVoice()
+    {
+        //有利の時のボイス
+        //不利の時のボイス
     }
 
     public void AddBuffMagnification()
@@ -304,10 +316,11 @@ public class InGameManager : MonoBehaviourPunCallbacks
         if (PhotonNetwork.CurrentRoom == null) return defaultValue;
 
         Player player = PhotonNetwork.CurrentRoom.GetPlayer(actorNumber);
+
         if (player == null) return defaultValue;
+
         if (player.CustomProperties[DamageDealtMultiplier.password] == null)
         {
-            Debug.Log(DamageDealtMultiplier.password + "がnullだよ");
             return defaultValue;
         }
 

@@ -16,9 +16,9 @@ MonoBehaviour:
   - Name: "\u5438\u8840"
     EffectSentence: "\u6575\u306EHP\u309220\u6E1B\u3089\u3057\u81EA\u5206\u306EHP\u306B20\u4E0E\u3048\u308B"
     Effects:
-    - Value: 20
+    - Value: 40
       Type: 0
-    - Value: 20
+    - Value: 40
       Type: 1
     Types: 000000000000000002000000
   - Name: "\u8A60\u5531"
@@ -26,15 +26,15 @@ MonoBehaviour:
     Effects:
     - Value: 20
       Type: 1
-    - Value: 20
+    - Value: 40
       Type: 4
-    Types: 010000000100000004000000
+    Types: 010000000400000004000000
   - Name: "\u7948\u308A"
     EffectSentence: "\u6B21\u306E\u56DE\u5FA9\u304C2\u500D\uFF08\u53E4\u306E\u30B9\u30AD\u30EB\u306F\u9664\u304F\uFF09"
     Effects:
     - Value: 2
       Type: 5
-    Types: 020000000400000004000000
+    Types: 020000000200000004000000
   - Name: "\u8056\u9910"
     EffectSentence: "50\u56DE\u5FA9\u3057\u30AF\u30FC\u30EB\u30BF\u30A4\u30E0\u30921\u79D2\u77ED\u7E2E\u3059\u308B"
     Effects:

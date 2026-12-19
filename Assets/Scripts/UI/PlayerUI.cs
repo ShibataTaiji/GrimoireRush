@@ -10,6 +10,7 @@ public class PlayerUI : MonoBehaviourPun
     public DisplayItem Display => _displayItem;
     public DisplayItem items => _displayItem;
     public Image Icon => _playerIcon;
+    public Image Fill => _hpFill;
     public TextMeshProUGUI HPText => _hptext;
     public Slider HPBar => _hpBar;
     public ExtraSkill Extra => _extra;
@@ -41,7 +42,7 @@ public class PlayerUI : MonoBehaviourPun
     [SerializeField]
     private Slider _hpBar;
     [SerializeField]
-    private GameObject _hpFill;
+    private Image _hpFill;
     [SerializeField]
     private ExtraSkill _extra;
     private int _loopCount = 8;
@@ -82,7 +83,7 @@ public class PlayerUI : MonoBehaviourPun
 
     public void DestoryFill()
     {
-        _hpFill.SetActive(false);
+        _hpFill.gameObject.SetActive(false);
     }
 
     public void PlaySpecial()

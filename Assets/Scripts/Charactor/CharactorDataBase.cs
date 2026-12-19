@@ -47,6 +47,7 @@ public class CharactorData
     public AudioClip SpecialVoice;
     public AudioClip SkillVoice;
     public AudioClip SynergyVoice;
+    public AudioClip AdvantageousVoice;
     public string SkillName;
     public string SkillExplanation;
 

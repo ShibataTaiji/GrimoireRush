@@ -17,33 +17,42 @@ MonoBehaviour:
     SpecialIcon: {fileID: -4299279236321124935, guid: b92d784cc66acad47bc8ad703289bb7e, type: 3}
     NoClickIcon: {fileID: 8447593830082232837, guid: 970fc2326528d59478420564f5594d07, type: 3}
     SkillIcon: {fileID: 5288619231504169164, guid: d386a2a782a9bd0459187f70d19d3a25, type: 3}
+    LoseFace: {fileID: 0}
+    WinnerFace: {fileID: 0}
     ID: 0
     CoolTime: 3
     SpecialVoice: {fileID: 8300000, guid: 1438918e617e1b448a28917917f1c616, type: 3}
     SkillVoice: {fileID: 8300000, guid: a3d80185efb52964d97c1f1e881b2306, type: 3}
     SynergyVoice: {fileID: 0}
+    AdvantageousVoice: {fileID: 0}
     SkillName: "\u30D5\u30A1\u30E9\u30AA\u306E\u5B88\u308A"
     SkillExplanation: "2\u79D2\u9593\u76F8\u624B\u306F\u30A2\u30A4\u30C6\u30E0\u304C\u53D6\u308C\u306A\u304F\u3057\u3066\u76F8\u624B\u306E\u6240\u6301\u30A2\u30A4\u30C6\u30E0\u5168\u90E8\u6D88\u3059"
   - CharactorIcon: {fileID: 6785154941570252749, guid: a649f693026dd784c8efe3f6b7aeae9e, type: 3}
     SpecialIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
     NoClickIcon: {fileID: 2027060113442082943, guid: 9ed41b567ca3b6a4285288eb9bfbcaa8, type: 3}
     SkillIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
+    LoseFace: {fileID: 0}
+    WinnerFace: {fileID: 0}
     ID: 1
     CoolTime: 2
     SpecialVoice: {fileID: 8300000, guid: c14402b91729b504ba098cbbaa00d59c, type: 3}
     SkillVoice: {fileID: 8300000, guid: 1eba2c8d4a40f584a91d07773030e4e5, type: 3}
     SynergyVoice: {fileID: 0}
+    AdvantageousVoice: {fileID: 8300000, guid: c91ae0ba0c5c5fc499aff6b7751470e6, type: 3}
     SkillName: "\u8A3C\u62E0\u54C1\u306F\u62BC\u53CE"
     SkillExplanation: "\u6575\u306E\u6240\u6301\u30A2\u30A4\u30C6\u30E0\u5168\u90E8\u6D88\u3059"
   - CharactorIcon: {fileID: -6588796887137209440, guid: a2221fb18838c97449db7805987d34e3, type: 3}
     SpecialIcon: {fileID: -3304005054919399165, guid: 05b5cfca849acc749a232d9f49e8df0d, type: 3}
     NoClickIcon: {fileID: 1568180506079581120, guid: 98487e82d4f5e534a9d85b513a7a878d, type: 3}
     SkillIcon: {fileID: -7879593710374376060, guid: 1bdf3af8f9b94a2499c0f17f1720065c, type: 3}
+    LoseFace: {fileID: 0}
+    WinnerFace: {fileID: 0}
     ID: 2
     CoolTime: 7
     SpecialVoice: {fileID: 8300000, guid: 6575852f16750c2499a998ad6de1a28a, type: 3}
     SkillVoice: {fileID: 8300000, guid: c0202c55c20e62b40b48c192f946fdbe, type: 3}
     SynergyVoice: {fileID: 0}
+    AdvantageousVoice: {fileID: 0}
     SkillName: "\u795E\u69D8\u3001\u304A\u9858\u3044\u3057\u307E\u3059\uFF01"
     SkillExplanation: "HP\u3092100\u56DE\u5FA9\u3059\u308B"
   SelectData:
@@ -51,10 +60,13 @@ MonoBehaviour:
     SpecialIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
     NoClickIcon: {fileID: 2027060113442082943, guid: 9ed41b567ca3b6a4285288eb9bfbcaa8, type: 3}
     SkillIcon: {fileID: 5827853540915853682, guid: 0cf44152423d1c149954c9648d94865e, type: 3}
+    LoseFace: {fileID: 0}
+    WinnerFace: {fileID: 0}
     ID: 1
     CoolTime: 5
     SpecialVoice: {fileID: 8300000, guid: c14402b91729b504ba098cbbaa00d59c, type: 3}
     SkillVoice: {fileID: 8300000, guid: 1eba2c8d4a40f584a91d07773030e4e5, type: 3}
     SynergyVoice: {fileID: 0}
+    AdvantageousVoice: {fileID: 0}
     SkillName: "\u8A3C\u62E0\u54C1\u306F\u62BC\u53CE"
     SkillExplanation: "\u6575\u306B\u30A2\u30A4\u30C6\u30E0\u306E\u8868\u793A\u3092\u898B\u3048\u306A\u304F\u3059\u308B"

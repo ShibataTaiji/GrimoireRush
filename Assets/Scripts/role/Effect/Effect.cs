@@ -1,6 +1,4 @@
-using ExitGames.Client.Photon;
 using Photon.Pun;
-using System.Collections;
 using UnityEngine;
 using Hashtable = ExitGames.Client.Photon.Hashtable;
 
