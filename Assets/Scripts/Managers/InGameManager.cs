@@ -4,6 +4,7 @@ using Photon.Realtime;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class InGameManager : MonoBehaviourPunCallbacks
 {
@@ -304,7 +305,6 @@ public class InGameManager : MonoBehaviourPunCallbacks
 
         Player player = PhotonNetwork.CurrentRoom.GetPlayer(actorNumber);
         if (player == null) return defaultValue;
-        Debug.Log($"actor={actorNumber} props={player.CustomProperties.ToStringFull()}");
         if (player.CustomProperties[DamageDealtMultiplier.password] == null)
         {
             Debug.Log(DamageDealtMultiplier.password + "がnullだよ");
@@ -432,6 +432,16 @@ public class InGameManager : MonoBehaviourPunCallbacks
         var ui = myUI();
         ui.HPText.text = _playerData.HP.ToString();
         UpdateSlider(_playerData.HP);
+
+        Hashtable props;
+        props = new Hashtable
+        {
+            {
+                DamageDealtMultiplier.password,0
+            }
+        };
+
+        PhotonNetwork.LocalPlayer.SetCustomProperties(props);
 
         if (_playerData.HP <= 0)
         {
