@@ -17,6 +17,7 @@ public class SpecialEffect : MonoBehaviourPun
     [SerializeField]
     private RectTransform _target;
     private Vector3 _startPos;
+    private IEnumerator expand;
 
     public void Play()
     {
@@ -26,7 +27,13 @@ public class SpecialEffect : MonoBehaviourPun
     [PunRPC]
     void PlayRPC(int id)
     {
-        StartCoroutine(Expand(id));
+        if(expand != null)
+        {
+            StopCoroutine(expand);
+            expand = null;
+        }
+
+        StartCoroutine(expand = Expand(id));
     }
 
     private void Start()
@@ -52,5 +59,6 @@ public class SpecialEffect : MonoBehaviourPun
         _icon.rectTransform.DOMoveX(_target.transform.position.x,2.2f)).SetEase(Ease.InCirc);
         yield return new WaitForSeconds(2);
         target.DOFillAmount(0, 0.3f).SetEase(Ease.InOutSine);
+        expand = null;
     }
 }

@@ -10,6 +10,10 @@ public class TutorialManager : MonoBehaviour
     private GameObject AttackItem;
     [SerializeField]
     Vector2 pos;
+    [SerializeField]
+    private Animator _enemy;
+    [SerializeField]
+    private Animator _effect;
 
     public static int ClearCount = 0;
 
@@ -37,5 +41,8 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitUntil(() => ClearCount >= 2);
         ClearCount = 0;
         _text.text = "スロットが溜まると自動でアイテムが使われる";
+        _enemy.SetTrigger("Damage");
+        _effect.SetTrigger("Attack");
+        yield return new WaitForSeconds(1f);
     }
 }

@@ -3107,6 +3107,7 @@ GameObject:
   - component: {fileID: 719763017}
   - component: {fileID: 719763019}
   - component: {fileID: 719763020}
+  - component: {fileID: 719763021}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -3159,6 +3160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrisisEffect
   _volume: {fileID: 719763017}
+  _advantageEffect: {fileID: 719763020}
   _crisisHP: 100
   _intensity: 0.05
   _pulse: 0.2
@@ -3177,6 +3179,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdvantageousEffect
   _volume: {fileID: 719763017}
+  _intensity: 0.05
+  _pulse: 0.2
+  _fadeSpeed: 1
+--- !u!114 &719763021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719763016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 12
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &807073775
 GameObject:
   m_ObjectHideFlags: 0

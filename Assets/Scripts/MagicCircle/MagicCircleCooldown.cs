@@ -1,6 +1,5 @@
 using Photon.Pun;
 using Photon.Realtime;
-using System;
 using UnityEngine;
 using Image = UnityEngine.UI.Image;
 
@@ -20,6 +19,8 @@ public class MagicCircleCooldown : MonoBehaviourPun
     {
         _magic = GetComponent<Image>();
         _source = GetComponent<AudioSource>();
+
+        _magic.fillAmount = 0;
     }
 
     public void SavingTime(float time)

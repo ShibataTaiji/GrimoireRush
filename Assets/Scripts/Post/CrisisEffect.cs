@@ -1,15 +1,18 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using Photon.Pun;
 
-public class CrisisEffect : MonoBehaviour
+public class CrisisEffect : MonoBehaviourPun
 {
     [SerializeField] private Volume _volume;
+    [SerializeField] private AdvantageousEffect _advantageEffect;
     [SerializeField] private int _crisisHP = 200;
     [SerializeField] private float _intensity = 0.35f;  // 基本の濃さ
     [SerializeField] private float _pulse = 0.1f;       // 点滅の幅
     [SerializeField] private float _fadeSpeed = 1f;     // 切り替わる速さ
     [SerializeField] private float _smoothness = 0.585f;
+    public static bool IsUsingPost;
 
     private Vignette _vignette;
 
@@ -20,7 +23,6 @@ public class CrisisEffect : MonoBehaviour
             return;
         }
 
-        _vignette.color.Override(Color.red);
         _vignette.intensity.Override(0f);
     }
 
@@ -30,6 +32,10 @@ public class CrisisEffect : MonoBehaviour
 
         if (InGameManager.Instance.PlayerData.HP <= _crisisHP)
         {
+            IsUsingPost = true;
+            _advantageEffect.SetAdvantage();
+            _vignette.color.Override(Color.red);
+
             if (_vignette.smoothness.value < _smoothness)
             {
                 _vignette.smoothness.value = _smoothness;
@@ -41,6 +47,7 @@ public class CrisisEffect : MonoBehaviour
         {
             if (_vignette.smoothness.value > 0)
             {
+                IsUsingPost = false;
                 target = 0;
             }
         }
