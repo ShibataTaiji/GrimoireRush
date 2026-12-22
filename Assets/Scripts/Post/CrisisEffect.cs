@@ -1,0 +1,38 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+public class CrisisEffect : MonoBehaviour
+{
+    [SerializeField] private Volume _volume;
+    [SerializeField] private int _crisisHP = 200;
+    [SerializeField] private float _intensity = 0.35f;  // 基本の濃さ
+    [SerializeField] private float _pulse = 0.1f;       // 点滅の幅
+    [SerializeField] private float _fadeSpeed = 1f;     // 切り替わる速さ
+
+    private Vignette _vignette;
+
+    private void Awake()
+    {
+        if (!_volume.profile.TryGet(out _vignette))
+        {
+            return;
+        }
+
+        _vignette.color.Override(Color.red);
+        _vignette.intensity.Override(0f);
+    }
+
+    private void Update()
+    {
+        float target = 0f;
+
+        if (InGameManager.Instance.PlayerData.HP <= _crisisHP)
+        {
+            target = _intensity + Mathf.PingPong(Time.time * 0.3f, _pulse);
+        }
+
+        float current = _vignette.intensity.value;
+        _vignette.intensity.Override(Mathf.MoveTowards(current, target, _fadeSpeed * Time.deltaTime));
+    }
+}
