@@ -835,6 +835,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1959264305490843173, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100.7233
+      objectReference: {fileID: 0}
+    - target: {fileID: 1959264305490843173, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.35723877
+      objectReference: {fileID: 0}
     - target: {fileID: 2220447321335507712, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_Type
       value: 1
@@ -843,6 +851,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 2220447321335507712, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_Color.a
+      value: 0.67058825
+      objectReference: {fileID: 0}
     - target: {fileID: 2220447321335507712, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
@@ -913,15 +925,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5052270104614408178, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5978402652895291700, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: Type
@@ -3094,6 +3106,7 @@ GameObject:
   - component: {fileID: 719763018}
   - component: {fileID: 719763017}
   - component: {fileID: 719763019}
+  - component: {fileID: 719763020}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -3146,10 +3159,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrisisEffect
   _volume: {fileID: 719763017}
-  _crisisHP: 200
-  _intensity: 0.35
-  _pulse: 0.1
-  _fadeSpeed: 1
+  _crisisHP: 100
+  _intensity: 0.05
+  _pulse: 0.2
+  _fadeSpeed: 0.5
+  _smoothness: 0.779
+--- !u!114 &719763020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719763016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec84841663e0a22479a461c874aec34b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdvantageousEffect
+  _volume: {fileID: 719763017}
 --- !u!1 &807073775
 GameObject:
   m_ObjectHideFlags: 0
@@ -7207,6 +7234,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 2220447321335507712, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
+      propertyPath: m_Color.a
+      value: 0.67058825
+      objectReference: {fileID: 0}
+    - target: {fileID: 2220447321335507712, guid: 9295e68ae24d0e44a9c1607a31e0985e, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
       objectReference: {fileID: 0}
@@ -7545,7 +7576,7 @@ SceneRoots:
   - {fileID: 661870078}
   - {fileID: 976571865}
   - {fileID: 682288907}
-  - {fileID: 270106513}
   - {fileID: 85489546}
+  - {fileID: 270106513}
   - {fileID: 1736699565}
   - {fileID: 719763018}

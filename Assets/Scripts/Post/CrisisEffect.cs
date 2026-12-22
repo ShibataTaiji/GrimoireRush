@@ -9,6 +9,7 @@ public class CrisisEffect : MonoBehaviour
     [SerializeField] private float _intensity = 0.35f;  // 基本の濃さ
     [SerializeField] private float _pulse = 0.1f;       // 点滅の幅
     [SerializeField] private float _fadeSpeed = 1f;     // 切り替わる速さ
+    [SerializeField] private float _smoothness = 0.585f;
 
     private Vignette _vignette;
 
@@ -29,7 +30,19 @@ public class CrisisEffect : MonoBehaviour
 
         if (InGameManager.Instance.PlayerData.HP <= _crisisHP)
         {
+            if (_vignette.smoothness.value < _smoothness)
+            {
+                _vignette.smoothness.value = _smoothness;
+            }
+
             target = _intensity + Mathf.PingPong(Time.time * 0.3f, _pulse);
+        }
+        else
+        {
+            if (_vignette.smoothness.value > 0)
+            {
+                target = 0;
+            }
         }
 
         float current = _vignette.intensity.value;
