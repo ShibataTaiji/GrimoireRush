@@ -27,6 +27,10 @@ public class DisplayItem : MonoBehaviourPun
     private TextMeshProUGUI _synergyText;
     [SerializeField]
     private AudioClip _se;
+    [SerializeField]
+    private AudioClip _addItemSe;
+    [SerializeField]
+    private AudioSource _addItemSource;
 
     private AudioSource _source;
     private int counter = 0;
@@ -63,6 +67,7 @@ public class DisplayItem : MonoBehaviourPun
     {
         counter = 0;
         _haveItemTypes.Clear();
+        _addItemSource.pitch = 1;
 
         foreach (var icon in _icons)
         {
@@ -83,6 +88,9 @@ public class DisplayItem : MonoBehaviourPun
                 icon.color = c;
                 icon.sprite = _dataBase.GetIcon(id);
                 _haveItemTypes.Add(_dataBase.GetType(icon.sprite));
+
+                _addItemSource.PlayOneShot(_addItemSe);
+                _addItemSource.pitch += 0.12f;
                 return;
             }
             else

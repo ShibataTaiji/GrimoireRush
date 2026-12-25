@@ -1,4 +1,3 @@
-using Photon.Pun;
 using UnityEngine;
 
 public class Buttons : MonoBehaviour
@@ -9,8 +8,6 @@ public class Buttons : MonoBehaviour
     private GameObject _select;
     [SerializeField]
     private GameObject _buttons;
-    [SerializeField]
-    private GameObject _rules;
     [SerializeField]
     private GameObject _Items;
     public void OnCharactorSelect()
@@ -27,7 +24,6 @@ public class Buttons : MonoBehaviour
     public void OnClose()
     {
         _option.SetActive(false);
-        _rules.SetActive(false);
         _buttons.SetActive(true);
         _Items.SetActive(false);
     }
@@ -39,8 +35,7 @@ public class Buttons : MonoBehaviour
 
     public void OnRule()
     {
-        _buttons.SetActive(false);
-        _rules.SetActive(true);
+        FadeManager.Instance.FadeOutLoadScene("Tutorial");
     }
 
     public void OnItem()
