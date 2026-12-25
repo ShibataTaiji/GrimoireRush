@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Photon.Pun;
 
+[RequireComponent(typeof(AudioSource))]
 public class CrisisEffect : MonoBehaviourPun
 {
     [SerializeField] private Volume _volume;
@@ -12,6 +13,8 @@ public class CrisisEffect : MonoBehaviourPun
     [SerializeField] private float _pulse = 0.1f;       // 点滅の幅
     [SerializeField] private float _fadeSpeed = 1f;     // 切り替わる速さ
     [SerializeField] private float _smoothness = 0.585f;
+    [SerializeField] private AudioClip _clip;
+    private AudioSource source;
     public static bool IsUsingPost;
 
     private Vignette _vignette;
@@ -24,6 +27,8 @@ public class CrisisEffect : MonoBehaviourPun
         }
 
         _vignette.intensity.Override(0f);
+
+        source = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -33,6 +38,13 @@ public class CrisisEffect : MonoBehaviourPun
         if (InGameManager.Instance.PlayerData.HP <= _crisisHP)
         {
             IsUsingPost = true;
+
+            if(!source.isPlaying)
+            {
+                source.PlayOneShot(_clip);
+                source.loop = true;
+            }
+
             _advantageEffect.SetAdvantage();
             _vignette.color.Override(Color.red);
 
@@ -49,6 +61,12 @@ public class CrisisEffect : MonoBehaviourPun
             {
                 IsUsingPost = false;
                 target = 0;
+
+                if(source.isPlaying)
+                {
+                    source.loop = false;
+                    source.Stop();
+                }
             }
         }
 
