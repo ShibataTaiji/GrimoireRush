@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using Photon.Pun;
+using DG.Tweening;
 
 [RequireComponent(typeof(AudioSource))]
 public class CrisisEffect : MonoBehaviourPun
@@ -14,6 +15,7 @@ public class CrisisEffect : MonoBehaviourPun
     [SerializeField] private float _fadeSpeed = 1f;     // 切り替わる速さ
     [SerializeField] private float _smoothness = 0.585f;
     [SerializeField] private AudioClip _clip;
+    [SerializeField] private AudioSource _bgmSource;
     private AudioSource source;
     public static bool IsUsingPost;
 
@@ -42,6 +44,7 @@ public class CrisisEffect : MonoBehaviourPun
             if(!source.isPlaying)
             {
                 source.PlayOneShot(_clip);
+                _bgmSource.DOPitch(1.25f, 1);
                 source.loop = true;
             }
 
@@ -65,6 +68,7 @@ public class CrisisEffect : MonoBehaviourPun
                 if(source.isPlaying)
                 {
                     source.loop = false;
+                    _bgmSource.DOPitch(1, 0.5f);
                     source.Stop();
                 }
             }

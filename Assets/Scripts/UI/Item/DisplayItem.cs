@@ -50,6 +50,7 @@ public class DisplayItem : MonoBehaviourPun
     public void AddItem(int id)
     {
         photonView.RPC(nameof(RPCAddItem), RpcTarget.AllBuffered, id);
+        photonView.RPC(nameof(PlayAddItemSE), RpcTarget.Others);
 
         if (counter >= 2)
         {
@@ -88,8 +89,6 @@ public class DisplayItem : MonoBehaviourPun
                 icon.color = c;
                 icon.sprite = _dataBase.GetIcon(id);
                 _haveItemTypes.Add(_dataBase.GetType(icon.sprite));
-
-                _addItemSource.PlayOneShot(_addItemSe);
                 _addItemSource.pitch += 0.12f;
                 return;
             }
@@ -98,6 +97,12 @@ public class DisplayItem : MonoBehaviourPun
                 counter++;
             }
         }
+    }
+
+    [PunRPC]
+    void PlayAddItemSE()
+    {
+        _addItemSource.PlayOneShot(_addItemSe);
     }
 
     [PunRPC]

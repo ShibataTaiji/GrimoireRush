@@ -4289,11 +4289,12 @@ MonoBehaviour:
   _volume: {fileID: 719763017}
   _advantageEffect: {fileID: 719763020}
   _crisisHP: 100
-  _intensity: 0.05
-  _pulse: 0.2
-  _fadeSpeed: 0.23
-  _smoothness: 0.779
+  _intensity: 0.329
+  _pulse: 0.1
+  _fadeSpeed: 1
+  _smoothness: 0.176
   _clip: {fileID: 8300000, guid: 96b5d441ab6cd7c4993f0f561cae17b5, type: 3}
+  _bgmSource: {fileID: 999134828}
 --- !u!114 &719763020
 MonoBehaviour:
   m_ObjectHideFlags: 0
