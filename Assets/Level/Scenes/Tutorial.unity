@@ -2059,6 +2059,8 @@ MonoBehaviour:
   - {fileID: 436310107}
   - {fileID: 1398913714}
   - {fileID: 1677931694}
+  _enemy: {fileID: 1473680085}
+  _effect: {fileID: 925617130}
 --- !u!1 &1354883441
 GameObject:
   m_ObjectHideFlags: 0

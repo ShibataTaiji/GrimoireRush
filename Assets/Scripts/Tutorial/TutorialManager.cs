@@ -10,10 +10,8 @@ public class TutorialManager : MonoBehaviour
     private GameObject AttackItem;
     [SerializeField]
     Vector2 pos;
-    [SerializeField]
-    private Animator _enemy;
-    [SerializeField]
-    private Animator _effect;
+    private bool isDropItem = false;
+    private float timer = 0f;
 
     public static int ClearCount = 0;
 
@@ -23,7 +21,23 @@ public class TutorialManager : MonoBehaviour
         FadeManager.Instance.FadeIn();
         StartCoroutine(PlayTutorial());
     }
-    
+
+    private void Update()
+    {
+        if (!isDropItem) return;
+
+        if(timer > 0.2f)
+        {
+            GameObject obj = Instantiate(AttackItem, pos, Quaternion.identity);
+            obj.GetComponent<Tutorial.Item>().ChangeSpeed(5f);
+            timer = 0;
+        }
+        else
+        {
+            timer += Time.deltaTime;
+        }
+    }
+
     IEnumerator PlayTutorial()
     {
         ClearCount = 0;
@@ -33,7 +47,7 @@ public class TutorialManager : MonoBehaviour
         ClearCount = 0;
         _text.text = "アイテムスロットをアイテムで埋めろ！";
 
-        for(int i = 0; i < 2; i++)
+        for (int i = 0; i < 2; i++)
         {
             Instantiate(AttackItem, pos, Quaternion.identity);
             yield return new WaitForSeconds(3f);
@@ -42,8 +56,11 @@ public class TutorialManager : MonoBehaviour
         yield return new WaitUntil(() => ClearCount >= 2);
         ClearCount = 0;
         _text.text = "スロットが溜まると自動でアイテムが使われる";
-        _enemy.SetTrigger("Damage");
-        _effect.SetTrigger("Attack");
         yield return new WaitForSeconds(1f);
+        _text.text = "あとはひたすらアイテムを取りまくれ！！";
+        isDropItem = true;
+        yield return new WaitForSeconds(5f);
+        isDropItem = false;
+        FadeManager.Instance.FadeOutLoadScene("Title");
     }
 }

@@ -5,13 +5,13 @@ namespace Tutorial
     public class Item : MonoBehaviour
     {
         [SerializeField]
-        private float speed;
+        private float _speed;
 
         private void Update()
         {
             if (transform.position.y > -4)
             {
-                transform.Translate(0, -speed * Time.deltaTime, 0);
+                transform.Translate(0, -_speed * Time.deltaTime, 0);
             }
             else
             {
@@ -22,6 +22,11 @@ namespace Tutorial
         public void Pick()
         {
             Destroy(gameObject);
+        }
+
+        public void ChangeSpeed(float speed)
+        {
+            _speed = speed;
         }
     }
 }

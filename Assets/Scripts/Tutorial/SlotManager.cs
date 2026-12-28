@@ -6,6 +6,10 @@ public class SlotManager : MonoBehaviour
 {
     [SerializeField]
     private Slot[] slots;
+    [SerializeField]
+    private Animator _enemy;
+    [SerializeField]
+    private Animator _effect;
 
     public void RemoveItem()
     {
@@ -42,6 +46,10 @@ public class SlotManager : MonoBehaviour
     private IEnumerator Remove()
     {
         yield return new WaitForSeconds(0.1f);
+
+        _enemy.SetTrigger("Damage");
+        _effect.SetTrigger("Attack");
+
         foreach (var slot in slots)
         {
             slot.Clear();

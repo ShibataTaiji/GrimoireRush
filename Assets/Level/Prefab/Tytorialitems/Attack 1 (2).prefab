@@ -151,4 +151,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e875ac378ba5d34c9ce37415d16f007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial.Item
-  speed: 1
+  _speed: 1
