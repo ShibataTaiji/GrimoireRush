@@ -14,11 +14,9 @@ public class Item : MonoBehaviourPun, IPunInstantiateMagicCallback
     bool _isDestory = false;
     [SerializeField]
     private Vector2 dir;
-    private float time = 0;
 
     void Update()
     {
-        time += Time.deltaTime;
         transform.Translate(dir.normalized * _speed * Time.deltaTime);
     }
 

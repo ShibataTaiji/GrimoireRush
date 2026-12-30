@@ -12,11 +12,34 @@ public class Room : MonoBehaviourPunCallbacks
 
     public void OnClick()
     {
-        if (!_isLoadServer || _isClick)
+        if (!_isLoadServer || _isClick) return;
+        if (_isClick) return;
+
+        if (!PhotonNetwork.IsConnected)
+        {
+            Debug.LogWarning("切断状態のため再接続します");
+            _isLoadServer = false;
+            PhotonNetwork.ConnectUsingSettings();
             return;
+        }
+
+        if (PhotonNetwork.InRoom)
+        {
+            Debug.LogWarning("すでにルーム内のため退室します");
+            _isLoadServer = false;
+            PhotonNetwork.LeaveRoom();
+            return;
+        }
+
+        if (!_isLoadServer || !PhotonNetwork.IsConnectedAndReady || PhotonNetwork.Server != ServerConnection.MasterServer)
+        {
+            Debug.LogWarning($"準備中です。現在の状態: {PhotonNetwork.NetworkClientState} / Server: {PhotonNetwork.Server}");
+            return;
+        }
 
         _isClick = true;
         obj.SetActive(true);
+        Debug.Log("Click");
 
         var roomOptions = new RoomOptions
         {
@@ -36,14 +59,23 @@ public class Room : MonoBehaviourPunCallbacks
 
     public void OnClickLeaveRoom()
     {
-        if (PhotonNetwork.CurrentRoom.PlayerCount < PhotonNetwork.CurrentRoom.MaxPlayers)
-        {
-            if (!PhotonNetwork.InRoom) return;
+        if (!_isClick) return;
 
-            _isClick = false;
-            PhotonNetwork.LeaveRoom();
-            obj.SetActive(false);
+        if (PhotonNetwork.InRoom && PhotonNetwork.CurrentRoom != null)
+        {
+            if (PhotonNetwork.CurrentRoom.PlayerCount < PhotonNetwork.CurrentRoom.MaxPlayers)
+            {
+                _isLoadServer = false;
+                PhotonNetwork.LeaveRoom();
+            }
         }
+        else
+        {
+            Debug.LogWarning("現在ルームに入っていないため、退室処理をスキップしました。");
+        }
+
+        _isClick = false;
+        obj.SetActive(false);
     }
 
     private void Awake()

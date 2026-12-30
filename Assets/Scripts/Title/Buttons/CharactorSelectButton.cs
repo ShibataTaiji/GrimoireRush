@@ -1,4 +1,5 @@
 using Photon.Pun;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,6 +7,8 @@ using Image = UnityEngine.UI.Image;
 
 public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
 {
+    public static event Action<CharactorData> OnCheck;
+
     [SerializeField]
     private CharactorDataBase _dataBase;
     [SerializeField]
@@ -18,6 +21,15 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
     private TextMeshProUGUI _skillText;
     [SerializeField]
     private TextMeshProUGUI _coolTimeText;
+    [SerializeField]
+    private Material _select;
+    [SerializeField]
+    private Material _none;
+
+    void Awake()
+    {
+        OnCheck += Check;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,6 +39,11 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         _skillText.text = _dataBase.CharactorDatas[SelectedID].SkillExplanation;
         _skillNameText.text = _dataBase.CharactorDatas[SelectedID].SkillName;
         _coolTimeText.text = "クールタイム:" + _dataBase.CharactorDatas[SelectedID].CoolTime.ToString() + "秒";
+    }
+
+    private void OnDestroy()
+    {
+        OnCheck -= Check;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -44,5 +61,20 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         data.SetCoolTimeText(_coolTimeText);
 
         int id = (int)PhotonNetwork.LocalPlayer.CustomProperties["CharacterID"];
+
+        OnCheck?.Invoke(data);
+    }
+
+    private void Check(CharactorData data)
+    {
+        var image = GetComponent<Image>();
+        if(data == _dataBase.CharactorDatas[_charactorID])
+        {
+            image.material = _select;
+        }
+        else
+        {
+            image.material = _none;
+        }
     }
 }
