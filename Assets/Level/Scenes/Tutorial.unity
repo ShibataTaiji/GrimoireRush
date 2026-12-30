@@ -184,12 +184,13 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1684127751}
+  m_Children:
+  - {fileID: 596097887}
+  m_Father: {fileID: 1803048672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 271.69653, y: 403.04633}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 13.46875, y: -12.379761}
   m_SizeDelta: {x: 842.0062, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &180335050
@@ -831,11 +832,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1684127751}
+  m_Father: {fileID: 180335049}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 250, y: 390.54633}
+  m_AnchoredPosition: {x: -21.696533, y: -12.4999695}
   m_SizeDelta: {x: 644.5267, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &596097888
@@ -2615,8 +2616,6 @@ MonoBehaviour:
   _text: {fileID: 596097888}
   AttackItem: {fileID: 7600340375588514933, guid: 8e36c2551fdf01449814b600cd360149, type: 3}
   pos: {x: 0, y: 8}
-  _enemy: {fileID: 1473680085}
-  _effect: {fileID: 925617130}
 --- !u!4 &1571731021
 Transform:
   m_ObjectHideFlags: 0
@@ -3047,8 +3046,6 @@ RectTransform:
   - {fileID: 776348539}
   - {fileID: 1424085066}
   - {fileID: 793484511}
-  - {fileID: 180335049}
-  - {fileID: 596097887}
   m_Father: {fileID: 1803048672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3327,6 +3324,7 @@ RectTransform:
   - {fileID: 866709734}
   - {fileID: 1684127751}
   - {fileID: 925617129}
+  - {fileID: 180335049}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
