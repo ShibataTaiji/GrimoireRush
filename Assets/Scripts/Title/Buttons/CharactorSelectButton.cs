@@ -22,9 +22,7 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
     [SerializeField]
     private TextMeshProUGUI _coolTimeText;
     [SerializeField]
-    private Material _select;
-    [SerializeField]
-    private Material _none;
+    private GameObject _select;
 
     void Awake()
     {
@@ -39,6 +37,9 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
         _skillText.text = _dataBase.CharactorDatas[SelectedID].SkillExplanation;
         _skillNameText.text = _dataBase.CharactorDatas[SelectedID].SkillName;
         _coolTimeText.text = "クールタイム:" + _dataBase.CharactorDatas[SelectedID].CoolTime.ToString() + "秒";
+
+        var havingData = _dataBase.CharactorDatas[SelectedID];
+        OnCheck?.Invoke(havingData);
     }
 
     private void OnDestroy()
@@ -67,14 +68,13 @@ public class CharactorSelectButton : MonoBehaviour,IPointerDownHandler
 
     private void Check(CharactorData data)
     {
-        var image = GetComponent<Image>();
         if(data == _dataBase.CharactorDatas[_charactorID])
         {
-            image.material = _select;
+            _select.SetActive(true);
         }
         else
         {
-            image.material = _none;
+            _select.SetActive(false);
         }
     }
 }

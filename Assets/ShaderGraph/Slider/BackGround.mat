@@ -45,7 +45,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Black: 0.6
+    - _Black: 1.3
     - _ColorMask: 15
     - _RotateSpeed: 0.3
     - _Stencil: 0
