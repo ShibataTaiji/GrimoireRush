@@ -3,6 +3,8 @@ using UnityEngine;
 public class Buttons : MonoBehaviour
 {
     [SerializeField]
+    private GameObject _title;
+    [SerializeField]
     private GameObject _option;
     [SerializeField]
     private GameObject _select;
@@ -10,6 +12,7 @@ public class Buttons : MonoBehaviour
     private GameObject _buttons;
     [SerializeField]
     private GameObject _Items;
+    
     public void OnCharactorSelect()
     {
         _select.gameObject.SetActive(true);
@@ -19,6 +22,7 @@ public class Buttons : MonoBehaviour
     {
         _option.SetActive(true);
         _buttons.SetActive(false);
+        _title.SetActive(false);
     }
 
     public void OnClose()
@@ -26,6 +30,7 @@ public class Buttons : MonoBehaviour
         _option.SetActive(false);
         _buttons.SetActive(true);
         _Items.SetActive(false);
+        _title.SetActive(true);
     }
 
     public void OnSelectClose()
@@ -42,6 +47,7 @@ public class Buttons : MonoBehaviour
     {
         _buttons.SetActive(false);
         _Items.SetActive(true);
+        _title.SetActive(false);
     }
 
     private void Awake()

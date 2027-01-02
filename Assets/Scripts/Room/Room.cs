@@ -39,7 +39,6 @@ public class Room : MonoBehaviourPunCallbacks
 
         _isClick = true;
         obj.SetActive(true);
-        Debug.Log("Click");
 
         var roomOptions = new RoomOptions
         {
